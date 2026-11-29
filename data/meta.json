@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-11-29T01:55:56Z",
+  "at": "2026-11-29T18:41:38Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -152,29 +152,11 @@
    }
   }
  },
- "generated": "2026-11-29T02:07:46Z",
+ "generated": "2026-11-29T18:42:23Z",
  "news": {
-  "at": "2026-11-29T02:06:27Z",
-  "items": 10,
+  "at": "2026-11-29T18:42:22Z",
+  "items": 102,
   "errors": [
-   "\"Delta Air Lines\": HTTPError",
-   "\"United Airlines\": HTTPError",
-   "\"American Airlines\" OR \"Envoy Air\" OR \"PSA Airlines\" OR \"Piedmont Airlines\": HTTPError",
-   "\"Southwest Airlines\": HTTPError",
-   "\"Alaska Airlines\" OR \"Hawaiian Airlines\" OR \"Horizon Air\": HTTPError",
-   "JetBlue: HTTPError",
-   "\"Frontier Airlines\": HTTPError",
-   "Allegiant OR \"Sun Country\": HTTPError",
-   "SkyWest: HTTPError",
-   "\"Republic Airways\" OR \"Mesa Airlines\": HTTPError",
-   "airline pilots union contract: HTTPError",
-   "airline flight attendants union contract: HTTPError",
-   "airline mechanics OR \"fleet service\" union contract: HTTPError",
-   "\"National Mediation Board\" airline: HTTPError",
-   "jet fuel prices airlines: HTTPError",
-   "airline earnings guidance quarter: HTTPError",
-   "(airline OR airlines) site:wsj.com: HTTPError",
-   "(airline OR airlines) site:nytimes.com: HTTPError",
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable"
   ]
@@ -194,7 +176,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-11-29T02:06:27Z",
+  "at": "2026-11-29T18:42:22Z",
   "latest": "2026-11-24",
   "rows": 1222,
   "diesel_close": "2026-11-25",
@@ -462,12 +444,12 @@
   ]
  },
  "cpi": {
-  "at": "2026-11-29T02:06:28Z",
+  "at": "2026-11-29T18:42:23Z",
   "cpiw": "2026-10",
   "cpiu": "2026-10"
  },
  "revsplit": {
-  "at": "2026-11-29T01:55:57Z",
+  "at": "2026-11-29T18:41:39Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -504,13 +486,11 @@
   }
  },
  "reliability": {
-  "at": "2026-11-29T02:07:46Z",
+  "at": "2026-11-29T18:42:23Z",
   "checked": "2026-11-29",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {
-   "2026-10": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-11-25T19:56:47Z",
