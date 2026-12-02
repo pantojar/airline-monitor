@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-25T20:06:16Z",
+ "generated": "2026-12-02T08:08:56Z",
  "companies": {
   "DAL": {
    "ticker": "DAL",
@@ -1197,18 +1197,27 @@
    "carrier": "United Airlines",
    "open": true,
    "craft": "flight attendants",
-   "status": "Ratified",
+   "status": "In negotiations",
    "status_source": "union",
    "news": {
-    "title": "Senior United Flight Attendants Land $100 Hr As New Contract Ratified",
-    "date": "2026-05-14",
-    "source": "Open Jaw",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVDFxdkpYNEpxMGEtcC03TkVNTU1EOGxzNG1nWFFLU3ZscGdMZHdGaHM2WHlTcTc3M1JFVjdoNUtXM1BRNF90cUJHVEhVejJwcWM3bVBhbExoZlJKNkZsSm9oUlhHUWM3QWhTUWFqVUpfbmo1dXl1eDNoVktka0NzS0RVQzhJMFRzVTBtc0kteDMzenBIOWFqekdjd0JhVjJVVEMzTGhIZG03Tlk2U2g3UkpuenhRaU03?oc=5"
+    "title": "United Airlines' flight attendants ratify deal for 31% wage hike, boarding pay",
+    "date": "2026-05-13",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNOGcxamduZXpIVHZ3RGRvcmhHV3VGMFhxZWFzVUhkakZqSkoybFpsbmR6aDJ4VGJ1cXBTdG5uLTBvbGpBaE5KLWIxZS1YMzQ1N3ZOMXcxczFOakEyQkhBNHd5RGdDbW1xVU9YMTFqdVctTFhSdFJBSXdIXzAwa0ZkLXAwcmFjODBCSC0yRmo0YW5iakhGa19GTm5SRFRyWC0yS2pFOE5sa2hwSHV3U090X1RKZWZqVVBVLVlJeUMwbU85WFd2bTJ2SFVB?oc=5"
    },
-   "status_date": "2026-05-12",
+   "status_date": "2026-11-27",
    "filing_quote": "In May 2026, the Company's flight attendants, represented by the Association of Flight Attendants (\"AFA\"), ratified a five-year agreement, effective May 31, 2026, with the Company that included improvements with respect to scheduling, reserve requirements and other quality of life improvements, as well as pay rate increases.",
    "filing_url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm",
    "union_events": [
+    {
+     "status": "In negotiations",
+     "date": "2026-11-27",
+     "source": "AFA-CWA",
+     "kind": "union",
+     "title": "War with Iran Causes Another Airline to Cease Operations, Flight Attendants Lose Jobs on Thanksgiving",
+     "url": "https://afacwa.org/war-iran-norse-shutdown/",
+     "quote": "based Flight Attendants and a first contract negotiated with the Flight Attendants including job security in the United States, seniority accrual beginning before the first flight, and the highest starting pay in the industry."
+    },
     {
      "status": "Ratified",
      "date": "2026-05-12",
@@ -1235,27 +1244,18 @@
      "title": "United AFA Keeps the Pressure On Management as Negotiations Come to DC Next Week",
      "url": "https://afacwa.org/united-afa-keeps-the-pressure-on-management-as-negotiations-come-to-dc-next-week/",
      "quote": "United Flight Attendants held a pop up picket across Washington, D.C."
-    },
-    {
-     "status": "In negotiations",
-     "date": "2026-02-07",
-     "source": "AFA-CWA",
-     "kind": "union",
-     "title": "AFA on the Hill: Labor Caucus Roundtable & United AFA Government Affairs Training",
-     "url": "https://afacwa.org/afa-on-the-hill-labor-caucus-roundtable-united-afa-government-affairs-training/",
-     "quote": "We discussed a wide range of topics, including contract negotiations – especially at United and PSA, where management continues to delay the contract Flight Attendants have earned."
     }
    ],
    "union_event": {
-    "status": "Ratified",
-    "date": "2026-05-12",
+    "status": "In negotiations",
+    "date": "2026-11-27",
     "source": "AFA-CWA",
     "kind": "union",
-    "title": "United Flight Attendants Ratify New Contract",
-    "url": "https://afacwa.org/united-flight-attendants-ratify-new-contract/",
-    "quote": "United Flight Attendants Ratify New Contract."
+    "title": "War with Iran Causes Another Airline to Cease Operations, Flight Attendants Lose Jobs on Thanksgiving",
+    "url": "https://afacwa.org/war-iran-norse-shutdown/",
+    "quote": "based Flight Attendants and a first contract negotiated with the Flight Attendants including job security in the United States, seniority accrual beginning before the first flight, and the highest starting pay in the industry."
    },
-   "status_changed": "2026-05-12"
+   "status_changed": "2026-11-27"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1623,11 +1623,11 @@
    "ticker": "UAL",
    "group_raw": "Technical Operations Maintenance Controllers",
    "carrier": "United Airlines",
-   "open": false,
+   "open": true,
    "craft": null,
-   "status": "Amendable within a year",
+   "status": "Past amendable date",
    "status_source": "10-K",
-   "status_changed": "2025-11-01"
+   "status_changed": "2026-11-01"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -2799,9 +2799,9 @@
    "carrier": "Southwest Airlines",
    "open": false,
    "craft": "passenger service",
-   "status": "Contract in effect",
+   "status": "Amendable within a year",
    "status_source": "10-K",
-   "status_changed": null
+   "status_changed": "2026-12-01"
   },
   {
    "unit": null,
@@ -2853,16 +2853,9 @@
    "carrier": "Alaska Airlines",
    "open": false,
    "craft": "flight attendants",
-   "status": "Strike vote",
-   "status_source": "news",
-   "news": {
-    "title": "Regional Flight Attendants At Alaska Airlines Expect Strike Vote 'Sooner Rather Than Later' As Contract Talks Drag On",
-    "date": "2025-12-30",
-    "source": "PYOK",
-    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxON1ZIWWVCWWJ3SmZhTGlBVVdlRG9LX2xOd1pqbVY4WGdtclFVT085TTNnelBNaWNBN293Sm92RmUzWFNTR1Y0Q2Y5Q2NJRzBfN1M1N2dULWhTYVg5WEJneElhR1F4NmhYWG9JZ01TQk9nUUY5T25zalZseWNGYkdHcVd4d3lzUk16TmcwTXdfczBYNU9BZXlLaXlNbkdjSEJ4encyR3hkdmhqTV9ZWXdaNVpEcGEwUFNxV0U2NEduaFU2RDJjemhzMjB1NzhnX2g2TWc1SUUtc25wd0JDNEN4czNnUzkxYmoxZjhaVzMwRWNtZzRw?oc=5"
-   },
-   "status_date": "2025-12-30",
-   "status_changed": "2025-12-30"
+   "status": "Contract in effect",
+   "status_source": "10-K",
+   "status_changed": "2026-12-02"
   },
   {
    "unit": "Alaska",
@@ -3298,10 +3291,10 @@
    "status_source": "union",
    "status_date": "2026-11-20",
    "news": {
-    "title": "Frontier Flight Attendants Protest for New Contract at Atlanta Airport",
-    "date": "2026-11-21",
-    "source": "Travel Radar",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbVBVRms2eTc5LUdDVS05bTJqQjFMdklnR2U2Nm5OR0NyN3Q0WW5uOUJwSlk1RHBOWGc5a0xiR0RBZjQ5WTlTamdoVlVhQjdFSHg4bVg3U2FnLTFTUXBVUktKbkxEeDk0dFpKNFotQXl6VmNEdG5yejJJUEp3RW4zQTN3dEEwWGRFSmNuRHBtZHN4aFB4TFhSVWZzSHo?oc=5"
+    "title": "Frontier flight attendants protest; Roswell road work begins",
+    "date": "2026-11-18",
+    "source": "FOX 5 Atlanta",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4aUxoNmFBQ2tnNEdVSnZHYUR4aVgxLVVPbXlXTkVvS3BUaXo2TzlEeUhQWXVXWHNEb3g3dWstUlFGREFOaHk0ZXVHTzFqMGNkMW5lUXJPV1lVR2doOGhFWWQ1ZnTSAWpBVV95cUxNd29UOHhmM0NkeDM3QkFpY0hiUnBsQjFETjZqOVo5R21zT1g0aUtBZ3BJOExnWkxZZ0tzTmNPdjRFQlNQT0RMdmQ4M1k1VmZpVGlNLTJYeU1yLVBBV2xlUC1YQUtncFdULTRn?oc=5"
    },
    "union_events": [
     {
