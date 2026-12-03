@@ -206,5 +206,18 @@
   "source_name": "AFA-CWA",
   "confirmed": "2026-12-03",
   "unit": "Horizon"
+ },
+ {
+  "ticker": "AAL",
+  "group": "Flight Attendants",
+  "override": true,
+  "status": "In negotiations",
+  "status_date": "2026-10-16",
+  "status_note": "AFA PSA Flight Attendants Are Seeing Red",
+  "source_url": "https://afacwa.org/afa-psa-flight-attendants-are-seeing-red/",
+  "source_title": "AFA PSA Flight Attendants Are Seeing Red",
+  "source_name": "AFA-CWA",
+  "confirmed": "2026-12-03",
+  "unit": "PSA"
  }
 ]
