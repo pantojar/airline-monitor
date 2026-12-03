@@ -153,12 +153,22 @@
  {
   "date": "2026-12-02",
   "tags": "Industry",
+  "kind": "Labor",
+  "headline": "PAL Airlines pilots approve strike mandate amid talks",
+  "summary": "",
+  "source": "KarloBag.eu",
+  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWG5QZGpPenNxRWhoYjN1Vl9qbUZOUmRGOGRNMXFHckprWVNvZVR2b1A4Q1dqUWYwSWhlalBneGtTSGhpNHZyYjd2YWhaWUUtcUdqOXBfSGVoMlZrY0xJTUZkMlh3cWpKT0Mtc2FwVjQ2ZWRGNDdQRDJwbVNIMW9ScTg3WGdOOWc1bzhLaUFWdzBtLVF5bFkyODA4ZFpTWDBYbXAtS0VDV2l0RGlUejdDQXFkX0J2TnM0?oc=5",
+  "id": "f16"
+ },
+ {
+  "date": "2026-12-02",
+  "tags": "Industry",
   "kind": "Headline",
   "headline": "Singapore Airlines, Tata to Invest Over $3 Billion in Struggling Air India",
   "summary": "",
   "source": "WSJ",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVnFNM2w3Y3laMXBSWFNsSlg3bTY2YWhjMUZNQ2pCeW0tOTlxN19sTkVxZl93UmlUXzFyWDNuLVN4VjVERmV6ajM5YTJNOV8tamg5NGN0WDd4S0VxSjlPbENvWm9pRHd2SEF1bl92RXpIRmdjWEpyWFZsTzVQUUhmUFZlekhQa1pIM1dOQU5KSWl3MGhvTGh2NjhtVVBodklnNWFzaDBLRGNBdWloVDJ0U21n?oc=5",
-  "id": "f16"
+  "id": "f17"
  },
  {
   "date": "2026-12-01",
@@ -168,7 +178,7 @@
   "summary": "",
   "source": "TheTravel",
   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSGp3dWlkNFJIYjh5eFppa2I5X24zZEpoZFJyU1Nyd2kySzJBWDhSMGRTWm1uYTV0dDVXZlJZdUpla3dHbW42ZlZHcWhueERaN1B5aUR3X05sU2RyOFRGZUcwQ3ExaGo2VXcyNE9mM3hjaXNaRFdoWjc2OEVRc2VzdllZUnh5LUp3OWVJanI0RlJMYmZJeHJ5TWN2VjI5cV8xTldzdHNsSTQ5VG85SFBPSlpOd3hzcW9JSGd1WVVRaw?oc=5",
-  "id": "f17"
+  "id": "f18"
  },
  {
   "date": "2026-12-01",
@@ -178,7 +188,7 @@
   "summary": "",
   "source": "Forbes",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUE0wYmt4bFhRSS1GdmxiQV84TkZ2VUNYS1ZFVGZyVXZQWE1tUC1ONFJPcEtVRWFyMjBQTVYzaXZNeGlpdjJ6X0VPMTBkaWVJVUNWUWVOS2lUT1dLVVBVaDRoRjFxWUUzWTlIZ0hvS2ZQWERNYUNVN1NMYnZRQThSYnMzQ0lscmhXYmxMMnBucHh5djJQTnZ5MjM1cmxtdnZOYzh4V1MyYzhwMVkza2c?oc=5",
-  "id": "f18"
+  "id": "f19"
  },
  {
   "date": "2026-12-01",
@@ -188,7 +198,7 @@
   "summary": "",
   "source": "NBC News",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTWxNWjdRSUQzZXpEVGtENTE0NkdPTWstX25McHd1eXg4NFNMcy1VNWN0Smk3d2tPNXBXWXBBU3FiZkRwcEpBREdBVDkzTlpqWTdtTmMtaVUxdFlxOEVyc041cFJXZmNpX1VXdVdkdmF4NkRNSndOUTE3Wm9RcFJKLURIakx4Y3ZoWkthczRWRzdtb3d0Q0sxNDVvVF8xaTBucmhyTEVzR1pmUE9hTjYyemdn?oc=5",
-  "id": "f19"
+  "id": "f20"
  },
  {
   "date": "2026-12-01",
@@ -198,7 +208,7 @@
   "summary": "",
   "source": "Seawolf Athletics",
   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPU1Q2ZTg5YlNxT282akFsWlo2b3l6WVhvV1B3c01qMlVaWW93SGxwTkE3OXY3VWRnQVYwbEhlWHRCMHdVdGN2YnVmRWh5Snl3RjI5cEdrSkd2V0xjRHIxTDQ4MjdQSlVzT180TUJOUlJHYWVSUHlvZ2VDZW5UeTV0R1RDeFFGamFYV3lzRVJ1VmJsRFFOcGtlSVp2NDFNaVlzYzZ4VVhlUGhYVXd6X1E?oc=5",
-  "id": "f20"
+  "id": "f21"
  },
  {
   "date": "2026-12-01",
@@ -208,26 +218,16 @@
   "summary": "",
   "source": "Yahoo! Finance Canada",
   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjWlRWQ2JwVTRvTmljWjRISm1sZ0xZQXFaU2xwRzQxTDJoTnU4bWRSNU85S3VzbG5PRkRiSC1iRHVjTWFtU3NsVEdsU2dGZjFvX1E?oc=5",
-  "id": "f21"
- },
- {
-  "date": "2026-12-01",
-  "tags": "ULCC",
-  "kind": "Headline",
-  "headline": "Frontier Airlines Unveils Extra-Rewarding Travel Tuesday Offer: An Additional Five Miles and Elite Status Points for Every Dollar Spent on a Flight This Month With a Bundle",
-  "summary": "",
-  "source": "Frontier Airlines",
-  "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQN2ZCZUJIYTVfdE9md0pJR2RZNWUxSjBPWE5SM0tKWV90RGF1MDFVck51czN6QnVKNExKTEFxamxYbHZJN2tweHdWODZFNzBpTE1zYU5hZ2xYN1VkUm5Ea2x6T20tcTlmUHBGSi1BMWNlZjRZQk00NmE0eWxkMzJVOU5HTGF1c29vUkRfT1AyalVwZU5hVEN2TFQ2ejdCN29IbUNYenVKc2k4b2ZtNGtrYWJNNlNYcEUwa1FrTG1XaGp0V3V6d19abG81ampaSjlVb3V5cmdrallUVlVtWlNZVlFHbXpZNi01TUhZSnQxQXdBTlhmMU5YMnF1c0VpZmVna2FuRV9Ua2tvSEN0NGtaVFNrS1YycjVqZ1AtZmFUbTlwaGpHWVlsOQ?oc=5",
   "id": "f22"
  },
  {
   "date": "2026-12-01",
   "tags": "SKYW",
   "kind": "Headline",
-  "headline": "SkyWest, Inc. (SKYW) Stock Price, News, Quote & History",
+  "headline": "SkyWest Airlines Names Jessica Mulligan SVP Flight Operations",
   "summary": "",
-  "source": "Yahoo! Finance Canada",
-  "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5CdWN6WEZZUHFNWE9nbEVEemV4WG5jRHBNVW4tYUdGS1VMbHJFRzB0c29PWVFSWm0zbUxJOTdZa3lGZ1NpLVNwdTB3Y05NOTlSZ1E?oc=5",
+  "source": "Yahoo Finance",
+  "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPNE5PZ3BlYTZkbklrUWtCUWRSLVkyV0ZFaGk5Q1c2RWd6cWRfZ2NNaWlZcTZnNEpBMGZ0SWxTLW5iZ2VMaXJJVzU1OVBqZTgyeWE5SEFPSExiZFFfb2phMkZnODZLQVgtRm9jN3pLdW0zSmI1UEtNRDVzcmtxWU13YlVEUUJZVU9kYVR5LVlLcVdZMExlWm5vdzBmWmZHYi1qaVQzRFJENA?oc=5",
   "id": "f23"
  },
  {
@@ -821,6 +821,16 @@
   "id": "f82"
  },
  {
+  "date": "2026-11-21",
+  "tags": "ULCC",
+  "kind": "Headline",
+  "headline": "Frontier launches $399 unlimited flight 'GoWild' pass with no blackout dates",
+  "summary": "",
+  "source": "WKRC",
+  "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxOM2lvaHhkNkYyWjJYSi0yWXNuenRQVFNjbURJREZRNEVDZ1ViTFlOVWZiMUdIS3lMSlMxeWdrUXFFMDQxbUxkZmdqVUx1Q3VxU1FSV2FjV1Z5NW1ZbkQ4WklRVHBjbXBRMVVSRUlPWkU0RnNJWFZBNWsxMU9MeHhTMmdlcnJMSmtrcm8wZGp4SlZIZWxHeENpMmZyOFliMkpSdUswaDc4cmh5YkpTNkV2M2pNUzczcHJ3MnBEWlUtaW55WERPSmtBUUl2X0VyRzlrZ3hKZTJoYnZiejJNVEx1bTJ3RlI5ZUVZblVQWG1pazZVQUhScGRGS3VOR0Nlc0NNQUMtdnlIVGlfUU9kdVkzSllrMlVOcGt5RVB2Nmx1WjZucURJQWVVTTdCMWJjWWE5dEc4MGlob1lrMGxLMTZFVmpwSGtUOXNQdGFZTlZFMGVLdDlNUVc2ZUc5TXZCbjZweUpMQWV1YnlvQVF5NGcwVW5CdVBaajlvTGJjZ0pSMVIzdHFITVFkWTNqTVpUVHNtUHc?oc=5",
+  "id": "f83"
+ },
+ {
   "date": "2026-11-20",
   "tags": "AAL",
   "kind": "Labor",
@@ -829,7 +839,7 @@
   "source": "American Airlines newsroom",
   "url": "https://news.aa.com/news/news-details/2026/American-celebrates-World-Childrens-Day-with-FAs-and-UNICEF-COMM-OTH-11/default.aspx",
   "company": true,
-  "id": "f83"
+  "id": "f84"
  },
  {
   "date": "2026-11-20",
@@ -839,7 +849,7 @@
   "summary": "",
   "source": "FOX 5 Atlanta",
   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQc0hzSUhQLXZIMk9JWHd3SGdkMkpOZWJIZmFqMmF6ZVdYSlhDQzR5b1dRUVJHNm5nVjA4OFVZV0dRXzFEN0pjX3g4SXM1SmdPWXJtVlkwRFRhaVZPSHRtZmw2cVYyeXhyMnJadk9oRkxfZFFic01GVE1xSTQycmZhZHl6UXN5UmtXZDNwZEk3RmFxMWYwcUxnQTVR?oc=5",
-  "id": "f84"
+  "id": "f85"
  },
  {
   "date": "2026-11-20",
@@ -849,7 +859,7 @@
   "summary": "",
   "source": "AZ Family",
   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQ2JfSjQ5R1ZjNW16YjI2cW84UEdrRWxsYUVXNktWYU4xWnFtOXFhZzdhNERwbmxqUEJQOUh1aWp3VXBRenlSMWVadl83bC1GNGU5NXVidEdIVzM0MXZiNTBTMC1JR3QwdnpNS25qcTdSaWdnU2RReWVQUTJvWm5KbWVHdWMybEMzY3g1cXFrTkN2cjE0OWhtVjJVaEw2SXhodlV2Z3c0OXp5Sm0ydEt4OUVlUWVKQlnSAcsBQVVfeXFMUHYwVW1yLWw4R1JMQkFnX0QtdlBtWEJienZwcnR5ZnN3VG9UdHBfNy1mZGVuRnloR0hLXzBzbUZTc2JQQlAyU0c0VDJYNnJPTndnSEdEdm1UV3FtT19ldjRBZGNnQ0d3akNwYkFfbFpId0pEMUtRc0g5bXBQRDFEYkF4SnNLOUU1M25hNUZqcnk0eDYwVkNFSTZWREtTRXVjRmJZLVBmc0RlZkJHZWhQMEtKZU14TWFDcnZPVERnNncybjR0VmQ0S3B4aWc?oc=5",
-  "id": "f85"
+  "id": "f86"
  },
  {
   "date": "2026-11-20",
@@ -859,7 +869,7 @@
   "summary": "",
   "source": "Business.com",
   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNDV5ZzNkSDlXYjFQOUNoRl9JaHUtMUE5T2lFdmY2NklFQm1mMzVqbTkyWDcxTGVySTFYNnBVYUR3Z2JfcTJYYnlrZnM1VUdWY2xQT3llUHYyOVhjX01faWNsUUpZTEhTTnVodnFVTGJUNGU5cEx0dUhPLUZ5QWNFUHFR?oc=5",
-  "id": "f86"
+  "id": "f87"
  },
  {
   "date": "2026-11-20",
@@ -869,7 +879,7 @@
   "summary": "",
   "source": "University of Alaska Fairbanks Athletics",
   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOEFPY2dtZUxKMFN4STZfb1Vld2VVcHFYaDhsUUMyMW9reWxQVWhCZlVCX3ctVW50SGhPZXhwNHdRR0x5NG1WaTFFbGExRHF4YnZqazk4YmdVdWtfcERqcnE3dXdRR3hFTVJHOTZpYURzOFZvTGluY0lSc2ZkNThXYnhIUVVGUHpMS1VMS3lCZWpnekVpT2kxNWNQVEdaSERZOWVfTHV2TzU1YnNUa0JUQnFaZG5MZFplYWI1aEpZWHhXSnFDLXhj?oc=5",
-  "id": "f87"
+  "id": "f88"
  },
  {
   "date": "2026-11-20",
@@ -879,7 +889,7 @@
   "summary": "",
   "source": "NerdWallet",
   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE53NW9uTG9GRkxqdWVndWltTTJpU0lGR1NNWk9EV3k0czFvZGFUZ2VreDVsLWQxVjZCcHV2MWdEUVY0eU9zUW4zVFlSbndTb1VGTC1CN21kSGNIS3hCX1dQdmVfOVpLTE9E?oc=5",
-  "id": "f88"
+  "id": "f89"
  },
  {
   "date": "2026-11-20",
@@ -889,7 +899,7 @@
   "summary": "",
   "source": "The Tico Times",
   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSmZEWGRCRXNEc1VtMndlMUNRRnRaT3p4eU85c3NZMnhlenBIaFJKQllOckZZdzJWSGR3VDFVMmNMaFhvTmFwZnNRSnU2ZFRUZ21NTHpMNXRLckdiNmoxVy1mc3JOUzRXU2lGUi0xWWNCNmgwRExDTmc2UGhVY2cxeXo0SzhxQ0JKbVM1dXNxRjBPNS14?oc=5",
-  "id": "f89"
+  "id": "f90"
  },
  {
   "date": "2026-11-20",
@@ -899,7 +909,7 @@
   "summary": "",
   "source": "Credit Karma",
   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1zSjAtTHYxd0RYYTM2ZXVUREI4NS1TLWZMZTZtMGUtWXdqTmN6bmJTYzlhSjN5OExDeEczZTdEaW5kUVN0YWRrdzZjOVh1WFJ4c0EyOEpvSmF3bWRGMTNFb2FxRnZZaWYxdU5Ra0RLYw?oc=5",
-  "id": "f90"
+  "id": "f91"
  },
  {
   "date": "2026-11-20",
@@ -909,7 +919,7 @@
   "summary": "",
   "source": "The Points Guy",
   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWFByeWo3Y1oyVU1HRVd1Zi1jUkZPdlhjZExQQkk3aDVSVEs2UWxYT3NoRUNjZWtaUUFqT0cxUno3UTJ3RFVMLU5JM1NtMUhmYkNpZU9MS2hzLTFWbW5nd2NqVmpOVmhhVFNxUjc1YzJ2Z3A1WDdOSTczeU5FLS1nMGYtR2wzdXNZTHhrd3pyQzVhU00?oc=5",
-  "id": "f91"
+  "id": "f92"
  },
  {
   "date": "2026-11-20",
@@ -919,7 +929,7 @@
   "summary": "",
   "source": "KNOP",
   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdU9yMi1wRnFHQTdoUldaaHVTZG13LTA2WG9kU1hDWWhDS0t2bzRQenBJbk9taXJDOENRNDY5NjItaW9TQ3ZfelJHRlZ3clBENk1aZ1FoT0czalREZ2RTdzl0UEpudHdQaU5SeFNpZnh1ajRHYUw4Ul9BS3Z5QXFaaThQU29kWjVJS25PQktoa0FHaGtIMUZxOGZVcWFQWV83YUtSSkZLZVNSNEdOTjdB0gHDAUFVX3lxTE95MkhVYWZ6OTZMR0JwTkdGSVJ5b1I0T3JZOHdHVXY5eUNkblBhUWlMaEpYQjV2Ml9YbGxWcHF6SXFybFNjN3JXWGljUWJfOFpIYTZuZmpZZG1DbE4zRHlBRHc1VkJnNUtzWlJvblB5cE1vWkVkT3piakZsS00zSUs3Z2VmMkRkaWg3NXM3WU5lcjFsOU1ZVm5URzQ4OTVOSXRxc0N5NkRrLWZaWGpyZl9QRV9VbkZyR2V2RXRYV3I4TmJOcw?oc=5",
-  "id": "f92"
+  "id": "f93"
  },
  {
   "date": "2026-11-20",
@@ -929,7 +939,7 @@
   "summary": "",
   "source": "AeroXplorer",
   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVVRuSGI3ZEtzSXBMMG5FRFJQTy1fWnprUWhqaGktVzZtbFp5c2RYdjhXSmpiSDV4TmxjUUNqTG5sb0M4anh3XzlCUDZQUDE5MjVGSTlyaTJYZTVNN3dJQTVkVEtoS0FGS3FBU2RDYXA4cXY2WUNtcTNRaGkzRVhGTm1hQlVaZ184Z2c1MGh2UXdfaTU5NTc2cThPQjRoeG5CRmxxMlRaVXgtaE43bGw4cS1yY1d5akJJNzNEaFp3?oc=5",
-  "id": "f93"
+  "id": "f94"
  },
  {
   "date": "2026-11-20",
@@ -939,7 +949,7 @@
   "summary": "",
   "source": "The Seattle Times",
   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQWdLOTZ3Sk1NekZqWFVwYXVNY2FFaU9MQlBPZlprMnVfNlk1VlNCTVB2YUgteTF1eE5FUGN5UDdfTVpuZmdvendXcDVZdDNJdVIyazUxRHZFRWgtTDFqY0c1N0lUV2pHZnRQN0lsR3JIcmdRQVBTQVRqUXI0ckVhbEU1TlJMX3R0TjhiRE9sSjkxSVI5WXVKd19lVDMwblppZTRjNVY2VGFOdkJ3dk9qSklxX3YzQWh3TjJjNmpGanM?oc=5",
-  "id": "f94"
+  "id": "f95"
  },
  {
   "date": "2026-11-20",
@@ -949,7 +959,7 @@
   "summary": "",
   "source": "Fox Business",
   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbUREclFXN3ZWZnM5NWtNSmE0ZjhteWI1QTNPT1BtNzByUlQtOUo3SWZiZ1NKODdFcklWYVFaQmtfYWVoclVMX0NvX0ZiWmE1b1ptampTQlNGR2k3cTlGYmZmS0lwY3NvTWtWamk4TjBydlNCRldHbkF2amQ5b2ZWQnk0RjFNU1Jsc1czMnJZaHdZNFk2MHBjTGxMYkhBdmdKY1HSAacBQVVfeXFMT2gxSC03ekozU0tVUmRKNTRRZFFRZW9Cc3NyUkNrZV9nVWNvcDhyLW41REZLc3RBel9XNGdTbUxqS0FzVVQ3QTgzTHhYN2tDanM4ZjlFcTlBX1NqUFl3OFN0SHg4TkQxYkJaQi1JNWVNUVlKRG81U3JxcXhNLURMcEg2UGRCbS1sVTFpd1VpUEtBNGV4NlVxcmdSbE55dVN1SEFkTkxYeTQ?oc=5",
-  "id": "f95"
+  "id": "f96"
  },
  {
   "date": "2026-11-20",
@@ -959,7 +969,7 @@
   "summary": "",
   "source": "Yahoo Finance",
   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUnNtOEZpN2xGUzdSMVlkSnpNS2J4U0d4bVhKNFFuOV9DRlVPUFNDd0pSbEI0empwal9lcE5mek03RXVjbENIYjR3dHBDVUFMWGljVUpiT2ljVGR6RWdiUnBVX2FNTTNlNjUzR2trdjFBaDFIdExRR2VoVTlJNUNHN2k4ejE3MFJ5NXljenZmc2JPZw?oc=5",
-  "id": "f96"
+  "id": "f97"
  },
  {
   "date": "2026-11-20",
@@ -969,7 +979,7 @@
   "summary": "",
   "source": "Seeking Alpha",
   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUUlGeFFTLVZxWlZzUzM1S2doYXNMQUJOc21OZkpSbGNQSGxOZHdZdm9XMG9rVkhfeDNuZEFsT0FtTEkzazViaURQcU95cUNwdEc0Yndhdm5QSmxleXUzSVFQYWw1aE1wWjdzQWl5cVFZR1VFMWJLWE15dzZXcWxKend0YjE1a0xSZWtsMXQ3SVNzWmpxWURGZkxLaWlKZEg5WjZfUkhpQUh2cERDRkx1TzFfYy0?oc=5",
-  "id": "f97"
+  "id": "f98"
  },
  {
   "date": "2026-11-18",
@@ -980,7 +990,7 @@
   "source": "Delta News Hub",
   "url": "https://news.delta.com/delta-cargo-partners-new-york-state-deliver-drought-relief-puerto-rico",
   "company": true,
-  "id": "f98"
+  "id": "f99"
  },
  {
   "date": "2026-11-18",
@@ -991,7 +1001,7 @@
   "source": "Alaska Air Group News Hub",
   "url": "https://news.alaskaair.com/loyalty/alaska-air-group-refreshes-atmos-rewards-visa-business-card-with-bank-of-america/",
   "company": true,
-  "id": "f99"
+  "id": "f100"
  },
  {
   "date": "2026-11-18",
@@ -1002,7 +1012,7 @@
   "source": "Frontier newsroom",
   "url": "https://news.flyfrontier.com/frontier-airlines-launches-2027-gowild-annual-pass-with-no-blackout-dates-and-expanded-early-booking-offering-immediate-access-to-unlimited-travel/",
   "company": true,
-  "id": "f100"
+  "id": "f101"
  },
  {
   "date": "2026-11-12",
@@ -1013,7 +1023,7 @@
   "source": "Southwest investor news",
   "url": "https://investors.southwest.com/news-events/press-releases/detail/1949/southwest-airlines-declares-191st-quarterly-dividend",
   "company": true,
-  "id": "f101"
+  "id": "f102"
  },
  {
   "date": "2026-11-12",
@@ -1024,7 +1034,7 @@
   "source": "JetBlue newsroom",
   "url": "https://news.jetblue.com/latest-news/press-release-details/2026/JetBlue-Announces-Vice-President-Appointments-November-2026/default.aspx",
   "company": true,
-  "id": "f102"
+  "id": "f103"
  },
  {
   "date": "2026-11-10",
@@ -1035,7 +1045,7 @@
   "source": "American Airlines newsroom",
   "url": "https://news.aa.com/news/news-details/2026/American-Airlines-strengthens-40-year-Charlotte-commitment-with-new-10-5-year-agreement-OPS-INF-11/default.aspx",
   "company": true,
-  "id": "f103"
+  "id": "f104"
  },
  {
   "date": "2026-11-04",
@@ -1046,6 +1056,6 @@
   "source": "Allegiant newsroom",
   "url": "https://newsroom.allegiantair.com/press-releases/press-release-details/2026/ALLEGIANT-TRAVEL-COMPANY-THIRD-QUARTER-2026-FINANCIAL-RESULTS/default.aspx",
   "company": true,
-  "id": "f104"
+  "id": "f105"
  }
 ]
