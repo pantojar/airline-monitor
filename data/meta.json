@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-03T16:08:42Z",
+  "at": "2026-12-03T19:07:49Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -12,7 +12,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 657912380,
-    "shares_date": "2026-09-30"
+    "shares_date": "2026-09-30",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000038/dal-20260930.htm",
+      "filed": "2026-10-09"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/27904/000130817926000345/dal014970-def14a.htm",
+      "filed": "2026-04-24"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
+      "filed": "2026-02-11"
+     }
+    }
    },
    "UAL": {
     "ok": true,
@@ -23,7 +37,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 324894375,
-    "shares_date": "2026-10-15"
+    "shares_date": "2026-10-15",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm",
+      "filed": "2026-10-21"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465926040467/tmb-20260519xdef14a.htm",
+      "filed": "2026-04-07"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000023/ual-20251231.htm",
+      "filed": "2026-02-12"
+     }
+    }
    },
    "AAL": {
     "ok": true,
@@ -34,7 +62,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 662618434,
-    "shares_date": "2026-10-16"
+    "shares_date": "2026-10-16",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000065/aal-20260930.htm",
+      "filed": "2026-10-22"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6201/000119312526187096/d83928ddef14a.htm",
+      "filed": "2026-04-28"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/6201/000000620126000014/aal-20251231.htm",
+      "filed": "2026-02-18"
+     }
+    }
    },
    "LUV": {
     "ok": true,
@@ -45,7 +87,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 489602380,
-    "shares_date": "2026-10-21"
+    "shares_date": "2026-10-21",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238026000107/luv-20260930.htm",
+      "filed": "2026-10-22"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/92380/000119312526127237/d121727ddef14a.htm",
+      "filed": "2026-03-27"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238026000004/luv-20251231.htm",
+      "filed": "2026-02-05"
+     }
+    }
    },
    "ALK": {
     "ok": true,
@@ -56,7 +112,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 112776404,
-    "shares_date": "2026-10-31"
+    "shares_date": "2026-10-31",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000049/alk-20260930.htm",
+      "filed": "2026-11-06"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/766421/000119312526132048/alk-20260330.htm",
+      "filed": "2026-03-30"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/766421/000076642126000010/alk-20251231.htm",
+      "filed": "2026-02-12"
+     }
+    }
    },
    "JBLU": {
     "ok": true,
@@ -67,7 +137,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 377351854,
-    "shares_date": "2026-09-30"
+    "shares_date": "2026-09-30",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846326000097/jblu-20260930.htm",
+      "filed": "2026-10-26"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846326000041/jblu-20260402.htm",
+      "filed": "2026-04-02"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846326000007/jblu-20251231.htm",
+      "filed": "2026-02-12"
+     }
+    }
    },
    "ULCC": {
     "ok": true,
@@ -78,7 +162,21 @@
     "quarters": 15,
     "through": "2026-09",
     "shares": 230417551,
-    "shares_date": "2026-10-23"
+    "shares_date": "2026-10-23",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1670076/000167007626000103/fron-20260930.htm",
+      "filed": "2026-10-28"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1670076/000167007626000039/fron-20260402.htm",
+      "filed": "2026-04-02"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1670076/000167007626000020/fron-20251231.htm",
+      "filed": "2026-02-18"
+     }
+    }
    },
    "ALGT": {
     "ok": true,
@@ -96,7 +194,21 @@
      "facts": 49
     },
     "shares": 27307455,
-    "shares_date": "2026-10-30"
+    "shares_date": "2026-10-30",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000065/algt-20260930.htm",
+      "filed": "2026-11-06"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000034/algt-20260513.htm",
+      "filed": "2026-05-15"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1362468/000136246826000008/algt-20251231.htm",
+      "filed": "2026-02-26"
+     }
+    }
    },
    "SNCY": {
     "ok": true,
@@ -107,7 +219,21 @@
     "quarters": 13,
     "through": "2026-03",
     "shares": 54196458,
-    "shares_date": "2026-03-31"
+    "shares_date": "2026-03-31",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1743907/000174390726000035/sncy-20260331.htm",
+      "filed": "2026-05-01"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1743907/000174390726000032/sncy-20251231.htm",
+      "filed": "2026-02-12"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1743907/000119312525097007/d824709ddef14a.htm",
+      "filed": "2025-04-25"
+     }
+    }
    },
    "SAVE": {
     "ok": true,
@@ -118,7 +244,21 @@
     "quarters": 12,
     "through": "2025-12",
     "shares": 28365259,
-    "shares_date": "2026-04-28"
+    "shares_date": "2026-04-28",
+    "filings": {
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1498710/000162828026018265/flyy-20251231.htm",
+      "filed": "2026-03-16"
+     },
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1498710/000162828025051157/save-20250930.htm",
+      "filed": "2025-11-10"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1498710/000119312524114028/d558244ddef14a.htm",
+      "filed": "2024-04-25"
+     }
+    }
    },
    "SKYW": {
     "ok": true,
@@ -137,7 +277,21 @@
      "facts": 49
     },
     "shares": 38034157,
-    "shares_date": "2026-10-23"
+    "shares_date": "2026-10-23",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/793733/000110465926120651/skyw-20260930x10q.htm",
+      "filed": "2026-10-30"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/793733/000110465926034497/skyw-20260505xdef14a.htm",
+      "filed": "2026-03-25"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/793733/000110465926016358/skyw-20251231x10k.htm",
+      "filed": "2026-02-17"
+     }
+    }
    },
    "RJET": {
     "ok": true,
@@ -148,13 +302,27 @@
     "quarters": 6,
     "through": "2026-09",
     "shares": 46750317,
-    "shares_date": "2026-10-29"
+    "shares_date": "2026-10-29",
+    "filings": {
+     "10-Q": {
+      "url": "https://www.sec.gov/Archives/edgar/data/810332/000162828026068594/rjet-20260930.htm",
+      "filed": "2026-10-30"
+     },
+     "DEF 14A": {
+      "url": "https://www.sec.gov/Archives/edgar/data/810332/000114036126014079/ny20066230x1_def14a.htm",
+      "filed": "2026-04-10"
+     },
+     "10-K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/810332/000162828026019614/rjet-20251231.htm",
+      "filed": "2026-03-19"
+     }
+    }
    }
   }
  },
- "generated": "2026-12-03T16:09:21Z",
+ "generated": "2026-12-03T19:08:51Z",
  "news": {
-  "at": "2026-12-03T16:09:19Z",
+  "at": "2026-12-03T19:08:30Z",
   "items": 102,
   "errors": [
    "Envoy Air news: unavailable",
@@ -176,7 +344,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-03T16:09:20Z",
+  "at": "2026-12-03T19:08:31Z",
   "latest": "2026-12-01",
   "rows": 1226,
   "diesel_close": "2026-12-02",
@@ -444,12 +612,12 @@
   ]
  },
  "cpi": {
-  "at": "2026-12-03T16:09:21Z",
+  "at": "2026-12-03T19:08:31Z",
   "cpiw": "2026-10",
   "cpiu": "2026-10"
  },
  "revsplit": {
-  "at": "2026-12-03T16:08:43Z",
+  "at": "2026-12-03T19:07:51Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -486,7 +654,7 @@
   }
  },
  "reliability": {
-  "at": "2026-12-03T16:09:21Z",
+  "at": "2026-12-03T19:08:51Z",
   "checked": "2026-12-03",
   "first": "2023-01",
   "latest": "2026-09",
@@ -502,5 +670,20 @@
   "dollars": 2025,
   "changed": "2026-11-18T16:43:35Z",
   "bases_missing": []
+ },
+ "tsa": {
+  "at": "2026-12-03T19:08:32+00:00",
+  "ok": true,
+  "days": 1067,
+  "latest": "2026-12-02",
+  "read_this_run": 1067,
+  "errors": []
+ },
+ "nmb": {
+  "at": "2026-12-03T19:08:51+00:00",
+  "ok": true,
+  "weekly_entries": 141,
+  "determinations": 40,
+  "errors": []
  }
 }
