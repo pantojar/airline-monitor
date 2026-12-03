@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T08:08:56Z",
+ "generated": "2026-12-03T19:30:31Z",
  "companies": {
   "DAL": {
    "ticker": "DAL",
@@ -1195,9 +1195,9 @@
    "ticker": "UAL",
    "group_raw": "Flight Attendants",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": "flight attendants",
-   "status": "In negotiations",
+   "status": "Ratified",
    "status_source": "union",
    "news": {
     "title": "United Airlines' flight attendants ratify deal for 31% wage hike, boarding pay",
@@ -1205,19 +1205,10 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNOGcxamduZXpIVHZ3RGRvcmhHV3VGMFhxZWFzVUhkakZqSkoybFpsbmR6aDJ4VGJ1cXBTdG5uLTBvbGpBaE5KLWIxZS1YMzQ1N3ZOMXcxczFOakEyQkhBNHd5RGdDbW1xVU9YMTFqdVctTFhSdFJBSXdIXzAwa0ZkLXAwcmFjODBCSC0yRmo0YW5iakhGa19GTm5SRFRyWC0yS2pFOE5sa2hwSHV3U090X1RKZWZqVVBVLVlJeUMwbU85WFd2bTJ2SFVB?oc=5"
    },
-   "status_date": "2026-11-27",
+   "status_date": "2026-05-12",
    "filing_quote": "In May 2026, the Company's flight attendants, represented by the Association of Flight Attendants (\"AFA\"), ratified a five-year agreement, effective May 31, 2026, with the Company that included improvements with respect to scheduling, reserve requirements and other quality of life improvements, as well as pay rate increases.",
    "filing_url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm",
    "union_events": [
-    {
-     "status": "In negotiations",
-     "date": "2026-11-27",
-     "source": "AFA-CWA",
-     "kind": "union",
-     "title": "War with Iran Causes Another Airline to Cease Operations, Flight Attendants Lose Jobs on Thanksgiving",
-     "url": "https://afacwa.org/war-iran-norse-shutdown/",
-     "quote": "based Flight Attendants and a first contract negotiated with the Flight Attendants including job security in the United States, seniority accrual beginning before the first flight, and the highest starting pay in the industry."
-    },
     {
      "status": "Ratified",
      "date": "2026-05-12",
@@ -1244,18 +1235,27 @@
      "title": "United AFA Keeps the Pressure On Management as Negotiations Come to DC Next Week",
      "url": "https://afacwa.org/united-afa-keeps-the-pressure-on-management-as-negotiations-come-to-dc-next-week/",
      "quote": "United Flight Attendants held a pop up picket across Washington, D.C."
+    },
+    {
+     "status": "In negotiations",
+     "date": "2026-02-07",
+     "source": "AFA-CWA",
+     "kind": "union",
+     "title": "AFA on the Hill: Labor Caucus Roundtable & United AFA Government Affairs Training",
+     "url": "https://afacwa.org/afa-on-the-hill-labor-caucus-roundtable-united-afa-government-affairs-training/",
+     "quote": "We discussed a wide range of topics, including contract negotiations – especially at United and PSA, where management continues to delay the contract Flight Attendants have earned."
     }
    ],
    "union_event": {
-    "status": "In negotiations",
-    "date": "2026-11-27",
+    "status": "Ratified",
+    "date": "2026-05-12",
     "source": "AFA-CWA",
     "kind": "union",
-    "title": "War with Iran Causes Another Airline to Cease Operations, Flight Attendants Lose Jobs on Thanksgiving",
-    "url": "https://afacwa.org/war-iran-norse-shutdown/",
-    "quote": "based Flight Attendants and a first contract negotiated with the Flight Attendants including job security in the United States, seniority accrual beginning before the first flight, and the highest starting pay in the industry."
+    "title": "United Flight Attendants Ratify New Contract",
+    "url": "https://afacwa.org/united-flight-attendants-ratify-new-contract/",
+    "quote": "United Flight Attendants Ratify New Contract."
    },
-   "status_changed": "2026-11-27"
+   "status_changed": "2026-05-12"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1455,7 +1455,7 @@
    "ticker": "UAL",
    "group_raw": "Storekeepers",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": null,
    "status": "Ratified",
    "status_source": "union",
@@ -1539,7 +1539,7 @@
    "ticker": "UAL",
    "group_raw": "Fleet Tech Instructors",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": "fleet service",
    "status": "Ratified",
    "status_source": "union",
@@ -1689,7 +1689,7 @@
    "ticker": "UAL",
    "group_raw": "Maintenance Instructors",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": null,
    "status": "Ratified",
    "status_source": "union",
@@ -1755,7 +1755,7 @@
    "ticker": "UAL",
    "group_raw": "Security Officers",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": null,
    "status": "Ratified",
    "status_source": "union",
@@ -3357,7 +3357,7 @@
    "ticker": "ULCC",
    "group_raw": "Aircraft Technicians",
    "carrier": "Frontier Airlines",
-   "open": true,
+   "open": false,
    "craft": "mechanics",
    "status": "Ratified",
    "status_source": "union",
