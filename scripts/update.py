@@ -1,4 +1,4 @@
-"""Refresh the TWU Airline Industry Monitor data files.
+"""Refresh the Airline Industry Monitor data files.
 
 Runs on a schedule (see .github/workflows/update.yml). Standard library only.
 

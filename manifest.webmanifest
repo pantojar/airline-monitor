@@ -1,7 +1,7 @@
 {
-  "name": "TWU Airline Industry Monitor",
-  "short_name": "TWU Monitor",
-  "description": "Airline financials, labor costs, bargaining, cost of living, markets, reliability and news, from the TWU Economic Analysis and Research department.",
+  "name": "Airline Monitor",
+  "short_name": "Airline Monitor",
+  "description": "Airline financials, labor costs, bargaining, cost of living, markets, reliability and news.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

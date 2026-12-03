@@ -1,9 +1,9 @@
-// Service worker for the TWU Airline Industry Monitor app.
+// Service worker for the Airline Industry Monitor app.
 // It lets the page open fast and work with no signal. It never stops fresh data from loading:
 //  - the page itself and data/*.json: try the network first, fall back to the last saved copy when offline;
 //  - d3, logos, icons and fonts: use the saved copy, and refresh it in the background.
 // Bump VERSION when this file's caching rules change; old saved copies are then cleared.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'am-shell-' + VERSION;
 const DATA = 'am-data-' + VERSION;
 const PRECACHE = [
@@ -11,9 +11,7 @@ const PRECACHE = [
   'index.html',
   'manifest.webmanifest',
   'vendor/d3.min.js',
-  'img/twu-logo-64.png',
-  'img/twu-logo-96.png',
-  'img/twu-logo-128.png',
+  'img/app-icon.svg',
   'img/app-icon-192.png',
   'img/app-icon-512.png',
   'favicon.png',

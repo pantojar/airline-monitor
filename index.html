@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TWU Airline Industry Monitor</title>
+<title>Airline Industry Monitor</title>
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 <link rel="apple-touch-icon" href="img/app-icon-180.png?v=2">
@@ -11,11 +11,11 @@
 <meta name="theme-color" content="#080082">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TWU Monitor">
+<meta name="apple-mobile-web-app-title" content="Airline Monitor">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex">
 <meta name="author" content="Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org)">
-<!-- TWU Airline Industry Monitor. Designed, built and maintained by Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org), Transport Workers Union of America, 2026. -->
+<!-- Airline Industry Monitor. Designed, built and maintained by Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org), Transport Workers Union of America, 2026. -->
 <script data-goatcounter="https://pantojar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 <style>
 :root{
  /* Airfield signage: yellow-on-black says "you are here", black-on-yellow says "you can go here".
-    Here in TWU navy and gold, from the union logo. That vocabulary is used only for navigation and controls; the data itself stays quiet. */
+    Here in navy and gold. That vocabulary is used only for navigation and controls; the data itself stays quiet. */
  --sign-light:#f9d949;--sign-navy:#080082;--rule:#080082;--sign-hover:#f2c722;--sign-on-light:#080082;--sign-on-navy:#f9d949;
  --font-anthropic-sans:Overpass,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
  --font-anthropic-serif:var(--font-anthropic-sans);
@@ -168,7 +168,7 @@ window.dash = (function () {
 #dash-root #brief h1{font-size:20pt;font-weight:800;margin:0;color:#080082}
 #dash-root #brief .b-head{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #080082}
 #dash-root #brief .b-htxt{flex:1;min-width:0}
-#dash-root #brief .b-logo{flex:none;width:0.7in;height:0.7in}
+#dash-root #brief .b-logo{flex:none;width:0.7in;height:0.7in;border-radius:22%}
 #dash-root #brief .b-sub{color:#444;font-size:9pt;margin:4px 0 0}
 #dash-root #brief h2{font-size:12pt;font-weight:800;margin:16px 0 6px;color:#080082;break-after:avoid}
 #dash-root #brief table{border-collapse:collapse;width:100%;font-size:9.5pt;break-inside:auto}
@@ -205,7 +205,7 @@ window.dash = (function () {
 #dash-root .am-stamp{display:inline-block;margin-left:10px;font-size:var(--cds-font-size-caption);font-weight:600;color:var(--color-fg-muted);background:var(--cds-chart-grid);border-radius:3px;padding:2px 7px 0;vertical-align:3px}
 #dash-root .am-flag{color:var(--color-warn);font-weight:800;margin-left:1px}
 #dash-root .am-titlerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#dash-root .am-logo{flex:none;display:block;width:96px;height:96px}
+#dash-root .am-logo{flex:none;display:block;width:96px;height:96px;border-radius:22%}
 #dash-root .am-beta{font-weight:800;font-size:14px;line-height:1;padding:7px 10px 5px;border-radius:3px;background:var(--sign-light);color:var(--sign-on-light);border:1.5px solid var(--sign-navy)}
 #dash-root .am-betanote{margin:10px 0 0;max-width:46rem;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg);background:color-mix(in srgb,var(--sign-light) 30%,var(--color-panel));border-left:3px solid var(--sign-navy);padding:8px 12px 6px;border-radius:0 3px 3px 0}
 #dash-root .am-take{color:var(--color-fg);font-size:20px;line-height:1.45;margin:18px 0 0;max-width:46rem;font-weight:400}
@@ -327,7 +327,7 @@ window.dash = (function () {
 
 <div class="am">
   <header class="am-head" id="top">
-    <div class="am-titlerow"><img class="am-logo" src="img/twu-logo-96.png" srcset="img/twu-logo-64.png 64w, img/twu-logo-96.png 96w, img/twu-logo-128.png 128w, img/twu-logo-192.png 192w, img/twu-logo-288.png 288w" sizes="(max-width:700px) 64px, 96px" width="96" height="96" alt="Transport Workers Union of America, AFL-CIO"><h1>TWU Airline Industry Monitor</h1><span class="am-beta">Beta</span></div>
+    <div class="am-titlerow"><img class="am-logo" src="img/app-icon.svg" width="96" height="96" alt=""><h1>Airline Industry Monitor</h1><span class="am-beta">Beta</span></div>
     <p class="am-asof" id="asof">Loading latest data…</p>
     <p class="am-betanote">This dashboard is still being built. Some figures and statuses may be wrong while sources are added and checked, so confirm anything important against the linked filing or source before relying on it.</p>
   </header>
@@ -1798,10 +1798,10 @@ dash.calc('dotpeer', {
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
     const neg = (v) => (num(v) !== null && num(v) < 0 ? 'neg' : '');
     const today = d3.utcFormat('%B %-d, %Y')(new Date());
-    const bhead = el('div', 'b-head'), btxt = el('div', 'b-htxt'), blogo = el('img', 'b-logo'); blogo.src = 'twu-logo.svg'; blogo.alt = 'TWU';
+    const bhead = el('div', 'b-head'), btxt = el('div', 'b-htxt'), blogo = el('img', 'b-logo'); blogo.src = 'img/app-icon.svg'; blogo.alt = '';
     bhead.append(btxt, blogo); box.append(bhead);
     btxt.append(el('h1', '', pr.carrier + ' (' + t + ')'));
-    btxt.append(el('div', 'b-sub', 'Financial brief prepared ' + today + '. Latest reported quarter: ' + ql(pr.latest) + '. Public sources: SEC filings, DOT Form 41, union websites and news. $ millions unless noted. From the TWU Airline Industry Monitor (beta): confirm key figures against the filings before relying on them.'));
+    btxt.append(el('div', 'b-sub', 'Financial brief prepared ' + today + '. Latest reported quarter: ' + ql(pr.latest) + '. Public sources: SEC filings, DOT Form 41, union websites and news. $ millions unless noted. From the Airline Industry Monitor (beta): confirm key figures against the filings before relying on them.'));
 
     // latest quarter vs a year earlier
     const rows = fin.data.filter((r) => r.ticker === t);
@@ -3736,6 +3736,18 @@ dash.calc('dotpeer', {
   #dash-root .am-mitem{appearance:none;display:block;width:100%;text-align:left;border:0;margin:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;line-height:1.1;padding:14px 14px 12px;border-radius:3px;background:var(--sign-light);color:var(--sign-on-light)}
   #dash-root .am-mitem[aria-current=page]{background:var(--sign-navy);color:var(--sign-on-navy);box-shadow:inset 0 0 0 2px var(--sign-navy),inset 0 0 0 3.5px var(--sign-on-navy)}
   #dash-root .am-mscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:20;background:rgba(8,0,40,.28)}
+
+  /* a swipeable chip row must not widen its page (it stretched the News tab past the screen edge) */
+  #dash-root .am-stack > *{min-width:0}
+
+  /* news: easier to scan on a small screen */
+  #dash-root .am-news{gap:0}
+  #dash-root .am-item{padding:14px 0 12px}
+  #dash-root .am-item:first-child{padding-top:4px}
+  #dash-root .am-item h3{font-size:17px;font-weight:700;line-height:1.38;margin:6px 0 4px;letter-spacing:0}
+  #dash-root .am-item p{font-size:15px;line-height:1.55;color:var(--color-fg)}
+  #dash-root .am-meta{font-size:12px;gap:6px;align-items:center}
+  #dash-root .am-item .am-src,#dash-root .am-item > div:last-child{font-size:13px}
 
   /* small multiples: two across instead of one */
   #dash-root .am-multi{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
