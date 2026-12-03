@@ -125,19 +125,28 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px
     set: (v) => { try { localStorage.setItem('am-admin-key', v); } catch (e) {} }, del: () => { try { localStorage.removeItem('am-admin-key'); } catch (e) {} } };
   async function gh(path, opts) {
     const r = await fetch(API + path, Object.assign({ cache: 'no-store' }, opts, { headers: Object.assign({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + KEY, 'X-GitHub-Api-Version': '2022-11-28' }, (opts || {}).headers || {}) }));
-    if (!r.ok) { const e = new Error('GitHub ' + r.status + (r.status === 401 ? ': the key was not accepted' : r.status === 403 || r.status === 404 ? ': the key cannot reach or edit this repository' : '')); e.status = r.status; throw e; }
+    if (!r.ok) {
+      // GitHub says which permission a fine-grained key lacks in this header, e.g. "contents=write"
+      const need = r.headers.get('x-accepted-github-permissions') || '';
+      let ghMsg = ''; try { ghMsg = (await r.json()).message || ''; } catch (err) {}
+      const writeNeeded = /contents=write/.test(need) || /not accessible by personal access token|resource not accessible/i.test(ghMsg);
+      const text = r.status === 401 ? 'GitHub did not accept the key (it may have expired or been revoked). Make a new one and paste it above.'
+        : writeNeeded ? 'The key can read this repository but not save to it. In GitHub, edit the key: Repository access → Only select repositories → airline-monitor, and Permissions → Contents → Read and write. Then save again; you don’t need to paste the key again.'
+        : 'GitHub ' + r.status + (ghMsg ? ': ' + ghMsg : '') + (r.status === 403 || r.status === 404 ? '. Check that the key has access to airline-monitor with Contents set to Read and write.' : '');
+      const e = new Error(text); e.status = r.status; throw e;
+    }
     return r.status === 204 ? null : r.json();
   }
   async function signIn(k, quiet) {
     KEY = k;
     try {
       const repo = await gh('/repos/' + REPO);
-      if (!repo.permissions || !repo.permissions.push) throw new Error('This key can read the repository but not edit it. Give it "Contents: Read and write".');
+      if (!repo.permissions || !repo.permissions.push) throw new Error('This GitHub account can’t edit ' + REPO + '. Sign in with a key made by the repository’s owner.');
       let login = ''; try { login = (await gh('/user')).login; } catch (e) {}
       WHO = login || 'your key';
       store.set(k);
       $('key-out').classList.add('hidden'); $('key-in').classList.remove('hidden');
-      $('key-who').textContent = 'Signed in' + (login ? ' as ' + login : '') + '. Decisions are saved to ' + REPO + ' and show on the site after the next refresh, usually within a few minutes.';
+      $('key-who').textContent = 'Signed in' + (login ? ' as ' + login : '') + '. Decisions are saved to ' + REPO + ' and show on the site after the next refresh, usually within a few minutes. (The key needs Contents: Read and write on airline-monitor; if it only has read access, saving will say so.)';
       await loadDecisions(); render();
     } catch (e) {
       KEY = null; WHO = null;
