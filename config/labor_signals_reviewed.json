@@ -52,5 +52,14 @@
   "decision": "confirmed",
   "date": "2026-12-03",
   "note": "Picketing, 2026-10-16"
+ },
+ {
+  "ticker": "AAL",
+  "unit": "PSA",
+  "group": "Flight Attendants",
+  "url": "https://afacwa.org/afa-psa-flight-attendants-are-seeing-red/",
+  "decision": "confirmed",
+  "date": "2026-12-03",
+  "note": "In negotiations, 2026-10-16"
  }
 ]
