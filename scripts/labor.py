@@ -292,7 +292,7 @@ def update_labor(root, meta, ua, carriers, force=False):
         try:
             age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(pm["at"].replace("Z", "+00:00"))
             if age < dt.timedelta(days=6) and not pm.get("errors"):
-                return False
+                return apply_reviews(root, meta)
         except ValueError:
             pass
     aliases = json.load(open(os.path.join(root, "config", "labor_names.json"), encoding="utf-8"))
@@ -453,29 +453,8 @@ def update_labor(root, meta, ua, carriers, force=False):
                         row["status"], row["status_source"], row["status_date"], row["filing_quote"], row["filing_url"] = "Ratified", "10-Q", ym, sent, tq.get("url")
                         break
                 groups.append(row)
-    # hand corrections to a 10-K group (e.g. a new contract's amendable date before the next 10-K): "override": true
-    for m in manual:
-        if not m.get("override"):
-            continue
-        for row in groups:
-            if row["ticker"] != m["ticker"] or (row.get("group") or "").lower() != (m.get("group") or "").lower() or (m.get("unit") and row.get("unit") != m["unit"]):
-                continue
-            amend = m.get("amendable")
-            if amend:
-                row["amendable"], row["amendable_text"] = amend, m.get("amendable_text") or row.get("amendable_text")
-                row["precision"] = {4: "year", 7: "month"}.get(len(amend), "day")
-                row["open"] = amend < today.isoformat()[:len(amend)]
-                if row.get("status_source") == "10-K":
-                    soon = not row["open"] and amend[:7] <= (today + dt.timedelta(days=365)).isoformat()[:7]
-                    row["status"] = "Past amendable date" if row["open"] else ("Amendable within a year" if soon else "Contract in effect")
-            # a confirmed, dated event (entered by hand or confirmed in the weekly review), with its source;
-            # a later 10-Q ratification still wins
-            if m.get("status") and (row.get("status_source") != "10-Q" or (m.get("status_date") or "") >= (row.get("status_date") or "")[:len(m.get("status_date") or "")]):
-                row["status"], row["status_source"], row["status_date"] = m["status"], "manual", m.get("status_date")
-                row["filing_quote"] = m.get("status_note")
-            if m.get("source_url"):
-                row["news"] = {"title": m.get("source_title") or m["source_url"], "url": m["source_url"], "source": m.get("source_name", ""), "date": m.get("status_date")}
-            row["manual_note"] = m.get("note")
+    # hand corrections and confirmed milestones (config/labor_groups_manual.json, "override": true)
+    apply_overrides(groups, manual, today)
     # groups the 10-K doesn't list yet (e.g. newly organized), entered by hand with "add": true
     names = {t: (rec.get("name") or next((g["carrier"] for g in groups if g["ticker"] == t), t)) for t, rec in companies.items()}
     for m in manual:
@@ -504,11 +483,7 @@ def update_labor(root, meta, ua, carriers, force=False):
     # Union posts and news headlines are SIGNALS: shown beside a group as unconfirmed, never as its status.
     # The status comes only from the 10-K, the 10-Q, or a confirmed entry in config/labor_groups_manual.json.
     # Signals already reviewed and dismissed (config/labor_signals_reviewed.json) are left out.
-    try:
-        reviewed = json.load(open(os.path.join(root, "config", "labor_signals_reviewed.json"), encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        reviewed = []
-    dismissed = {(r.get("ticker"), r.get("unit"), (r.get("group") or "").lower(), r.get("url")) for r in reviewed if r.get("decision") == "dismissed"}
+    dismissed = load_reviews(root)  # signals already confirmed or dismissed on the admin page
     for row in groups:
         evs = uevents.get((row["ticker"], row.get("unit"), row["group"])) or uevents.get((row["ticker"], row.get("unit"), row.get("group_raw", ""))) or []
         row["union_events"] = evs[:4]
@@ -529,10 +504,7 @@ def update_labor(root, meta, ua, carriers, force=False):
         key = lambda x: (row["ticker"], row.get("unit"), (row.get("group") or "").lower(), x["url"])
         sigs = sorted([x for x in sigs if key(x) not in dismissed], key=lambda x: x["date"], reverse=True)[:3]
         row["signals"] = sigs
-        # the newest signal that is newer than what's confirmed (and than the 10-K it would otherwise contradict)
-        base = max((row.get("status_date") or "") if row.get("status_source") != "10-K" else "", row.get("tenk_filed") or "")
-        new = [x for x in sigs if not base or x["date"][:len(base)] > base]
-        row["signal"] = new[0] if new and new[0]["status"] != row.get("status") else None
+        row["signal"] = newest_signal(row)
     # a new contract ratified after the amendable date the last 10-K gave: no longer open, until the next 10-K updates the date
     for row in groups:
         if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):
@@ -543,6 +515,78 @@ def update_labor(root, meta, ua, carriers, force=False):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     meta["labor"] = {"at": out["generated"], "groups": len(groups), "errors": errors, "union_sites": ureport}
+    return True
+
+
+def override_matches(row, m):
+    return (m.get("override") and row["ticker"] == m["ticker"] and (row.get("group") or "").lower() == (m.get("group") or "").lower()
+            and (not m.get("unit") or row.get("unit") == m["unit"]))
+
+
+def apply_overrides(groups, manual, today):
+    """Hand corrections to a group (e.g. a new contract's amendable date before the next 10-K) and confirmed,
+    dated milestones with their source. A later 10-Q ratification still wins over an older confirmed milestone."""
+    for m in manual:
+        for row in groups:
+            if not override_matches(row, m):
+                continue
+            amend = m.get("amendable")
+            if amend:
+                row["amendable"], row["amendable_text"] = amend, m.get("amendable_text") or row.get("amendable_text")
+                row["precision"] = {4: "year", 7: "month"}.get(len(amend), "day")
+                row["open"] = amend < today.isoformat()[:len(amend)]
+                if row.get("status_source") == "10-K":
+                    soon = not row["open"] and amend[:7] <= (today + dt.timedelta(days=365)).isoformat()[:7]
+                    row["status"] = "Past amendable date" if row["open"] else ("Amendable within a year" if soon else "Contract in effect")
+            if m.get("status") and (row.get("status_source") != "10-Q" or (m.get("status_date") or "") >= (row.get("status_date") or "")[:len(m.get("status_date") or "")]):
+                row["status"], row["status_source"], row["status_date"] = m["status"], "manual", m.get("status_date")
+                row["filing_quote"] = m.get("status_note")
+            if m.get("source_url"):
+                row["news"] = {"title": m.get("source_title") or m["source_url"], "url": m["source_url"], "source": m.get("source_name", ""), "date": m.get("status_date")}
+            row["manual_note"] = m.get("note")
+
+
+def newest_signal(row):
+    """The newest signal that is newer than what's confirmed (and than the 10-K it would otherwise contradict)."""
+    sigs = row.get("signals") or []
+    base = max((row.get("status_date") or "") if row.get("status_source") != "10-K" else "", row.get("tenk_filed") or "")
+    new = [x for x in sigs if not base or x["date"][:len(base)] > base]
+    return new[0] if new and new[0]["status"] != row.get("status") else None
+
+
+def load_reviews(root):
+    try:
+        reviewed = json.load(open(os.path.join(root, "config", "labor_signals_reviewed.json"), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        reviewed = []
+    return {(r.get("ticker"), r.get("unit"), (r.get("group") or "").lower(), r.get("url")) for r in reviewed if r.get("decision") in ("dismissed", "confirmed")}
+
+
+def apply_reviews(root, meta):
+    """Between weekly tracker runs: apply confirmations, edits and dismissals made on the admin page
+    (config/labor_groups_manual.json, config/labor_signals_reviewed.json) to the saved data/labor.json."""
+    path = os.path.join(root, "data", "labor.json")
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+        manual = json.load(open(os.path.join(root, "config", "labor_groups_manual.json"), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return False
+    before = json.dumps(data["groups"], sort_keys=True)
+    prev = json.loads(before)
+    apply_overrides(data["groups"], manual, dt.date.today())
+    done = load_reviews(root)
+    for row in data["groups"]:
+        if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):
+            row["open"] = False
+        key = lambda x: (row["ticker"], row.get("unit"), (row.get("group") or "").lower(), x["url"])
+        row["signals"] = [x for x in row.get("signals") or [] if key(x) not in done]
+        row["signal"] = newest_signal(row)
+    stamp_status_changes(data["groups"], prev)
+    if json.dumps(data["groups"], sort_keys=True) == before:
+        return False
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+    meta.setdefault("labor", {})["reviews_applied"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     return True
 
 

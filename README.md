@@ -38,11 +38,13 @@ The site can also be installed as an app with its own icon: airliners on rising 
 
 ## Bargaining statuses: confirmed vs. signals
 
-A group's **status** is only ever confirmed information: the 10-K's amendable date (and the status that follows from it), a ratification the company reports in its 10-Q, or a milestone in `config/labor_groups_manual.json` (entered by hand or confirmed in the weekly review). When sources disagree, the newest dated one wins.
+A group's **status** is only ever confirmed information: the 10-K's amendable date (and the status that follows from it), a ratification the company reports in its 10-Q, or a milestone in `config/labor_groups_manual.json` (entered by hand or confirmed on the admin page). When sources disagree, the newest dated one wins.
 
 Union website posts, airline newsroom items and news headlines are **signals**: the tracker records its best guess at what each means ("possible tentative agreement") and the page shows the newest one under the status, marked *Unconfirmed*. Signals never change a status by themselves.
 
-**Weekly review.** Every Friday morning a scheduled Claude task checks the week's new signals against their sources and sends a short list to confirm or dismiss. Confirmed milestones are added to `config/labor_groups_manual.json` as `"override": true` entries with `status`, `status_date` and the source; every decision is logged in `config/labor_signals_reviewed.json`, and dismissed signals stop appearing on the page.
+**Admin page.** `admin.html` (not linked from the site, kept out of search engines) lists every unconfirmed signal with its source. For each one you can **Confirm** it (and edit the status, date, note, source or a new amendable date first) or **Dismiss** it; the **All groups** view lets you set a status the tracker missed. Each decision is saved straight to the repository: confirmed milestones as `"override": true` entries in `config/labor_groups_manual.json`, and every decision in `config/labor_signals_reviewed.json`, so a signal isn't shown again. Saving starts the data refresh, which applies decisions right away (the full bargaining tracker still runs weekly).
+
+The page writes with a GitHub **fine-grained access key** kept only in that browser. To make one: GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → *Generate new token*. Name it (e.g. "Airline Monitor admin"), pick an expiration, choose **Only select repositories** → `pantojar/airline-monitor`, and under **Repository permissions** set **Contents** to *Read and write*. Generate it, copy it, and paste it into the admin page once on each device. Revoke it from the same GitHub page at any time.
 
 ## Sharing a view
 
