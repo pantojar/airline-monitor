@@ -206,6 +206,8 @@ window.dash = (function () {
 #dash-root .am-flag{color:var(--color-warn);font-weight:800;margin-left:1px}
 #dash-root .am-titlerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #dash-root .am-logo{flex:none;display:block;width:96px;height:96px;border-radius:22%}
+#dash-root .am-home{display:inline-flex;align-items:center;gap:inherit;flex:none;max-width:100%;color:inherit;text-decoration:none;border-radius:4px}
+#dash-root .am-home:hover h1{background:var(--sign-hover);color:var(--sign-on-light);box-shadow:inset 0 0 0 3px var(--sign-hover),inset 0 0 0 5px var(--sign-on-light)}
 #dash-root .am-beta{font-weight:800;font-size:14px;line-height:1;padding:7px 10px 5px;border-radius:3px;background:var(--sign-light);color:var(--sign-on-light);border:1.5px solid var(--sign-navy)}
 #dash-root .am-betanote{margin:10px 0 0;max-width:46rem;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg);background:color-mix(in srgb,var(--sign-light) 30%,var(--color-panel));border-left:3px solid var(--sign-navy);padding:8px 12px 6px;border-radius:0 3px 3px 0}
 #dash-root .am-take{color:var(--color-fg);font-size:20px;line-height:1.45;margin:18px 0 0;max-width:46rem;font-weight:400}
@@ -327,7 +329,7 @@ window.dash = (function () {
 
 <div class="am">
   <header class="am-head" id="top">
-    <div class="am-titlerow"><img class="am-logo" src="img/app-icon.svg" width="96" height="96" alt=""><h1>Airline Industry Monitor</h1><span class="am-beta">Beta</span></div>
+    <div class="am-titlerow"><a class="am-home" href="#peers" title="Back to Company Financials"><img class="am-logo" src="img/app-icon.svg" width="96" height="96" alt=""><h1>Airline Industry Monitor</h1></a><span class="am-beta">Beta</span></div>
     <p class="am-asof" id="asof">Loading latest data…</p>
     <p class="am-betanote">This dashboard is still being built. Some figures and statuses may be wrong while sources are added and checked, so confirm anything important against the linked filing or source before relying on it.</p>
   </header>
@@ -3878,6 +3880,17 @@ dash.calc('dotpeer', {
   phone.addEventListener && phone.addEventListener('change', function () { setOpen(false); });
   new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
   setOpen(false); sync();
+
+  // ---------- logo and title: back to Company Financials, the home page ----------
+  var home = root.querySelector('.am-home');
+  if (home) home.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;  // opening in a new tab works as a normal link
+    e.preventDefault();
+    setOpen(false);
+    var t = tabs.filter(function (b) { return b.dataset.tab === 'peers'; })[0];
+    if (t && t.getAttribute('aria-selected') !== 'true') t.click();
+    window.scrollTo(0, 0);
+  });
 
   // ---------- beta note: tap to read it all (phones) ----------
   var beta = root.querySelector('.am-betanote');
