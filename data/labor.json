@@ -2653,26 +2653,8 @@
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
    "union_events": [],
-   "signals": [
-    {
-     "kind": "news",
-     "status": "In negotiations",
-     "date": "2026-11-04",
-     "title": "PSA Pilots Extend Contract, Flight Attendant Negotiations Progress",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWksxSGhlMWZlaTQzdmp0M3ZnVXNjQ3gwQXItRHVacG95Si0tcTNZOHAxQXdyVnhBNGNnczFOMTdMQ1I1Z1JkVzMtXzIwaXlLa2ljMnpXcGJkaDN2OHhpNWR0OHlKMTFEcTBJMUpnZ19Yd2k2aWxBR2J4dVhCUTlWUE5zbVJ1TUN3R0hzdTc4cHNxaUpGeU5HRkpyNzd4R1dIZE9jZ0NzbW8tSndiSnJvWktSTW5pX2ljYmZpUF9R?oc=5",
-     "source": "Aviation Week",
-     "quote": ""
-    }
-   ],
-   "signal": {
-    "kind": "news",
-    "status": "In negotiations",
-    "date": "2026-11-04",
-    "title": "PSA Pilots Extend Contract, Flight Attendant Negotiations Progress",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWksxSGhlMWZlaTQzdmp0M3ZnVXNjQ3gwQXItRHVacG95Si0tcTNZOHAxQXdyVnhBNGNnczFOMTdMQ1I1Z1JkVzMtXzIwaXlLa2ljMnpXcGJkaDN2OHhpNWR0OHlKMTFEcTBJMUpnZ19Yd2k2aWxBR2J4dVhCUTlWUE5zbVJ1TUN3R0hzdTc4cHNxaUpGeU5HRkpyNzd4R1dIZE9jZ0NzbW8tSndiSnJvWktSTW5pX2ljYmZpUF9R?oc=5",
-    "source": "Aviation Week",
-    "quote": ""
-   },
+   "signals": [],
+   "signal": null,
    "status_changed": "2026-12-03"
   },
   {
