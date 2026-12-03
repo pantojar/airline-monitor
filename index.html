@@ -3709,6 +3709,10 @@ dash.calc('dotpeer', {
      hidden on wider screens, and every style rule sits inside the phone-width media query. -->
 <style>
 #dash-root .am-mnav,#dash-root .am-mscrim,#dash-root .am-more,#dash-root .am-showall,#dash-root .am-fold-btn,#dash-root .am-swipe,#dash-root .am-install{display:none}
+/* phones, upright or sideways (a sideways phone is wide enough to get the desktop layout): no CSV downloads or print brief */
+@media (max-width:700px),(hover:none) and (pointer:coarse) and (max-height:500px){
+  #dash-root .am-csvrow,#dash-root .am-csv,#dash-root #brief-btn{display:none}
+}
 @media (max-width:700px){
   /* header: one compact line; the beta note shrinks to one line you can tap open */
   #dash-root .am-head{padding:14px 0 0}
