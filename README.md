@@ -36,6 +36,14 @@ The site can also be installed as an app with its own icon: airliners on rising 
 
 `manifest.webmanifest` names the app and its icons. `sw.js` keeps a copy of the page and the latest data on the phone, so the app opens quickly and still shows the last data with no signal. It always tries for fresh data first. If you change `sw.js`'s caching rules, bump its `VERSION` so phones drop their old copies.
 
+## Bargaining statuses: confirmed vs. signals
+
+A group's **status** is only ever confirmed information: the 10-K's amendable date (and the status that follows from it), a ratification the company reports in its 10-Q, or a milestone in `config/labor_groups_manual.json` (entered by hand or confirmed in the weekly review). When sources disagree, the newest dated one wins.
+
+Union website posts, airline newsroom items and news headlines are **signals**: the tracker records its best guess at what each means ("possible tentative agreement") and the page shows the newest one under the status, marked *Unconfirmed*. Signals never change a status by themselves.
+
+**Weekly review.** Every Friday morning a scheduled Claude task checks the week's new signals against their sources and sends a short list to confirm or dismiss. Confirmed milestones are added to `config/labor_groups_manual.json` as `"override": true` entries with `status`, `status_date` and the source; every decision is logged in `config/labor_signals_reviewed.json`, and dismissed signals stop appearing on the page.
+
 ## Sharing a view
 
 The address keeps the tab and every selection that differs from the defaults, e.g. `#carrier?carrier=UAL&basis=ttm` or `#pay?rwwage=42.50&rwfrom=2021-06`. **Copy link to this view** under the update time copies it (on a phone it opens the share sheet). **Copy chart** above each chart copies it as a picture for slides or a memo (or saves a PNG where the browser can't copy pictures).

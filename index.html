@@ -961,7 +961,7 @@ window.dash = (function () {
   <section class="am-page am-stack" id="labor" hidden>
     <div class="am-card" id="labor-sum-card">
       <h2>Union contracts</h2>
-      <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. Status is the most recent dated event from automatic sources: the unions' own websites (announcements and posted PDFs, read group by group), the airlines' newsrooms, the company's 10-Q and 10-K, and news headlines naming the carrier, the craft and a milestone. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab. <b>Statuses are read automatically and can be wrong:</b> check the linked source before citing one. Hand-entered statuses say so.</p>
+      <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. <b>Status</b> is confirmed: it comes from the company's 10-K or 10-Q, or from a milestone checked against its source in the weekly review. <b>Unconfirmed signals</b> are what the tracker found since then on union websites, airline newsrooms and news headlines, with its best guess at what they mean; they are leads to check, not facts. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab.</p>
       <div class="am-tiles" id="labor-tiles" data-source="labor_groups">
         <div class="am-tile"><div class="k">Represented groups tracked</div><div class="v" id="lt-groups">—</div><div class="d" id="lt-groups-d">—</div></div>
         <div class="am-tile"><div class="k">Past amendable date</div><div class="v" id="lt-open">—</div><div class="d" id="lt-open-d">—</div></div>
@@ -977,8 +977,11 @@ window.dash = (function () {
 
     <div class="am-card" id="lchg-card">
       <h2>Recent changes</h2>
-      <p class="am-note">Groups whose contract status changed in the last 30 days, newest first. Follows the carrier filter above.</p>
+      <p class="am-note">Confirmed status changes in the last 30 days, newest first, then new unconfirmed signals. Follows the carrier filter above.</p>
       <ul class="am-chg" id="lchg-list" data-source="labor_groups"></ul>
+      <h3 class="fbc-h3">Unconfirmed signals</h3>
+      <p class="am-note" style="margin-top:0">Union posts and headlines from the last 30 days that may mean a change, with the tracker’s guess. They are checked in the weekly review before any status changes.</p>
+      <ul class="am-chg" id="lsig-list" data-source="labor_groups"></ul>
     </div>
 
     <div class="am-card" id="cal-card">
@@ -2602,8 +2605,8 @@ dash.calc('dotpeer', {
     median: "The company's own figure for its middle-paid employee; depends on how much work is outsourced.",
     cap: "Compensation actually paid: adds the change in value of the CEO's stock awards, so it moves with the share price.",
     amendable: 'Date the contract becomes amendable under the Railway Labor Act, from the 10-K or hand-entered.',
-    status: 'Latest dated milestone found automatically (union site, company release, 10-Q or news) or entered by hand. Follow the link to check it.',
-    source: 'The document or headline the status came from.',
+    status: 'Confirmed status: from the 10-K or 10-Q, or a milestone checked against its source in the weekly review. Below it, any newer unconfirmed signal (a union post or headline) with the tracker’s guess.',
+    source: 'The document the confirmed status came from.',
   };
   function applyTips() {
     root.querySelectorAll('table.am-t thead th').forEach((th) => {
@@ -3494,25 +3497,21 @@ dash.calc('dotpeer', {
       document.querySelector('#labor-table tbody').replaceChildren(...sorted.map((r) => {
         const tr = document.createElement('tr'); tr.dataset.key = [r.ticker, r.unit || '', r.group].join(',');
         const st = td('', 'l ws'); const pill = document.createElement('span'); pill.className = 'am-pill'; pill.style.color = lcat(r.status)[1];
-        const link = r.status_source === 'union' && r.union_event ? r.union_event.url : r.status_source === '10-Q' ? r.filing_url : r.news ? r.news.url : null;
+        const link = r.status_source === '10-Q' ? r.filing_url : r.status_source === 'manual' && r.news ? r.news.url : null;
         if (link && /^https:\/\//.test(link)) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.status; pill.append(a); } else pill.textContent = r.status;
         st.append(pill);
         if (r.status_date && r.status_source !== '10-K') { const d = document.createElement('div'); d.style.color = 'var(--color-fg-muted)'; d.style.marginTop = '3px';
-          d.textContent = (r.status_date.length === 7 ? d3.utcFormat('%b %Y')(new Date(r.status_date + '-15T00:00:00Z')) : d3.utcFormat('%b %-d, %Y')(new Date(r.status_date.slice(0, 10) + 'T00:00:00Z'))) + ' · ' + (r.status_source === 'union' && r.union_event ? r.union_event.source : r.status_source === '10-Q' ? '10-Q' : r.status_source === '10-K' ? '10-K' : r.status_source === 'manual' ? 'entered by hand' : 'news');
+          d.textContent = (r.status_date.length === 7 ? d3.utcFormat('%b %Y')(new Date(r.status_date + '-15T00:00:00Z')) : d3.utcFormat('%b %-d, %Y')(new Date(r.status_date.slice(0, 10) + 'T00:00:00Z'))) + ' · ' + (r.status_source === '10-Q' ? '10-Q' : 'confirmed');
           st.append(d); }
+        if (r.signal) st.append(signalLine(r.signal));
         const src = td('', 'l w');
-        if (r.status_source === 'union' && r.union_event) { const e = r.union_event; const a = document.createElement('a'); a.href = e.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = e.title; a.style.color = 'inherit';
-          const q = document.createElement('div'); q.style.color = 'var(--color-fg-muted)'; q.textContent = '“' + e.quote.slice(0, 220) + (e.quote.length > 220 ? '…' : '') + '”';
-          src.append(a, q); }
+        if (false) {}
         else if (r.status_source === 'manual' && r.filing_quote) {
           if (r.news && /^https:\/\//.test(r.news.url)) { const a = document.createElement('a'); a.href = r.news.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.news.title; a.style.color = 'inherit';
             const m = document.createElement('span'); m.style.color = 'var(--color-fg-muted)'; m.textContent = r.news.source ? ' — ' + r.news.source : '';
             const q = document.createElement('div'); q.style.color = 'var(--color-fg-muted)'; q.textContent = r.filing_quote; src.append(a, m, q); }
           else src.textContent = r.filing_quote; }
         else if (r.status_source === '10-Q' && r.filing_quote) src.textContent = '“' + r.filing_quote.slice(0, 220) + (r.filing_quote.length > 220 ? '…' : '') + '”';
-        else if (r.news) { const a = document.createElement('a'); a.href = r.news.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = r.news.title; a.style.color = 'inherit';
-          const m = document.createElement('span'); m.style.color = 'var(--color-fg-muted)'; m.textContent = ' — ' + (r.news.source || '');
-          src.append(a, m); }
         else if (r.footnote) src.textContent = r.footnote;
         if (r.open && r.status !== 'Ratified') tr.style.fontWeight = 'var(--cds-font-weight-medium)';
         tr.append(td(r.carrier, 'l'), td(r.group, 'l wg'), td(r.union || '—', 'l am-hn wu'), td(r.employees ? d3.format(',')(r.employees) : '—'), td(amText(r), 'l'), st, td(r.status_changed ? dfmt(r.status_changed) : '—'), src);
@@ -3928,9 +3927,19 @@ dash.calc('dotpeer', {
   // ---------- Bargaining: recent status changes and NMB activity ----------
   function statusPill(r) {
     const pill = document.createElement('span'); pill.className = 'am-pill'; pill.style.color = lcat(r.status)[1];
-    const link = r.status_source === 'union' && r.union_event ? r.union_event.url : r.status_source === '10-Q' ? r.filing_url : r.news ? r.news.url : null;
+    const link = r.status_source === '10-Q' ? r.filing_url : r.status_source === 'manual' && r.news ? r.news.url : null;
     if (link && /^https:\/\//.test(link)) pill.append(extLink(link, r.status)); else pill.textContent = r.status;
     return pill;
+  }
+  // an unconfirmed signal: the tracker's guess, labeled as such, with the post or headline it came from
+  function signalLine(sg) {
+    const d = document.createElement('div'); d.className = 'am-signal';
+    const k = document.createElement('span'); k.className = 'am-signal-k'; k.textContent = 'Unconfirmed:';
+    const pill = document.createElement('span'); pill.className = 'am-pill am-pill-u'; pill.style.color = lcat(sg.status)[1]; pill.textContent = 'possible ' + sg.status.charAt(0).toLowerCase() + sg.status.slice(1);
+    const when = document.createTextNode(' ' + dfmt(sg.date.slice(0, 10)) + ' · ');
+    const a = extLink(sg.url, sg.title, sg.quote ? '“' + sg.quote.slice(0, 300) + '”' : ''); a.className = 'am-signal-a';
+    d.append(k, document.createTextNode(' '), pill, when, a, document.createTextNode(sg.source ? ' (' + sg.source + ')' : ''));
+    return d;
   }
   function drawLaborExtras(P) {
     const lg = dash.data('labor_groups'), lc = P.lcarrier || 'All';
@@ -3938,6 +3947,19 @@ dash.calc('dotpeer', {
       const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
       const rows = lg.data.filter((r) => (lc === 'All' || r.carrier === lc) && r.status_changed && r.status_changed.slice(0, 10) >= cut)
         .sort((a, b) => (a.status_changed < b.status_changed ? 1 : -1));
+      const sl = document.getElementById('lsig-list');
+      const sig = lg.data.filter((r) => (lc === 'All' || r.carrier === lc) && r.signal && r.signal.date.slice(0, 10) >= cut).sort((a, b) => (a.signal.date < b.signal.date ? 1 : -1));
+      if (!sig.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No new signals in the last 30 days' + (lc === 'All' ? '.' : ' for ' + lc + '.'); sl.replaceChildren(li); }
+      else sl.replaceChildren(...sig.map((r) => {
+        const li = document.createElement('li');
+        const dt = document.createElement('span'); dt.className = 'am-chg-d'; dt.textContent = d3.utcFormat('%b %-d')(new Date(r.signal.date.slice(0, 10) + 'T12:00:00Z'));
+        const who = document.createElement('span'); who.className = 'am-chg-w';
+        const b = document.createElement('b'); b.textContent = (r.unit && r.unit !== 'Mainline' ? r.unit : r.carrier) + ' · ' + r.group;
+        const ln = signalLine(r.signal); ln.querySelector('.am-signal-k').remove();
+        who.append(b, ln);
+        const now = document.createElement('span'); now.className = 'am-chg-s'; now.append(document.createTextNode('confirmed: '), statusPill(r));
+        li.append(dt, who, now); return li;
+      }));
       const ul = document.getElementById('lchg-list');
       if (!rows.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No status changes in the last 30 days' + (lc === 'All' ? '.' : ' for ' + lc + '.'); ul.replaceChildren(li); }
       else ul.replaceChildren(...rows.map((r) => {
@@ -4134,6 +4156,10 @@ dash.calc('dotpeer', {
 #dash-root .am-chg .am-chg-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:nowrap}
 #dash-root .am-chg li.am-empty-li{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 #dash-root #cnews-h{margin-bottom:var(--cds-gap-sm)}
+#dash-root .am-signal{margin-top:5px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:normal;line-height:1.45;max-width:28rem}
+#dash-root .am-signal-k{font-weight:700}
+#dash-root .am-pill.am-pill-u{border-style:dashed;font-weight:600;opacity:.9}
+#dash-root .am-signal-a{color:inherit}
 #dash-root .am-copylink{display:inline-block;margin-top:4px;font-size:var(--cds-font-size-caption)}
 #dash-root #nmb-weekly td.w{min-width:16rem;max-width:34rem}
 @media (max-width:700px){
