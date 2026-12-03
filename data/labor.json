@@ -1122,26 +1122,8 @@
    "status_source": "10-K",
    "tenk_filed": "2026-02-11",
    "union_events": [],
-   "signals": [
-    {
-     "kind": "news",
-     "status": "In negotiations",
-     "date": "2026-08-19",
-     "title": "Delta Pilots Detail Why Scheduling Talks Broke Down as Cancellations Rise",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQktJdm5VU3hia1lBRU9NekNKVXR3TXNkdjBNUlVZTlB2QkZOOXB0Ump3cmlBcWZ5UEo0RVJnWW9KNHVmMVBNTTgwNlpYcnRFQnU2U2MyM25sTzc1SWw3bmR1X0gtWlY3ZDI5WGVXVm9RY3o2T041ZmRTMlgxZEZRNnk0VWk2dlFJa3ZLRFFn?oc=5",
-     "source": "Skift",
-     "quote": ""
-    }
-   ],
-   "signal": {
-    "kind": "news",
-    "status": "In negotiations",
-    "date": "2026-08-19",
-    "title": "Delta Pilots Detail Why Scheduling Talks Broke Down as Cancellations Rise",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQktJdm5VU3hia1lBRU9NekNKVXR3TXNkdjBNUlVZTlB2QkZOOXB0Ump3cmlBcWZ5UEo0RVJnWW9KNHVmMVBNTTgwNlpYcnRFQnU2U2MyM25sTzc1SWw3bmR1X0gtWlY3ZDI5WGVXVm9RY3o2T041ZmRTMlgxZEZRNnk0VWk2dlFJa3ZLRFFn?oc=5",
-    "source": "Skift",
-    "quote": ""
-   },
+   "signals": [],
+   "signal": null,
    "status_changed": "2025-12-31"
   },
   {
@@ -1314,8 +1296,8 @@
    "carrier": "United Airlines",
    "open": true,
    "craft": "fleet service",
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Contract rejected",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1358,15 +1340,6 @@
    "signals": [
     {
      "kind": "union",
-     "status": "Contract rejected",
-     "date": "2026-06-26",
-     "title": "Ratification.Results.JUN2026",
-     "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
-     "source": "IAM District 141",
-     "quote": "Fleet Service, Passenger Service, and Central Load Planners did not ratify their tentative agreements.;"
-    },
-    {
-     "kind": "union",
      "status": "Tentative agreement",
      "date": "2026-05-26",
      "title": "Fleet Service Employees Tentative Agreement 2026 All Markup",
@@ -1384,16 +1357,17 @@
      "quote": "Passenger Service and Fleet Service Contract Update Negotiations continued to center on overtime, specifically the Company’s use of mandatory overtime.;"
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Contract rejected",
-    "date": "2026-06-26",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-06-26",
+   "filing_quote": "Ratification.Results.JUN2026",
+   "news": {
     "title": "Ratification.Results.JUN2026",
     "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
     "source": "IAM District 141",
-    "quote": "Fleet Service, Passenger Service, and Central Load Planners did not ratify their tentative agreements.;"
+    "date": "2026-06-26"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1431,8 +1405,8 @@
    "carrier": "United Airlines",
    "open": true,
    "craft": "passenger service",
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Contract rejected",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1475,15 +1449,6 @@
    "signals": [
     {
      "kind": "union",
-     "status": "Contract rejected",
-     "date": "2026-06-26",
-     "title": "Ratification.Results.JUN2026",
-     "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
-     "source": "IAM District 141",
-     "quote": "Fleet Service, Passenger Service, and Central Load Planners did not ratify their tentative agreements.;"
-    },
-    {
-     "kind": "union",
      "status": "Tentative agreement",
      "date": "2026-05-26",
      "title": "Passenger Service Employees Tentative Agreement 2026 All Markup",
@@ -1501,16 +1466,17 @@
      "quote": "Passenger Service and Fleet Service Contract Update Negotiations continued to center on overtime, specifically the Company’s use of mandatory overtime.;"
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Contract rejected",
-    "date": "2026-06-26",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-06-26",
+   "filing_quote": "Ratification.Results.JUN2026",
+   "news": {
     "title": "Ratification.Results.JUN2026",
     "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
     "source": "IAM District 141",
-    "quote": "Fleet Service, Passenger Service, and Central Load Planners did not ratify their tentative agreements.;"
+    "date": "2026-06-26"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1526,8 +1492,8 @@
    "carrier": "United Airlines",
    "open": true,
    "craft": "mechanics",
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Contract rejected",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1542,15 +1508,6 @@
    ],
    "signals": [
     {
-     "kind": "news",
-     "status": "Contract rejected",
-     "date": "2026-09-24",
-     "title": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13cm9TU3hGLWRxaGhwVnpFN0hZcFU5RlRqb0k1OE53UFV4YkN3d1cyTjhaQURXSVB4bWVCM290bEVES0U1cjBCcG40c25CT0V4YjJlZXZjSGRwVmZ0UVRNNVRqcFJPbjNB?oc=5",
-     "source": "World Socialist Web Site",
-     "quote": ""
-    },
-    {
      "kind": "union",
      "status": "Tentative agreement",
      "date": "2026-07-21",
@@ -1560,16 +1517,17 @@
      "quote": "Press Releases Teamsters Land Industry-Leading Deal at United Airlines 2026.07.21 Union Secures Agreement in Principle for 11,000 Mechanics and Related Employees Nationwide Press Contact: Lena Melentijevic Phone: (347) 208-2279 Email: LMelentijevic@teamster.org (WASHINGTON) – The Teamsters Union has reached an agreement in principle with United Airlines (UA) on a new contract for more than 11,000 "
     }
    ],
-   "signal": {
-    "kind": "news",
-    "status": "Contract rejected",
-    "date": "2026-09-24",
+   "signal": null,
+   "status_changed": "2026-09-24",
+   "status_date": "2026-09-24",
+   "filing_quote": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
+   "news": {
     "title": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13cm9TU3hGLWRxaGhwVnpFN0hZcFU5RlRqb0k1OE53UFV4YkN3d1cyTjhaQURXSVB4bWVCM290bEVES0U1cjBCcG40c25CT0V4YjJlZXZjSGRwVmZ0UVRNNVRqcFJPbjNB?oc=5",
     "source": "World Socialist Web Site",
-    "quote": ""
+    "date": "2026-09-24"
    },
-   "status_changed": "2024-12-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1583,10 +1541,10 @@
    "ticker": "UAL",
    "group_raw": "Storekeepers",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": null,
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Ratified",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1630,15 +1588,6 @@
     {
      "kind": "union",
      "status": "Ratified",
-     "date": "2026-08-19",
-     "title": "Storekeeper Employees Agreement 2026-2031 Ratified",
-     "url": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf",
-     "source": "IAM District 141",
-     "quote": "Storekeeper Employees Agreement 2026-2031 Ratified."
-    },
-    {
-     "kind": "union",
-     "status": "Ratified",
      "date": "2026-06-26",
      "title": "Ratification.Results.JUN2026",
      "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
@@ -1655,16 +1604,17 @@
      "quote": "“The Towson, Maryland location was the first Apple store in the country to unionize and secure a negotiated collective bargaining agreement with the company,” the letter to NLRB General Counsel Crystal Carey states .;"
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Ratified",
-    "date": "2026-08-19",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-08-19",
+   "filing_quote": "Storekeeper Employees Agreement 2026-2031 Ratified",
+   "news": {
     "title": "Storekeeper Employees Agreement 2026-2031 Ratified",
     "url": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf",
     "source": "IAM District 141",
-    "quote": "Storekeeper Employees Agreement 2026-2031 Ratified."
+    "date": "2026-08-19"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1700,10 +1650,10 @@
    "ticker": "UAL",
    "group_raw": "Fleet Tech Instructors",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": "fleet service",
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Ratified",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1747,15 +1697,6 @@
     {
      "kind": "union",
      "status": "Ratified",
-     "date": "2026-08-19",
-     "title": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
-     "url": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf",
-     "source": "IAM District 141",
-     "quote": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified."
-    },
-    {
-     "kind": "union",
-     "status": "Ratified",
      "date": "2026-06-26",
      "title": "Ratification.Results.JUN2026",
      "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
@@ -1772,16 +1713,17 @@
      "quote": "Fleet Technical Instructors and Related Employees Tentative Agreement 2026 All Markup-2."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Ratified",
-    "date": "2026-08-19",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-08-19",
+   "filing_quote": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
+   "news": {
     "title": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
     "url": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf",
     "source": "IAM District 141",
-    "quote": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified."
+    "date": "2026-08-19"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1841,8 +1783,8 @@
    "carrier": "United Airlines",
    "open": true,
    "craft": null,
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Contract rejected",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1867,15 +1809,6 @@
    "signals": [
     {
      "kind": "union",
-     "status": "Contract rejected",
-     "date": "2026-06-26",
-     "title": "Ratification.Results.JUN2026",
-     "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
-     "source": "IAM District 141",
-     "quote": "Fleet Service, Passenger Service, and Central Load Planners did not ratify their tentative agreements.;"
-    },
-    {
-     "kind": "union",
      "status": "Tentative agreement",
      "date": "2026-05-26",
      "title": "Central Load Planner Employees Tentative Agreement 2026 All Markup",
@@ -1884,16 +1817,17 @@
      "quote": "Central Load Planner Employees Tentative Agreement 2026 All Markup."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Contract rejected",
-    "date": "2026-06-26",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-06-26",
+   "filing_quote": "Ratification.Results.JUN2026",
+   "news": {
     "title": "Ratification.Results.JUN2026",
     "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
     "source": "IAM District 141",
-    "quote": "Fleet Service, Passenger Service, and Central Load Planners did not ratify their tentative agreements.;"
+    "date": "2026-06-26"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1907,10 +1841,10 @@
    "ticker": "UAL",
    "group_raw": "Maintenance Instructors",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": null,
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Ratified",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -1954,15 +1888,6 @@
     {
      "kind": "union",
      "status": "Ratified",
-     "date": "2026-08-19",
-     "title": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
-     "url": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf",
-     "source": "IAM District 141",
-     "quote": "Maintenance Instructor Employees Agreement 2026-2031 Ratified."
-    },
-    {
-     "kind": "union",
-     "status": "Ratified",
      "date": "2026-06-26",
      "title": "Ratification.Results.JUN2026",
      "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
@@ -1979,16 +1904,17 @@
      "quote": "Maintenance Instructor Employees Tentative Agreement 2026 All Markup."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Ratified",
-    "date": "2026-08-19",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-08-19",
+   "filing_quote": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
+   "news": {
     "title": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
     "url": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf",
     "source": "IAM District 141",
-    "quote": "Maintenance Instructor Employees Agreement 2026-2031 Ratified."
+    "date": "2026-08-19"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -2002,10 +1928,10 @@
    "ticker": "UAL",
    "group_raw": "Security Officers",
    "carrier": "United Airlines",
-   "open": true,
+   "open": false,
    "craft": null,
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Ratified",
+   "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -2040,15 +1966,6 @@
     {
      "kind": "union",
      "status": "Ratified",
-     "date": "2026-08-19",
-     "title": "Security Officer Employees Agreement 2026-2031 Ratified",
-     "url": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf",
-     "source": "IAM District 141",
-     "quote": "Security Officer Employees Agreement 2026-2031 Ratified."
-    },
-    {
-     "kind": "union",
-     "status": "Ratified",
      "date": "2026-06-26",
      "title": "Ratification.Results.JUN2026",
      "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
@@ -2065,16 +1982,17 @@
      "quote": "Security Officer Employees Tentative Agreement 2026 All Markup."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Ratified",
-    "date": "2026-08-19",
+   "signal": null,
+   "status_changed": "2026-06-26",
+   "status_date": "2026-08-19",
+   "filing_quote": "Security Officer Employees Agreement 2026-2031 Ratified",
+   "news": {
     "title": "Security Officer Employees Agreement 2026-2031 Ratified",
     "url": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf",
     "source": "IAM District 141",
-    "quote": "Security Officer Employees Agreement 2026-2031 Ratified."
+    "date": "2026-08-19"
    },
-   "status_changed": "2025-05-01"
+   "manual_note": null
   },
   {
    "unit": "United Ground Express, Inc.",
@@ -2112,31 +2030,22 @@
    "carrier": "American Airlines",
    "open": false,
    "craft": "pilots",
-   "status": "Amendable within a year",
-   "status_source": "10-K",
+   "status": "In negotiations",
+   "status_source": "manual",
    "tenk_filed": "2026-02-18",
    "union_events": [],
-   "signals": [
-    {
-     "kind": "news",
-     "status": "In negotiations",
-     "date": "2026-09-17",
-     "title": "American pilots question CEO as contract talks begin",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaXFLbE1LNmQwZEZMb0RLMXpadXlEMlFHdVBaeDJUX3JPQjU0ekZ1ZWRNODR1SHAxUUZVZklSMG1JNnZXU213aXdfZVJJV3N3NUNFMFQwX3NvLTA2Y1diTEdrLVNlVkNyYlRCQ29yRktKSkJocjdFbnJ1cXg0S24tc1JjMVZ6ZHNwcjVpTGpWemc?oc=5",
-     "source": "InsideFlyer",
-     "quote": ""
-    }
-   ],
-   "signal": {
-    "kind": "news",
-    "status": "In negotiations",
-    "date": "2026-09-17",
+   "signals": [],
+   "signal": null,
+   "status_changed": "2026-09-17",
+   "status_date": "2026-09-17",
+   "filing_quote": "American pilots question CEO as contract talks begin",
+   "news": {
     "title": "American pilots question CEO as contract talks begin",
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaXFLbE1LNmQwZEZMb0RLMXpadXlEMlFHdVBaeDJUX3JPQjU0ekZ1ZWRNODR1SHAxUUZVZklSMG1JNnZXU213aXdfZVJJV3N3NUNFMFQwX3NvLTA2Y1diTEdrLVNlVkNyYlRCQ29yRktKSkJocjdFbnJ1cXg0S24tc1JjMVZ6ZHNwcjVpTGpWemc?oc=5",
     "source": "InsideFlyer",
-    "quote": ""
+    "date": "2026-09-17"
    },
-   "status_changed": "2026-01-01"
+   "manual_note": null
   },
   {
    "unit": "Mainline",
@@ -2780,8 +2689,8 @@
    "carrier": "PSA Airlines",
    "open": true,
    "craft": "flight attendants",
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "In negotiations",
+   "status_source": "manual",
    "tenk_filed": "2026-02-18",
    "union_events": [
     {
@@ -2823,15 +2732,6 @@
    ],
    "signals": [
     {
-     "kind": "union",
-     "status": "In negotiations",
-     "date": "2026-10-16",
-     "title": "AFA PSA Flight Attendants Are Seeing Red",
-     "url": "https://afacwa.org/afa-psa-flight-attendants-are-seeing-red/",
-     "source": "AFA-CWA",
-     "quote": "AFA PSA Flight Attendants are wearing their Contract Now lanyards en masse to show management they stand behind their negotiators and won’t accept insulting, demoralizing proposals at the negotiating table."
-    },
-    {
      "kind": "news",
      "status": "Picketing",
      "date": "2026-09-01",
@@ -2850,16 +2750,17 @@
      "quote": "PSA Flight Attendants Reach Tentative Agreement."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "In negotiations",
-    "date": "2026-10-16",
+   "signal": null,
+   "status_changed": "2026-10-16",
+   "status_date": "2026-10-16",
+   "filing_quote": "AFA PSA Flight Attendants Are Seeing Red",
+   "news": {
     "title": "AFA PSA Flight Attendants Are Seeing Red",
     "url": "https://afacwa.org/afa-psa-flight-attendants-are-seeing-red/",
     "source": "AFA-CWA",
-    "quote": "AFA PSA Flight Attendants are wearing their Contract Now lanyards en masse to show management they stand behind their negotiators and won’t accept insulting, demoralizing proposals at the negotiating table."
+    "date": "2026-10-16"
    },
-   "status_changed": "2023-01-01"
+   "manual_note": null
   },
   {
    "unit": "PSA",
@@ -3054,26 +2955,8 @@
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
    "union_events": [],
-   "signals": [
-    {
-     "kind": "news",
-     "status": "Picketing",
-     "date": "2026-07-23",
-     "title": "Southwest flight attendant detained by ICE as co-workers, union rally to support",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVTF5ajNNZGJWZ2wyOVpnRlVFdWV3Y0hZM3JMUGRSdmxoZlY1bmU5a0x4OWlBcXh2blVjSFFnQUpTRVpCbUVoTEllTW12UkljVzUtSFBmUy1sUEhLWVVsSWswRWIzVXZvUVVMcnlIOXpSeE1MTWh1V0NrT3k3SFlTSmEyY0lrS3p6bDhfNDNiZndvX01GXzRNbUxuVmRyNjdNVW9tb3Z2NnNIYlhpdHZNdmh6LWJwTlpNV3lObGkzNFVVQVpsNzI5YXpKNNIB0wFBVV95cUxQNThIdG9mVEI3MUhONUtEVjRVeUE3OTlTMlNKc0hIZlJUWkI2MDQ5ZHk1RkF1akJaVUNfM01yY01HOWxjXzF5d3F2WUpUamV5R0JJbi0tYm5GV25RZG1lMTlzR3VhX0hiLXlHS0FkV0RGVXdiMm52SDgwMlBaVUNrNDJKQTRnZExOTVJyQWtoN291ejRBeVBvNUlDeWtDYndBcFZaSEp5R3RzcW9mN2ExbVdUWGhZUHIwNE9vN1pocWdPMmllRThNeVBiVFRUMFF1Yksw?oc=5",
-     "source": "NBC 5 Dallas-Fort Worth",
-     "quote": ""
-    }
-   ],
-   "signal": {
-    "kind": "news",
-    "status": "Picketing",
-    "date": "2026-07-23",
-    "title": "Southwest flight attendant detained by ICE as co-workers, union rally to support",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNVTF5ajNNZGJWZ2wyOVpnRlVFdWV3Y0hZM3JMUGRSdmxoZlY1bmU5a0x4OWlBcXh2blVjSFFnQUpTRVpCbUVoTEllTW12UkljVzUtSFBmUy1sUEhLWVVsSWswRWIzVXZvUVVMcnlIOXpSeE1MTWh1V0NrT3k3SFlTSmEyY0lrS3p6bDhfNDNiZndvX01GXzRNbUxuVmRyNjdNVW9tb3Z2NnNIYlhpdHZNdmh6LWJwTlpNV3lObGkzNFVVQVpsNzI5YXpKNNIB0wFBVV95cUxQNThIdG9mVEI3MUhONUtEVjRVeUE3OTlTMlNKc0hIZlJUWkI2MDQ5ZHk1RkF1akJaVUNfM01yY01HOWxjXzF5d3F2WUpUamV5R0JJbi0tYm5GV25RZG1lMTlzR3VhX0hiLXlHS0FkV0RGVXdiMm52SDgwMlBaVUNrNDJKQTRnZExOTVJyQWtoN291ejRBeVBvNUlDeWtDYndBcFZaSEp5R3RzcW9mN2ExbVdUWGhZUHIwNE9vN1pocWdPMmllRThNeVBiVFRUMFF1Yksw?oc=5",
-    "source": "NBC 5 Dallas-Fort Worth",
-    "quote": ""
-   },
+   "signals": [],
+   "signal": null,
    "status_changed": "2026-12-03"
   },
   {
