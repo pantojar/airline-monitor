@@ -193,5 +193,18 @@
   "source_name": "IAM District 142",
   "confirmed": "2026-12-03",
   "unit": "PSA"
+ },
+ {
+  "ticker": "ALK",
+  "group": "Flight attendants",
+  "override": true,
+  "status": "Picketing",
+  "status_date": "2026-10-16",
+  "status_note": "Horizon AFA Flight Attendants Picket Across the System",
+  "source_url": "https://afacwa.org/horizon-afa-flight-attendants-picket-across-the-system/",
+  "source_title": "Horizon AFA Flight Attendants Picket Across the System",
+  "source_name": "AFA-CWA",
+  "confirmed": "2026-12-03",
+  "unit": "Horizon"
  }
 ]
