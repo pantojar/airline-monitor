@@ -341,6 +341,20 @@ def latest_filing(cf):
     return {"form": best[0], "filed": best[1]} if best else None
 
 
+FILING_FORMS = ("10-Q", "10-K", "DEF 14A")
+
+
+def latest_filing_links(submissions):
+    """{form: {"url", "filed"}} for the newest 10-Q, 10-K and proxy (DEF 14A) in EDGAR's submissions feed."""
+    rec = submissions.get("filings", {}).get("recent", {})
+    cik = int(submissions.get("cik", 0) or 0)
+    out = {}
+    for form, acc, doc, filed in zip(rec.get("form", []), rec.get("accessionNumber", []), rec.get("primaryDocument", []), rec.get("filingDate", [])):
+        if form in FILING_FORMS and form not in out and doc:  # the list is newest first
+            out[form] = {"url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}", "filed": filed}
+    return out
+
+
 def shares_outstanding(cf):
     """(shares, as-of date) from the cover page of the latest 10-Q/10-K, summed across share classes."""
     u = cf.get("facts", {}).get("dei", {}).get("EntityCommonStockSharesOutstanding", {}).get("units", {}).get("shares", [])
@@ -415,6 +429,13 @@ def update_sec(meta, facts_dir=None):
             sh = shares_outstanding(cf)
             if sh:
                 status[t]["shares"], status[t]["shares_date"] = sh
+            if not facts_dir:
+                try:  # direct links to the latest 10-Q, 10-K and proxy for the Carrier Detail tab
+                    sub = json.loads(http_get(f"https://data.sec.gov/submissions/CIK{int(c['cik']):010d}.json"))
+                    status[t]["filings"] = latest_filing_links(sub)
+                    time.sleep(0.3)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[warn] {t} filing links: {e}", file=sys.stderr)
         except Exception as e:  # noqa: BLE001
             kept = [r for r in old if r.get("ticker") == t]
             rows.extend(kept)
@@ -434,6 +455,12 @@ def update_sec(meta, facts_dir=None):
             oc = next((o for o in load(os.path.join(DATA, "carriers.json"), []) if o.get("ticker") == c["ticker"]), {})
             if oc.get("shares"):
                 pc["shares"], pc["shares_date"] = oc["shares"], oc["shares_date"]
+        if st.get("filings"):
+            pc["filings"] = st["filings"]
+        else:  # keep the last known links if this run's read failed
+            oc = next((o for o in load(os.path.join(DATA, "carriers.json"), []) if o.get("ticker") == c["ticker"]), {})
+            if oc.get("filings"):
+                pc["filings"] = oc["filings"]
         lf = status.get(c["ticker"], {}).get("latest_filing")
         if lf:
             pc["latest_filing"] = f"{lf['form']} filed {lf['filed']}"
@@ -718,6 +745,19 @@ def main(argv):
         except Exception as e:  # noqa: BLE001
             meta.setdefault("labor", {})["error"] = f"{type(e).__name__}: {e}"[:300]
             print(f"[warn] labor: {e}", file=sys.stderr)
+    if "--sec-only" not in argv and "--news-only" not in argv:
+        try:
+            import tsa
+            tsa.update_tsa(ROOT, meta)
+        except Exception as e:  # noqa: BLE001
+            meta.setdefault("tsa", {})["error"] = f"{type(e).__name__}: {e}"[:300]
+            print(f"[warn] TSA: {e}", file=sys.stderr)
+        try:
+            import nmb
+            nmb.update_nmb(ROOT, meta)
+        except Exception as e:  # noqa: BLE001
+            meta.setdefault("nmb", {})["error"] = f"{type(e).__name__}: {e}"[:300]
+            print(f"[warn] NMB: {e}", file=sys.stderr)
     if "--sec-only" not in argv and "--news-only" not in argv and "--no-dot" not in argv:
         try:
             dot.update_dot(ROOT, meta, user_agent(), force="--force-dot" in argv or os.environ.get("FORCE_DOT") == "true")
@@ -735,7 +775,7 @@ def main(argv):
     save(os.path.join(DATA, "meta.json"), meta)
     bad = [t for t, s in meta.get("sec", {}).get("carriers", {}).items() if not s.get("ok")]
     print(json.dumps({"generated": meta["generated"], "sec_failures": bad, "news_items": meta.get("news", {}).get("items"),
-                      "dot": meta.get("dot")}, indent=1))
+                      "dot": meta.get("dot"), "tsa": meta.get("tsa"), "nmb": meta.get("nmb")}, indent=1))
 
 
 if __name__ == "__main__":
