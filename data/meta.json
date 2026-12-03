@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-02T16:39:59Z",
+  "at": "2026-12-03T12:35:12Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -152,10 +152,10 @@
    }
   }
  },
- "generated": "2026-12-02T16:40:41Z",
+ "generated": "2026-12-03T12:37:14Z",
  "news": {
-  "at": "2026-12-02T16:40:39Z",
-  "items": 107,
+  "at": "2026-12-03T12:35:56Z",
+  "items": 104,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable"
@@ -176,12 +176,10 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-02T16:40:39Z",
-  "latest": "2026-11-24",
-  "rows": 1222,
-  "diesel_close": "2026-12-01",
-  "estimated_through": "2026-12-01",
-  "spread": -0.233
+  "at": "2026-12-03T12:35:57Z",
+  "latest": "2026-12-01",
+  "rows": 1226,
+  "diesel_close": "2026-12-01"
  },
  "exec_pay": {
   "at": "2026-11-30T02:34:45Z",
@@ -444,12 +442,12 @@
   ]
  },
  "cpi": {
-  "at": "2026-12-02T16:40:40Z",
+  "at": "2026-12-03T12:35:57Z",
   "cpiw": "2026-10",
   "cpiu": "2026-10"
  },
  "revsplit": {
-  "at": "2026-12-02T16:40:00Z",
+  "at": "2026-12-03T12:35:12Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -486,16 +484,18 @@
   }
  },
  "reliability": {
-  "at": "2026-12-02T16:40:41Z",
-  "checked": "2026-12-02",
+  "at": "2026-12-03T12:37:14Z",
+  "checked": "2026-12-03",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {}
+  "fetched": {
+   "2026-10": "failed: ValueError: TranStats did not return a zip file"
+  }
  },
  "fbc": {
-  "checked": "2026-11-25T19:56:47Z",
+  "checked": "2026-12-03T12:35:58Z",
   "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
-  "found_by": "guess",
+  "found_by": "page",
   "bytes": 7969195,
   "sha": "eda46303451a8e0d",
   "edition": 2026,
