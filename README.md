@@ -26,7 +26,7 @@ To run it on demand, open the **Actions** tab, choose **Refresh data**, then **R
 
 On screens under 700px wide the page switches to a phone layout: a **Menu** button in place of the tab row, two small charts across instead of one, card intros shortened to two lines (tap **More**), definitions folded away, bargaining groups as cards, and bigger buttons. All of it lives in the block marked `PHONE LAYOUT AND APP` at the end of `index.html`; the desktop layout doesn't use any of it.
 
-The site can also be installed as an app with its own icon (the TWU seal on navy, `img/app-icon-*.png`):
+The site can also be installed as an app with its own icon: airliners on rising bars, in navy and gold. The drawing is `img/app-icon.svg`; `img/app-icon-*.png`, `favicon.*` and `apple-touch-icon.png` are rendered from it.
 
 - **iPhone:** open the site in Safari, tap **Share**, then **Add to Home Screen**.
 - **Android:** Chrome offers **Install app** (or use the ⋮ menu).
