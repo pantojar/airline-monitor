@@ -3965,9 +3965,9 @@
    "carrier": "Frontier Airlines",
    "open": true,
    "craft": "flight attendants",
-   "status": "In mediation",
-   "status_source": "10-K",
-   "status_date": "2026-02-18",
+   "status": "Picketing",
+   "status_source": "manual",
+   "status_date": "2026-11-20",
    "tenk_filed": "2026-02-18",
    "union_events": [
     {
@@ -4009,15 +4009,6 @@
    ],
    "signals": [
     {
-     "kind": "union",
-     "status": "Picketing",
-     "date": "2026-11-20",
-     "title": "Frontier Flight Attendants Picket ATL",
-     "url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
-     "source": "AFA-CWA",
-     "quote": "Frontier Flight Attendants Picket ATL."
-    },
-    {
      "kind": "news",
      "status": "Picketing",
      "date": "2026-11-18",
@@ -4036,16 +4027,16 @@
      "quote": "Frontier Flight Attendants are building on the success of two incredible pickets at Frontier HQ in Denver and Philadelphia International Airport."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Picketing",
-    "date": "2026-11-20",
+   "signal": null,
+   "status_changed": "2026-10-23",
+   "filing_quote": "Frontier Flight Attendants Picket ATL",
+   "news": {
     "title": "Frontier Flight Attendants Picket ATL",
     "url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
     "source": "AFA-CWA",
-    "quote": "Frontier Flight Attendants Picket ATL."
+    "date": "2026-11-20"
    },
-   "status_changed": "2026-12-03"
+   "manual_note": null
   },
   {
    "unit": null,
