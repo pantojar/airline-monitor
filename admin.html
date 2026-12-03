@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bargaining admin · Airline Industry Monitor</title>
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<!--
+  Bargaining admin for the Airline Industry Monitor.
+  Lists every unconfirmed signal the bargaining tracker found (union posts, airline newsrooms, headlines) and lets the
+  site's owner confirm it (optionally edited), enter a status by hand, or dismiss it. Decisions are saved straight to
+  the repository through the GitHub API, using a fine-grained access key that is kept only in this browser:
+    config/labor_groups_manual.json      confirmed statuses ("override": true entries)
+    config/labor_signals_reviewed.json   every decision, so a signal isn't shown again
+  The next data refresh (it starts automatically when these files change) applies them to the site.
+  There is no other way to write: without a key with write access to the repository, this page can only read.
+-->
+<style>
+:root{--navy:#080082;--gold:#f9d949;--gold-hover:#f2c722;--bg:#e9edf2;--panel:#fff;--fg:#15202b;--muted:#5b6672;--line:#d6dbe1;--ok:#1a7f4b;--bad:#c8102e;--warn:#b25e00}
+@media (prefers-color-scheme:dark){:root{--bg:#10141a;--panel:#1a2029;--fg:#e8ecf1;--muted:#9aa6b2;--line:#2e3743;--ok:#4cc38a;--bad:#ff6b81;--warn:#f0a050}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:22%}
+h1{margin:0;font-size:20px;font-weight:800;background:var(--navy);color:var(--gold);padding:8px 12px 5px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--navy),inset 0 0 0 3.5px var(--gold)}
+header a{margin-left:auto;color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-top:16px}
+.card h2{margin:0 0 6px;font-size:17px;font-weight:800}
+.note{color:var(--muted);font-size:13px;margin:4px 0 10px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=password],input[type=date],input[type=url],select,textarea{width:100%;padding:8px 10px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--fg)}
+textarea{min-height:56px;resize:vertical}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 3px}
+.btn{appearance:none;border:0;border-radius:3px;padding:9px 14px 7px;font-weight:800;cursor:pointer;background:var(--gold);color:var(--navy);min-height:38px}
+.btn:hover{background:var(--gold-hover)}
+.btn.navy{background:var(--navy);color:var(--gold)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--fg);font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.tabs button{appearance:none;border:0;border-radius:3px;padding:9px 14px 7px;font-weight:800;cursor:pointer;background:var(--gold);color:var(--navy)}
+.tabs button[aria-pressed=true]{background:var(--navy);color:var(--gold)}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.item:first-of-type{border-top:0}
+.who{font-weight:800;font-size:16px}
+.who small{font-weight:400;color:var(--muted);font-size:13px}
+.pill{display:inline-block;border:1.5px solid currentColor;border-radius:3px;padding:1px 7px 0;font-size:12px;font-weight:700;margin-right:6px}
+.pill.u{border-style:dashed}
+.meta{font-size:13px;color:var(--muted)}
+.sig{margin:8px 0;padding:8px 10px;border-left:3px dashed var(--muted);background:color-mix(in srgb,var(--bg) 60%,var(--panel))}
+.sig a{color:inherit}
+.quote{font-size:13px;color:var(--muted);margin-top:4px}
+.form{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:4px}
+.done{margin-top:8px;font-weight:700;color:var(--ok)}
+.err{margin-top:8px;font-weight:700;color:var(--bad)}
+.older summary{cursor:pointer;font-size:13px;color:var(--muted);margin-top:6px}
+.search{max-width:320px}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/app-icon.svg" alt="">
+    <h1>Bargaining admin</h1>
+    <a href="./#labor">Back to the site</a>
+  </header>
+
+  <div class="card" id="key-card">
+    <h2>Your access key</h2>
+    <div id="key-out">
+      <p class="note">Saving decisions needs a GitHub access key with permission to edit this site's repository. It is kept only in this browser on this device; it is never sent anywhere except to GitHub.</p>
+      <label for="key">GitHub fine-grained access key</label>
+      <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="row" style="margin-top:10px"><button class="btn navy" id="key-save" type="button">Use this key</button></div>
+      <div id="key-msg"></div>
+    </div>
+    <div id="key-in" class="hidden">
+      <p class="note" id="key-who" style="margin:0"></p>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="key-forget" type="button">Forget the key on this device</button></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" id="t-sig" aria-pressed="true">Unconfirmed signals</button>
+    <button type="button" id="t-all" aria-pressed="false">All groups</button>
+  </div>
+
+  <div class="card" id="list-card">
+    <div class="row" style="justify-content:space-between">
+      <p class="note" id="list-note" style="margin:0"></p>
+      <input type="text" class="search" id="q" placeholder="Filter by carrier or group" aria-label="Filter">
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const REPO = 'pantojar/airline-monitor', BRANCH = 'main', API = 'https://api.github.com';
+  const MANUAL = 'config/labor_groups_manual.json', REVIEWED = 'config/labor_signals_reviewed.json';
+  const STATUSES = ['Tentative agreement', 'Ratified', 'Contract rejected', 'Strike vote', 'In mediation', 'Seeking release', 'Picketing', 'In negotiations',
+    'Past amendable date', 'Amendable within a year', 'Contract in effect'];
+  const COLORS = { 'Contract rejected': 'var(--bad)', 'Strike vote': 'var(--bad)', 'In mediation': '#7b4fd6', 'Seeking release': '#7b4fd6', 'Picketing': '#c2417a',
+    'In negotiations': 'var(--warn)', 'Past amendable date': '#e07b00', 'Tentative agreement': '#1f5fd1', 'Ratified': 'var(--ok)', 'Amendable within a year': '#9a8d00' };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const link = (href, text) => { const a = el('a', '', text); if (/^https:\/\//.test(href || '')) { a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
+  const fmtD = (s) => { if (!s) return ''; const d = new Date((s.length === 7 ? s + '-15' : s.slice(0, 10)) + 'T12:00:00Z'); return isNaN(d) ? s : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
+  const pill = (status, unconfirmed) => { const p = el('span', 'pill' + (unconfirmed ? ' u' : ''), (unconfirmed ? 'possible ' + status.charAt(0).toLowerCase() + status.slice(1) : status)); p.style.color = COLORS[status] || 'var(--muted)'; return p; };
+  const today = () => new Date().toISOString().slice(0, 10);
+  const gkey = (r) => [r.ticker, r.unit || '', (r.group || '').toLowerCase()].join('|');
+
+  // ---------- the access key (this browser only) ----------
+  let KEY = null, WHO = null;
+  const store = { get: () => { try { return localStorage.getItem('am-admin-key'); } catch (e) { return null; } },
+    set: (v) => { try { localStorage.setItem('am-admin-key', v); } catch (e) {} }, del: () => { try { localStorage.removeItem('am-admin-key'); } catch (e) {} } };
+  async function gh(path, opts) {
+    const r = await fetch(API + path, Object.assign({ cache: 'no-store' }, opts, { headers: Object.assign({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + KEY, 'X-GitHub-Api-Version': '2022-11-28' }, (opts || {}).headers || {}) }));
+    if (!r.ok) { const e = new Error('GitHub ' + r.status + (r.status === 401 ? ': the key was not accepted' : r.status === 403 || r.status === 404 ? ': the key cannot reach or edit this repository' : '')); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  }
+  async function signIn(k, quiet) {
+    KEY = k;
+    try {
+      const repo = await gh('/repos/' + REPO);
+      if (!repo.permissions || !repo.permissions.push) throw new Error('This key can read the repository but not edit it. Give it "Contents: Read and write".');
+      let login = ''; try { login = (await gh('/user')).login; } catch (e) {}
+      WHO = login || 'your key';
+      store.set(k);
+      $('key-out').classList.add('hidden'); $('key-in').classList.remove('hidden');
+      $('key-who').textContent = 'Signed in' + (login ? ' as ' + login : '') + '. Decisions are saved to ' + REPO + ' and show on the site after the next refresh, usually within a few minutes.';
+      await loadDecisions(); render();
+    } catch (e) {
+      KEY = null; WHO = null;
+      if (!quiet) { $('key-msg').className = 'err'; $('key-msg').textContent = e.message; }
+      $('key-out').classList.remove('hidden'); $('key-in').classList.add('hidden'); render();
+    }
+  }
+  $('key-save').addEventListener('click', () => { const k = $('key').value.trim(); if (k) { $('key-msg').textContent = 'Checking…'; $('key-msg').className = 'note'; signIn(k); } });
+  $('key').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('key-save').click(); });
+  $('key-forget').addEventListener('click', () => { store.del(); KEY = null; WHO = null; $('key').value = ''; $('key-msg').textContent = ''; $('key-out').classList.remove('hidden'); $('key-in').classList.add('hidden'); render(); });
+
+  // ---------- reading and writing the two decision files ----------
+  const b64decode = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+  const b64encode = (s) => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); }); return btoa(bin); };
+  async function readJson(path) {
+    const f = await gh('/repos/' + REPO + '/contents/' + path + '?ref=' + BRANCH);
+    return { sha: f.sha, data: JSON.parse(b64decode(f.content)) };
+  }
+  // change one file in a single commit; if it changed underneath us, read it again and redo the change once
+  async function updateJson(path, change, message) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { sha, data } = await readJson(path);
+      const next = change(data);
+      try {
+        return await gh('/repos/' + REPO + '/contents/' + path, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, branch: BRANCH, sha, content: b64encode(JSON.stringify(next, null, 1) + '\n') }) });
+      } catch (e) { if (!(e.status === 409 || e.status === 422) || attempt) throw e; }
+    }
+  }
+  let DECIDED = new Map(), MANUAL_NOW = [];  // decisions saved but maybe not yet on the site
+  async function loadDecisions() {
+    try {
+      const [rv, mn] = await Promise.all([readJson(REVIEWED), readJson(MANUAL)]);
+      DECIDED = new Map(rv.data.map((d) => [[d.ticker, d.unit || '', (d.group || '').toLowerCase(), d.url].join('|'), d]));
+      MANUAL_NOW = mn.data;
+    } catch (e) { /* shown when saving */ }
+  }
+
+  // ---------- the data the site shows ----------
+  let GROUPS = [], VIEW = 'sig';
+  fetch('data/labor.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((d) => { GROUPS = d.groups || []; render(); })
+    .catch(() => { $('list').replaceChildren(el('p', 'err', 'Couldn’t load data/labor.json.')); });
+  $('t-sig').addEventListener('click', () => { VIEW = 'sig'; render(); });
+  $('t-all').addEventListener('click', () => { VIEW = 'all'; render(); });
+  $('q').addEventListener('input', () => render());
+
+  const sigKey = (r, s) => [r.ticker, r.unit || '', (r.group || '').toLowerCase(), s.url].join('|');
+  function render() {
+    $('t-sig').setAttribute('aria-pressed', String(VIEW === 'sig')); $('t-all').setAttribute('aria-pressed', String(VIEW === 'all'));
+    const q = $('q').value.trim().toLowerCase();
+    const words = q.split(/\s+/).filter(Boolean);
+    const match = (r) => { const t = [r.carrier, r.unit, r.group, r.union].filter(Boolean).join(' ').toLowerCase(); return words.every((w) => t.includes(w)); };
+    let rows;
+    if (VIEW === 'sig') {
+      rows = GROUPS.filter((r) => r.signal && match(r)).sort((a, b) => (a.signal.date < b.signal.date ? 1 : -1));
+      $('list-note').textContent = rows.length ? rows.length + ' group' + (rows.length === 1 ? '' : 's') + ' with a newer unconfirmed signal, newest first. Check the source, then confirm (edit first if needed) or dismiss.' : 'No unconfirmed signals.';
+    } else {
+      rows = GROUPS.filter(match).sort((a, b) => (a.carrier + a.group).localeCompare(b.carrier + b.group));
+      $('list-note').textContent = 'Every tracked group. Use "Set status" to confirm a milestone the tracker missed or to correct a status.';
+    }
+    $('list').replaceChildren(...rows.map(item));
+  }
+
+  function item(r) {
+    const box = el('div', 'item');
+    const sub = r.unit && r.unit !== 'Mainline' && !r.carrier.startsWith(r.unit) && !r.unit.startsWith(r.carrier);
+    const who = el('div', 'who', (sub ? r.unit + ' (' + r.carrier + ')' : r.carrier) + ' · ' + r.group);
+    if (r.union) who.append(' ', el('small', '', r.union));
+    const now = el('div', 'meta'); now.append('Confirmed status: ', pill(r.status));
+    now.append(r.status_source === '10-K' ? 'from the 10-K' + (r.amendable_text ? ' (' + (/^amendable/i.test(r.amendable_text) ? r.amendable_text.toLowerCase() : 'amendable ' + r.amendable_text) + ')' : '') : (r.status_source === '10-Q' ? '10-Q, ' : 'confirmed, ') + fmtD(r.status_date));
+    box.append(who, now);
+    const sigs = r.signals || [];
+    const show = VIEW === 'sig' ? [r.signal] : sigs.slice(0, 1);
+    show.filter(Boolean).forEach((s) => box.append(signalBox(r, s, true)));
+    const rest = sigs.filter((s) => !show.includes(s));
+    if (rest.length) { const d = el('details', 'older'); d.append(el('summary', '', 'Older signals (' + rest.length + ')')); rest.forEach((s) => d.append(signalBox(r, s, false))); box.append(d); }
+    if (VIEW === 'all') {
+      const b = el('button', 'btn ghost', 'Set status'); b.type = 'button'; b.style.marginTop = '8px';
+      const slot = el('div');
+      b.addEventListener('click', () => { slot.replaceChildren(confirmForm(r, null, slot)); });
+      box.append(b, slot);
+    }
+    return box;
+  }
+
+  function signalBox(r, s, actions) {
+    const d = el('div', 'sig');
+    const line = el('div'); line.append('Unconfirmed: ', pill(s.status, true), fmtD(s.date) + ' · ', link(s.url, s.title || s.url), s.source ? ' (' + s.source + ')' : '');
+    d.append(line);
+    if (s.quote) d.append(el('div', 'quote', '“' + s.quote.slice(0, 400) + (s.quote.length > 400 ? '…' : '') + '”'));
+    const dec = DECIDED.get(sigKey(r, s));
+    if (dec) { d.append(el('div', 'done', (dec.decision === 'confirmed' ? 'Confirmed' : 'Dismissed') + ' on ' + fmtD(dec.date) + '. Waiting for the site to update.')); return d; }
+    if (!actions) return d;
+    const row = el('div', 'row'); row.style.marginTop = '8px';
+    const slot = el('div');
+    const c = el('button', 'btn', 'Confirm…'); c.type = 'button'; c.addEventListener('click', () => slot.replaceChildren(confirmForm(r, s, slot)));
+    const x = el('button', 'btn ghost', 'Dismiss…'); x.type = 'button'; x.addEventListener('click', () => slot.replaceChildren(dismissForm(r, s, slot)));
+    if (!KEY) { c.disabled = x.disabled = true; c.title = x.title = 'Enter your access key above first'; }
+    row.append(c, x); d.append(row, slot);
+    return d;
+  }
+
+  function field(lbl, input) { const w = el('div'); const l = el('label', '', lbl); const id = 'f' + Math.random().toString(36).slice(2); input.id = id; l.htmlFor = id; w.append(l, input); return w; }
+  function inp(type, value, ph) { const i = el('input'); i.type = type; if (value) i.value = value; if (ph) i.placeholder = ph; return i; }
+
+  function confirmForm(r, s, slot) {
+    const f = el('div', 'form');
+    const st = el('select'); STATUSES.forEach((x) => st.append(new Option(x, x))); st.value = s ? s.status : r.status;
+    const date = inp('date', s ? s.date.slice(0, 10) : today());
+    const note = el('textarea'); note.value = s ? s.title || '' : ''; note.placeholder = 'One plain sentence, e.g. "Members ratified a five-year agreement."';
+    const url = inp('url', s ? s.url : '', 'https://…'), title = inp('text', s ? s.title : ''), src = inp('text', s ? s.source : '', 'e.g. AFA-CWA, Reuters');
+    const am = inp('text', '', 'Optional, e.g. 2031-05 or 2031-05-31');
+    const g1 = el('div', 'grid'); g1.append(field('Status', st), field('Date it happened', date));
+    const g2 = el('div', 'grid'); g2.append(field('Source link', url), field('Source name', src));
+    const g3 = el('div', 'grid'); g3.append(field('Source headline or title', title), field('New amendable date (if the milestone set one)', am));
+    const save = el('button', 'btn navy', 'Save as confirmed'); save.type = 'button';
+    const cancel = el('button', 'btn ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', () => slot.replaceChildren());
+    const msg = el('div');
+    const row = el('div', 'row'); row.style.marginTop = '10px'; row.append(save, cancel);
+    f.append(g1, field('Note shown with the status', note), g2, g3, row, msg);
+    save.addEventListener('click', async () => {
+      if (!KEY) { msg.className = 'err'; msg.textContent = 'Enter your access key above first.'; return; }
+      if (am.value.trim() && !/^\d{4}(-\d{2}){0,2}$/.test(am.value.trim())) { msg.className = 'err'; msg.textContent = 'Amendable date: use YYYY, YYYY-MM or YYYY-MM-DD.'; return; }
+      save.disabled = cancel.disabled = true; msg.className = 'note'; msg.textContent = 'Saving…';
+      const entry = { ticker: r.ticker, group: r.group, override: true, status: st.value, status_date: date.value || today(), status_note: note.value.trim() || null,
+        source_url: url.value.trim() || null, source_title: title.value.trim() || null, source_name: src.value.trim() || null, confirmed: today() };
+      if (r.unit) entry.unit = r.unit;
+      if (am.value.trim()) entry.amendable = am.value.trim();
+      Object.keys(entry).forEach((k) => { if (entry[k] === null) delete entry[k]; });
+      const label = (r.unit && r.unit !== 'Mainline' ? r.unit : r.carrier) + ' ' + r.group;
+      try {
+        await updateJson(MANUAL, (list) => {
+          const i = list.findIndex((m) => m.override && m.ticker === r.ticker && (m.group || '').toLowerCase() === r.group.toLowerCase() && (m.unit || null) === (r.unit || null));
+          if (i >= 0) { const keep = {}; ['amendable', 'amendable_text', 'note'].forEach((k) => { if (list[i][k] !== undefined && entry[k] === undefined) keep[k] = list[i][k]; }); list[i] = Object.assign(keep, entry); }
+          else list.push(entry);
+          return list;
+        }, 'Bargaining: confirm ' + label + ' — ' + st.value + ' (' + entry.status_date + ')');
+        if (s) await updateJson(REVIEWED, (list) => list.concat([{ ticker: r.ticker, unit: r.unit || null, group: r.group, url: s.url, decision: 'confirmed', date: today(), note: st.value + ', ' + entry.status_date }]),
+          'Bargaining: log confirmation for ' + label);
+        if (s) DECIDED.set(sigKey(r, s), { decision: 'confirmed', date: today() });
+        msg.className = 'done'; msg.textContent = 'Saved as ' + st.value + ' (' + fmtD(entry.status_date) + '). The site updates after the next refresh, usually within a few minutes.';
+        f.querySelectorAll('input,select,textarea').forEach((x) => { x.disabled = true; });
+        cancel.disabled = false; cancel.textContent = 'Close';
+      } catch (e) { msg.className = 'err'; msg.textContent = 'Not saved: ' + e.message; save.disabled = cancel.disabled = false; }
+    });
+    return f;
+  }
+
+  function dismissForm(r, s, slot) {
+    const f = el('div', 'form');
+    const why = inp('text', '', 'Optional, e.g. "About another airline" or "Not a contract milestone"');
+    const save = el('button', 'btn navy', 'Dismiss this signal'); save.type = 'button';
+    const cancel = el('button', 'btn ghost', 'Cancel'); cancel.type = 'button'; cancel.addEventListener('click', () => slot.replaceChildren());
+    const msg = el('div'); const row = el('div', 'row'); row.style.marginTop = '10px'; row.append(save, cancel);
+    f.append(field('Reason', why), row, msg);
+    save.addEventListener('click', async () => {
+      if (!KEY) { msg.className = 'err'; msg.textContent = 'Enter your access key above first.'; return; }
+      save.disabled = cancel.disabled = true; msg.className = 'note'; msg.textContent = 'Saving…';
+      const label = (r.unit && r.unit !== 'Mainline' ? r.unit : r.carrier) + ' ' + r.group;
+      try {
+        await updateJson(REVIEWED, (list) => list.concat([{ ticker: r.ticker, unit: r.unit || null, group: r.group, url: s.url, decision: 'dismissed', date: today(), note: why.value.trim() || null }]),
+          'Bargaining: dismiss signal for ' + label);
+        DECIDED.set(sigKey(r, s), { decision: 'dismissed', date: today() });
+        msg.className = 'done'; msg.textContent = 'Dismissed. It disappears from the site after the next refresh.';
+        why.disabled = true; cancel.disabled = false; cancel.textContent = 'Close';
+      } catch (e) { msg.className = 'err'; msg.textContent = 'Not saved: ' + e.message; save.disabled = cancel.disabled = false; }
+    });
+    return f;
+  }
+
+  const saved = store.get();
+  if (saved) signIn(saved, true);
+})();
+</script>
+</body>
+</html>

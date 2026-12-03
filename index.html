@@ -961,7 +961,7 @@ window.dash = (function () {
   <section class="am-page am-stack" id="labor" hidden>
     <div class="am-card" id="labor-sum-card">
       <h2>Union contracts</h2>
-      <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. <b>Status</b> is confirmed: it comes from the company's 10-K or 10-Q, or from a milestone checked against its source in the weekly review. <b>Unconfirmed signals</b> are what the tracker found since then on union websites, airline newsrooms and news headlines, with its best guess at what they mean; they are leads to check, not facts. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab.</p>
+      <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. <b>Status</b> is confirmed: it comes from the company's 10-K or 10-Q, or from a milestone confirmed by hand against its source. <b>Unconfirmed signals</b> are what the tracker found since then on union websites, airline newsrooms and news headlines, with its best guess at what they mean; they are leads to check, not facts. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab.</p>
       <div class="am-tiles" id="labor-tiles" data-source="labor_groups">
         <div class="am-tile"><div class="k">Represented groups tracked</div><div class="v" id="lt-groups">—</div><div class="d" id="lt-groups-d">—</div></div>
         <div class="am-tile"><div class="k">Past amendable date</div><div class="v" id="lt-open">—</div><div class="d" id="lt-open-d">—</div></div>
@@ -980,7 +980,7 @@ window.dash = (function () {
       <p class="am-note">Confirmed status changes in the last 30 days, newest first, then new unconfirmed signals. Follows the carrier filter above.</p>
       <ul class="am-chg" id="lchg-list" data-source="labor_groups"></ul>
       <h3 class="fbc-h3">Unconfirmed signals</h3>
-      <p class="am-note" style="margin-top:0">Union posts and headlines from the last 30 days that may mean a change, with the tracker’s guess. They are checked in the weekly review before any status changes.</p>
+      <p class="am-note" style="margin-top:0">Union posts and headlines from the last 30 days that may mean a change, with the tracker’s guess. A status only changes once one is confirmed by hand.</p>
       <ul class="am-chg" id="lsig-list" data-source="labor_groups"></ul>
     </div>
 
@@ -2605,7 +2605,7 @@ dash.calc('dotpeer', {
     median: "The company's own figure for its middle-paid employee; depends on how much work is outsourced.",
     cap: "Compensation actually paid: adds the change in value of the CEO's stock awards, so it moves with the share price.",
     amendable: 'Date the contract becomes amendable under the Railway Labor Act, from the 10-K or hand-entered.',
-    status: 'Confirmed status: from the 10-K or 10-Q, or a milestone checked against its source in the weekly review. Below it, any newer unconfirmed signal (a union post or headline) with the tracker’s guess.',
+    status: 'Confirmed status: from the 10-K or 10-Q, or a milestone confirmed by hand against its source. Below it, any newer unconfirmed signal (a union post or headline) with the tracker’s guess.',
     source: 'The document the confirmed status came from.',
   };
   function applyTips() {
