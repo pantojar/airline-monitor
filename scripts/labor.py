@@ -509,11 +509,28 @@ def update_labor(root, meta, ua, carriers, force=False):
         if not evs:
             continue
         row["union_events"] = evs[:4]
-        e = evs[0]
+        # a contract ratified within the past year isn't back in negotiations on the strength of one post
+        # (a post about another airline can mention negotiating); a later ratification, TA or vote still counts
+        rat = [x["date"][:10] for x in evs if x["status"] == "Ratified"]
+        if row.get("status") == "Ratified" and row.get("status_date"):
+            rat.append(row["status_date"][:10])
+
+        def plausible(x):
+            if x["status"] != "In negotiations" or not rat:
+                return True
+            last = max(rat)
+            return not (last <= x["date"][:10] and _days(last, x["date"][:10]) < 365)
+        e = next((x for x in evs if plausible(x)), None)
+        if e is None:
+            continue
         cur = (row.get("status_date") or "")[:10]
         if e["date"] >= cur[:len(e["date"])] or rank["union"] > rank.get(row.get("status_source"), 0) and e["date"][:7] >= cur[:7]:
             row["status"], row["status_source"], row["status_date"] = e["status"], "union", e["date"]
             row["union_event"] = e
+    # a new contract ratified after the amendable date the last 10-K gave: no longer open, until the next 10-K updates the date
+    for row in groups:
+        if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):
+            row["open"] = False
     stamp_status_changes(groups, prev.get("groups", []))
     out = {"generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
            "companies": companies, "groups": groups}
@@ -521,6 +538,15 @@ def update_labor(root, meta, ua, carriers, force=False):
         json.dump(out, f, indent=1, ensure_ascii=False)
     meta["labor"] = {"at": out["generated"], "groups": len(groups), "errors": errors, "union_sites": ureport}
     return True
+
+
+def _days(a, b):
+    """Days from date a to date b (YYYY-MM or YYYY-MM-DD)."""
+    f = lambda s: dt.date.fromisoformat(s if len(s) == 10 else s[:7] + "-01")
+    try:
+        return (f(b) - f(a)).days
+    except ValueError:
+        return 10 ** 6
 
 
 def _amend_dt(row):

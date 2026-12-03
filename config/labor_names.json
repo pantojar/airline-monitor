@@ -2,7 +2,7 @@
  "AAL": {
   "name": "American Airlines",
   "query": "\"American Airlines\"",
-  "match": "American"
+  "match": "(?<!Latin )(?<!North )(?<!South )(?<!Central )(?<!African )(?<!Asian )(?<!Native )(?<!All-)(?-i:American|AMERICAN)(?!s\\b|\\s+(?:Federation|Postal|Association|Rescue|Red Cross|Express|workers|people|families|jobs|economy|taxpayers|public|Dream)\\b)"
  },
  "Envoy": {
   "name": "Envoy Air",
@@ -28,25 +28,25 @@
  "DAL": {
   "name": "Delta Air Lines",
   "query": "\"Delta Air Lines\" OR \"Delta\"",
-  "match": "Delta",
+  "match": "(?-i:Delta|DELTA)(?!\\s+(?:Dental|variant|Force|Sigma|Faucet|College|State|Queen)\\b)",
   "prefix": "Delta"
  },
  "Endeavor": {
   "name": "Endeavor Air",
   "query": "\"Endeavor Air\"",
-  "match": "Endeavor",
+  "match": "(?-i:Endeavor|ENDEAVOR)",
   "prefix": "Endeavor",
   "parent": "DAL"
  },
  "UAL": {
   "name": "United Airlines",
   "query": "\"United Airlines\"",
-  "match": "United"
+  "match": "(?-i:United|UNITED)(?!\\s+(?:States|Kingdom|Nations|Arab|Auto|Steel|Food|Way|Parcel|Mine|Methodist|Church|Nurses|Healthcare|Rentals|Natural|Express)\\b)"
  },
  "United Airlines, Inc.": {
   "name": "United Airlines",
   "query": "\"United Airlines\"",
-  "match": "United"
+  "match": "(?-i:United|UNITED)(?!\\s+(?:States|Kingdom|Nations|Arab|Auto|Steel|Food|Way|Parcel|Mine|Methodist|Church|Nurses|Healthcare|Rentals|Natural|Express)\\b)"
  },
  "United Ground Express, Inc.": {
   "name": "United Ground Express",
@@ -57,7 +57,7 @@
  "LUV": {
   "name": "Southwest Airlines",
   "query": "\"Southwest Airlines\"",
-  "match": "Southwest",
+  "match": "(?-i:Southwest|SOUTHWEST)",
   "prefix": "Southwest"
  },
  "ALK": {
@@ -79,7 +79,7 @@
  "Horizon": {
   "name": "Horizon Air",
   "query": "\"Horizon Air\"",
-  "match": "Horizon",
+  "match": "(?-i:Horizon|HORIZON)",
   "parent": "ALK"
  },
  "McGee Air Services": {
@@ -96,7 +96,7 @@
  "ULCC": {
   "name": "Frontier Airlines",
   "query": "\"Frontier Airlines\"",
-  "match": "Frontier"
+  "match": "(?-i:Frontier|FRONTIER)"
  },
  "ALGT": {
   "name": "Allegiant Air",
@@ -112,7 +112,7 @@
  "RJET": {
   "name": "Republic Airways",
   "query": "\"Republic Airways\" OR \"Mesa Airlines\"",
-  "match": "Republic|Mesa"
+  "match": "(?-i:Republic|REPUBLIC)(?!\\s+(?:of|Services)\\b)|(?-i:Mesa|MESA)\\b"
  },
  "SKYW": {
   "name": "SkyWest Airlines",
