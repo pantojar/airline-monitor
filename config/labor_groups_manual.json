@@ -323,5 +323,18 @@
   "source_name": "IAM District 141",
   "confirmed": "2026-12-03",
   "unit": "United Airlines, Inc."
+ },
+ {
+  "ticker": "UAL",
+  "group": "Fleet Service",
+  "override": true,
+  "status": "Contract rejected",
+  "status_date": "2026-06-26",
+  "status_note": "Ratification.Results.JUN2026",
+  "source_url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
+  "source_title": "Ratification.Results.JUN2026",
+  "source_name": "IAM District 141",
+  "confirmed": "2026-12-03",
+  "unit": "United Airlines, Inc."
  }
 ]
