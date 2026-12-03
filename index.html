@@ -14,6 +14,17 @@
 <meta name="apple-mobile-web-app-title" content="Airline Monitor">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex">
+<meta name="description" content="Airline financials, labor costs, bargaining, cost of living, markets, reliability and news for U.S. carriers, updated daily from public sources.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Airline Industry Monitor">
+<meta property="og:title" content="Airline Industry Monitor">
+<meta property="og:description" content="Airline financials, labor costs, bargaining, cost of living, markets, reliability and news for U.S. carriers, updated daily from public sources.">
+<meta property="og:url" content="https://pantojar.github.io/airline-monitor/">
+<meta property="og:image" content="https://pantojar.github.io/airline-monitor/img/app-icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Airliners on rising bars, in navy and gold">
+<meta name="twitter:card" content="summary">
 <meta name="author" content="Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org)">
 <!-- Airline Industry Monitor. Designed, built and maintained by Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org), Transport Workers Union of America, 2026. -->
 <script data-goatcounter="https://pantojar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -65,30 +76,38 @@ window.dash = (function () {
     });
   }
   function redraw() { fns.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(redraw, 150); });
+  // redraw only when the width changes: on phones, scrolling shows and hides the address bar, which changes
+  // only the height, and rebuilding every chart then would make the page jump and close open tooltips
+  var t, lastW = window.innerWidth;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; redraw(); }, 150); });
   function get(n) {
     if (window.__EMBED && window.__EMBED[n] !== undefined) return Promise.resolve(window.__EMBED[n]);
     return fetch('data/' + n + '.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(n + ' ' + r.status); return r.json(); });
   }
+  var FAILED = {};  // data sets whose file failed to load on the last refresh
   function asOf(text) { var el = document.getElementById('asof'); if (el) el.textContent = text; }
   function start() {
+    var failedNow = {};
+    function opt(n, fallback, keys) {
+      return get(n).catch(function (e) { console.error(e); keys.forEach(function (k) { failedNow[k] = (failedNow[k] || 0) + 1; }); return fallback; });
+    }
     Promise.all([
       get('financials'), get('carriers'),
-      get('news_curated').catch(function () { return []; }),
-      get('news_feed').catch(function () { return []; }),
-      get('meta').catch(function () { return {}; }),
-      get('dot').catch(function () { return []; }),
-      get('dot_carriers').catch(function () { return []; }),
-      get('dot_annual').catch(function () { return []; }),
-      get('dot_fuel').catch(function () { return []; }),
-      get('fuel_spot').catch(function () { return []; }),
-      get('exec_pay').catch(function () { return []; }),
-      get('labor').catch(function () { return { groups: [], companies: {} }; }),
-      get('cpi').catch(function () { return {}; }),
-      get('revenue_split').catch(function () { return []; }),
-      get('markets').catch(function () { return {}; }),
-      get('reliability').catch(function () { return { fields: [], rows: [] }; }),
+      opt('news_curated', [], ['news']),
+      opt('news_feed', [], ['news']),
+      opt('meta', {}, ['meta']),
+      opt('dot', [], ['dot']),
+      opt('dot_carriers', [], ['dot_carriers']),
+      opt('dot_annual', [], ['dot_annual']),
+      opt('dot_fuel', [], ['dot_fuel']),
+      opt('fuel_spot', [], ['fuel_spot']),
+      opt('exec_pay', [], ['exec_pay']),
+      opt('labor', { groups: [], companies: {} }, ['labor_groups', 'labor_companies', 'labor_meta']),
+      opt('cpi', {}, ['cpi']),
+      opt('revenue_split', [], ['revsplit']),
+      opt('markets', {}, ['markets']),
+      opt('reliability', { fields: [], rows: [] }, ['reliability']),
     ]).then(function (v) {
       var today = new Date().toISOString().slice(0, 10);
       var curated = v[2].filter(function (r) { return !(r.kind === 'Upcoming' && r.date < today); });
@@ -96,6 +115,7 @@ window.dash = (function () {
         dot_annual: v[7], dot_fuel: v[8], fuel_spot: v[9].map(function (r) { return { date: r[0], price: r[1], est: r[2] === 1 }; }), exec_pay: v[10],
         labor_groups: v[11].groups || [], labor_companies: Object.values(v[11].companies || {}), labor_meta: [{ generated: v[11].generated }], cpi: [v[12] || {}], revsplit: v[13] || [], markets: [v[14] || {}], reliability: [v[15] || { fields: [], rows: [] }] };
       res = null; state = 'ok';
+      FAILED = {}; Object.keys(failedNow).forEach(function (k) { if (k !== 'news' || failedNow[k] > 1) FAILED[k] = true; });  // news fails only if both its files did
       var g = v[4] && v[4].generated ? new Date(v[4].generated) : null;
       asOf(g && !isNaN(g)
         ? 'Updated ' + g.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + '. From SEC filings, DOT Form 41 and news feeds.'
@@ -118,11 +138,20 @@ window.dash = (function () {
       return d === undefined ? { status: 'missing', data: [], meta: [] } : { status: 'ok', data: d, refreshing: false, meta: [] };
     },
     onData: function (fn) { fns.push(fn); fn(); },
+    // true when a data set (or anything it's calculated from) failed to load
+    failed: function (id, seen) {
+      if (state !== 'ok') return false;
+      if (FAILED[id]) return true;
+      var c = calcs[id]; if (!c) return false;
+      seen = seen || {}; if (seen[id]) return false; seen[id] = 1;
+      var self = this; return c.inputs.some(function (i) { return self.failed(i, seen); });
+    },
     params: function () { return Object.assign({}, params); },
     setParams: function (o) { Object.assign(params, o); redraw(); },
     resetParams: function () { params = Object.assign({}, DEFAULTS); redraw(); },
     colors: ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'],
-    setLink: function (n) { try { history.replaceState(null, '', '#' + n); } catch (e) {} },
+    // each tab gets its own browser history entry, so Back returns to the tab you came from
+    setLink: function (n) { try { if (location.hash !== '#' + n) history.pushState(null, '', '#' + n); } catch (e) {} },
     refresh: function () { if (state !== 'loading') start(); },
   };
 })();
@@ -162,8 +191,17 @@ window.dash = (function () {
   @page{margin:0.6in}
   html,body{background:#fff !important;color:#000}
   #dash-root{padding:0;max-width:none}
-  #dash-root .am > *:not(#brief){display:none !important}
-  #dash-root #brief{display:block;font-family:var(--font-anthropic-sans);color:#000;font-size:10.5pt;line-height:1.4}
+  /* the carrier brief, from its button */
+  body.am-printing-brief #dash-root .am > *:not(#brief){display:none !important}
+  body.am-printing-brief #dash-root #brief{display:block;font-family:var(--font-anthropic-sans);color:#000;font-size:10.5pt;line-height:1.4}
+  /* anything else: the tab on screen, without the controls */
+  body:not(.am-printing-brief) #dash-root :is(.am-tabs,.am-mnav,.am-mscrim,.am-bar,.am-csvrow,.am-csv,#brief-btn,.am-install,.am-more,.am-fold-btn,.am-swipe,.am-showall){display:none !important}
+  body:not(.am-printing-brief) #dash-root .am-foot.am-fold{display:block !important}
+  body:not(.am-printing-brief) #dash-root .am-note.am-clamp{display:block !important;-webkit-line-clamp:none !important;overflow:visible !important}
+  body:not(.am-printing-brief) #dash-root .am-tbl-box{max-height:none !important;overflow:visible !important}
+  body:not(.am-printing-brief) #dash-root #labor-table tbody tr{display:table-row !important}
+  body:not(.am-printing-brief) #dash-root .am-card,#dash-root .am-tile{break-inside:avoid-page}
+  body:not(.am-printing-brief) #dash-root .am-t tr{break-inside:avoid}
 }
 #dash-root #brief h1{font-size:20pt;font-weight:800;margin:0;color:#080082}
 #dash-root #brief .b-head{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #080082}
@@ -208,10 +246,6 @@ window.dash = (function () {
 #dash-root .am-logo{flex:none;display:block;width:96px;height:96px;border-radius:22%}
 #dash-root .am-home{display:inline-flex;align-items:center;gap:inherit;flex:none;max-width:100%;color:inherit;text-decoration:none;border-radius:4px}
 #dash-root .am-home:hover h1{background:var(--sign-hover);color:var(--sign-on-light);box-shadow:inset 0 0 0 3px var(--sign-hover),inset 0 0 0 5px var(--sign-on-light)}
-#dash-root .am-beta{font-weight:800;font-size:14px;line-height:1;padding:7px 10px 5px;border-radius:3px;background:var(--sign-light);color:var(--sign-on-light);border:1.5px solid var(--sign-navy)}
-#dash-root .am-betanote{margin:10px 0 0;max-width:46rem;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg);background:color-mix(in srgb,var(--sign-light) 30%,var(--color-panel));border-left:3px solid var(--sign-navy);padding:8px 12px 6px;border-radius:0 3px 3px 0}
-#dash-root .am-take{color:var(--color-fg);font-size:20px;line-height:1.45;margin:18px 0 0;max-width:46rem;font-weight:400}
-#dash-root .am-take b{font-weight:800}
 
 /* tabs: a row of direction signs (pale blue), the current one a location sign (navy) */
 #dash-root .am-tabs{position:sticky;top:0;z-index:20;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin:22px -16px var(--cds-gap-lg);padding:10px 16px;background:var(--color-bg);border-bottom:1px solid var(--color-border-line)}
@@ -318,7 +352,6 @@ window.dash = (function () {
   #dash-root .am-bar .sp{flex-basis:100%;height:0}
   #dash-root .am-head h1{font-size:24px;padding:12px 14px 8px}
   #dash-root .am-logo{width:64px;height:64px}
-  #dash-root .am-take{font-size:17px}
   #dash-root .am-card{padding:16px 14px 18px}
 }
 #dash-root .am-credit{margin-top:var(--cds-gap-lg);padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
@@ -329,9 +362,8 @@ window.dash = (function () {
 
 <div class="am">
   <header class="am-head" id="top">
-    <div class="am-titlerow"><a class="am-home" href="#peers" title="Back to Company Financials"><img class="am-logo" src="img/app-icon.svg" width="96" height="96" alt=""><h1>Airline Industry Monitor</h1></a><span class="am-beta">Beta</span></div>
+    <div class="am-titlerow"><a class="am-home" href="#peers" title="Back to Company Financials"><img class="am-logo" src="img/app-icon.svg" width="96" height="96" alt=""><h1>Airline Industry Monitor</h1></a></div>
     <p class="am-asof" id="asof">Loading latest data…</p>
-    <p class="am-betanote">This dashboard is still being built. Some figures and statuses may be wrong while sources are added and checked, so confirm anything important against the linked filing or source before relying on it.</p>
   </header>
 
   <nav class="am-tabs" role="tablist">
@@ -756,7 +788,7 @@ window.dash = (function () {
     <div class="am-card" id="fuel-card">
       <h2>Jet fuel price</h2>
       <p class="am-note">Daily U.S. Gulf Coast jet fuel spot price (EIA, via FRED; the newest days are estimated from EIA's daily diesel price until EIA posts jet fuel, usually within a week), with the average price U.S. passenger airlines actually paid each month, including taxes, into-plane fees and hedging (DOT Form 41). Dollars per gallon.</p>
-      <div class="am-tiles" id="fuel-tiles" style="margin-bottom:var(--cds-gap-md)">
+      <div class="am-tiles" id="fuel-tiles" data-source="fuel_spot dot_fuel" style="margin-bottom:var(--cds-gap-md)">
         <div class="am-tile"><div class="k" id="ft-spot-k">Spot price</div><div class="v" id="ft-spot">—</div><div class="d" id="ft-spot-d">—</div></div>
         <div class="am-tile"><div class="k">Year earlier</div><div class="v" id="ft-ya">—</div><div class="d" id="ft-ya-d">—</div></div>
         <div class="am-tile"><div class="k" id="ft-paid-k">Airlines paid</div><div class="v" id="ft-paid">—</div><div class="d" id="ft-paid-d">—</div></div>
@@ -793,7 +825,7 @@ window.dash = (function () {
         <label class="am-chk">From <select class="am-sel" id="cpi-fm" aria-label="From month"></select><select class="am-sel" id="cpi-fy" aria-label="From year"></select></label>
         <label class="am-chk">to <select class="am-sel" id="cpi-tm" aria-label="To month"></select><select class="am-sel" id="cpi-ty" aria-label="To year"></select></label>
       </div>
-      <div class="am-tiles" id="cpi-tiles" style="margin-bottom:var(--cds-gap-md)">
+      <div class="am-tiles" id="cpi-tiles" data-source="cpi" style="margin-bottom:var(--cds-gap-md)">
         <div class="am-tile"><div class="k" id="cpi-k">Price change</div><div class="v" id="cpi-chg">—</div><div class="d" id="cpi-chg-d">—</div></div>
         <div class="am-tile"><div class="k">Average annual rate</div><div class="v" id="cpi-ann">—</div><div class="d">Compounded</div></div>
         <div class="am-tile"><div class="k">Index level</div><div class="v" id="cpi-lvl">—</div><div class="d" id="cpi-lvl-d">1982–84 = 100</div></div>
@@ -850,7 +882,7 @@ window.dash = (function () {
         <li><b>Health care</b> is EPI's estimate for the lowest-cost bronze plan on the ACA marketplace plus typical out-of-pocket costs, without premium tax credits. Members with an employer plan usually pay less: enter their premium share and out-of-pocket cost above to swap it in. Taxes are left as EPI figured them.</li>
         <li><b>Child care</b> assumes children aged 4, 8, 12 and 16 (in that order as children are added) and full-time care for the 4-year-old. Every adult is assumed to work.</li>
         <li><b>Hourly wage needed</b> is the annual budget ÷ 2,080 hours (40 hours × 52 weeks). The budget includes federal and state income taxes and the employee share of Social Security and Medicare taxes (not local or sales taxes), so it compares with pay before taxes.</li>
-        <li><b>Areas.</b> Metro areas are the metropolitan areas and HUD Fair Market Rent areas EPI uses. A metro that crosses a state line has a budget for each state, because state taxes differ. Median family income is from the Census Bureau's American Community Survey; EPI gives none for Connecticut. The hub and base list is in config/fbc_bases.json and can be edited.</li>
+        <li><b>Areas.</b> Metro areas are the metropolitan areas and HUD Fair Market Rent areas EPI uses. A metro that crosses a state line has a budget for each state, because state taxes differ. Median family income is from the Census Bureau's American Community Survey; EPI gives none for Connecticut.</li>
         <li><b>Across years.</b> EPI updates its methods with each edition, so it advises against comparing one edition's budgets with another's.</li>
       </ol>
     </div>
@@ -864,7 +896,7 @@ window.dash = (function () {
     <div class="am-card" id="labor-sum-card">
       <h2>Union contracts</h2>
       <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. Status is the most recent dated event from automatic sources: the unions' own websites (announcements and posted PDFs, read group by group), the airlines' newsrooms, the company's 10-Q and 10-K, and news headlines naming the carrier, the craft and a milestone. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab. <b>Statuses are read automatically and can be wrong:</b> check the linked source before citing one. Hand-entered statuses say so.</p>
-      <div class="am-tiles" id="labor-tiles">
+      <div class="am-tiles" id="labor-tiles" data-source="labor_groups">
         <div class="am-tile"><div class="k">Represented groups tracked</div><div class="v" id="lt-groups">—</div><div class="d" id="lt-groups-d">—</div></div>
         <div class="am-tile"><div class="k">Past amendable date</div><div class="v" id="lt-open">—</div><div class="d" id="lt-open-d">—</div></div>
         <div class="am-tile"><div class="k">Rejected, mediation, pickets or strike votes</div><div class="v" id="lt-hot">—</div><div class="d">Latest status, past year</div></div>
@@ -925,7 +957,7 @@ window.dash = (function () {
         <li><b>Last fiscal year</b> is the four quarters of each carrier's most recent fiscal year covered by a 10-K (every carrier covered uses the calendar year). CapEx uses the 10-K's full-year figure. Debt, cash, leverage and fleet age stay at the latest balance sheet whichever period is chosen. On the Unit Costs &amp; Labor (DOT) tab, last fiscal year is the latest full calendar year of Form 41 reports, since DOT collects them by calendar year.</li>
         <li><b>Cash + ST investments</b> excludes undrawn credit lines, so it runs below the "total liquidity" carriers quote.</li>
         <li><b>Debt</b> is as each carrier tags it. Some include finance leases and some do not, so compare debt levels across carriers with care.</li>
-        <li><b>Operating carriers (DOT Form 41).</b> Each airline certificate files its own reports with the Department of Transportation, published by BTS on TranStats. The dashboard uses Schedule P-1.2 (profit and loss), P-6 (salaries by employee group, benefits, fuel), P-1(a) (monthly employees) and T-100 (available seat miles, all services). Figures are summed across DOT reporting regions to a system total. Financial schedules run about one quarter behind SEC filings; BTS publishes Q3 2026 on December 17. The job checks for new DOT data weekly.</li>
+        <li><b>Operating carriers (DOT Form 41).</b> Each airline certificate files its own reports with the Department of Transportation, published by BTS on TranStats. The dashboard uses Schedule P-1.2 (profit and loss), P-6 (salaries by employee group, benefits, fuel), P-1(a) (monthly employees) and T-100 (available seat miles, all services). Figures are summed across DOT reporting regions to a system total. Financial schedules run about one quarter behind SEC filings; BTS releases each quarter’s figures about two and a half months after the quarter ends; the job checks for new DOT data weekly.</li>
         <li><b>Salaries &amp; benefits (DOT)</b> is DOT's total salaries and related fringe benefits, less its "personnel expense" line (training, uniforms, crew travel and the like). That definition reproduces the SEC labor line exactly for single-certificate carriers such as United and Southwest. <b>FTEs</b> are the quarter's average monthly full-time equivalents. <b>Labor cost per FTE</b> is salaries &amp; benefits divided by average FTEs, stated per year.</li>
         <li><b>Summing operating carriers</b> does not reproduce a parent's SEC figures. Revenue a wholly owned regional earns from its parent under a capacity-purchase agreement is counted on both certificates, and the parent's SEC labor line can exclude regional labor (American reports it inside "regional expenses"). Regionals' fuel and some airport costs are typically paid by the mainline partner.</li>
         <li><b>Unit revenue and load factor (DOT).</b> TRASM is total operating revenue ÷ available seat miles; PRASM uses scheduled passenger revenue; load factor is revenue passenger miles ÷ available seat miles (T-100, all services). A regional's revenue is set by its contract with its mainline partner, so its unit revenue isn't a market figure.</li>
@@ -1165,35 +1197,6 @@ dash.calc('ratios', {
   },
 });
 
-dash.calc('summary', {
-  title: 'Headline summary',
-  description: 'Active carriers only, each at its latest reported quarter: how many lost money at the operating line, and median fuel and labor shares of operating expense against the same quarter a year earlier.',
-  inputs: ['peer', 'qtr'],
-  fn: (peer, qtr) => {
-    const med = (a) => {
-      const s = a.filter((v) => v !== null && v !== undefined && !isNaN(v)).sort((x, y) => x - y);
-      if (!s.length) return null;
-      const h = Math.floor(s.length / 2);
-      return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
-    };
-    const act = peer.filter((p) => p.active && p.latest);
-    const get = (t, q) => qtr.find((r) => r.ticker === t && r.quarter === q);
-    const pairs = act.map((p) => {
-      const a = get(p.ticker, p.latest);
-      const b = get(p.ticker, Number(p.latest.slice(0, 4)) - 1 + p.latest.slice(4));
-      return [a ? a.fuel_pct_opex : null, b ? b.fuel_pct_opex : null];
-    }).filter((x) => x[0] !== null && x[1] !== null);
-    return [{
-      n_active: act.length,
-      n_loss: act.filter((p) => p.opm_lq !== null && p.opm_lq < 0).length,
-      med_lopex_lq: med(act.map((p) => p.lopex_lq)),
-      med_fuel_lq: med(pairs.map((x) => x[0])),
-      med_fuel_ya: med(pairs.map((x) => x[1])),
-      n_fuel: pairs.length,
-    }];
-  },
-});
-
 dash.calc('fuelpaid', {
   title: 'Fuel price paid',
   description: 'Average price per gallon each month: total fuel cost divided by gallons, for each carrier and for all the U.S. passenger carriers on the dashboard together (code ALL).',
@@ -1412,6 +1415,12 @@ dash.calc('dotpeer', {
     if (link) { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: '/tab/' + id, title: 'Tab: ' + id }); } catch (e) {} }
   }
   tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
+  // Back / Forward: show the tab named in the address (no hash = Company Financials); other #links are left alone
+  window.addEventListener('popstate', () => {
+    const h = location.hash.slice(1), pg = h ? document.getElementById(h) : null;
+    const id = !h ? 'peers' : pg && pg.classList.contains('am-page') ? h : null;
+    if (id && id !== tab) showTab(id, false);
+  });
 
   // controls
   root.querySelectorAll('#basis-chips .am-chip, #cbasis-chips .am-chip').forEach((b) => b.addEventListener('click', () => dash.setParams({ basis: b.dataset.basis })));
@@ -1789,7 +1798,15 @@ dash.calc('dotpeer', {
   const WFG = [['h_pilots', 'Pilots'], ['h_cabin', 'Flight attendants & passenger services'], ['h_handling', 'Aircraft & traffic handling'], ['h_maint', 'Maintenance'], ['h_mgmt', 'General management'], ['h_other', 'Other']];
 
   // ---------- printable carrier brief ----------
-  document.getElementById('brief-btn').addEventListener('click', () => { if (buildBrief()) window.print(); });
+  // Print carrier brief prints only the brief; Ctrl+P / Cmd+P prints the tab you're on
+  let briefPrinting = false;
+  document.getElementById('brief-btn').addEventListener('click', () => {
+    if (!buildBrief()) return;
+    briefPrinting = true; document.body.classList.add('am-printing-brief');
+    window.print();
+  });
+  window.addEventListener('beforeprint', () => { if (!briefPrinting) document.body.classList.remove('am-printing-brief'); });
+  window.addEventListener('afterprint', () => { briefPrinting = false; document.body.classList.remove('am-printing-brief'); });
   function buildBrief() {
     const P = dash.params(), t = P.carrier || 'DAL';
     const fin = dash.data('financials'), peer = dash.data('peer'), ex = dash.data('exec_pay'), lg = dash.data('labor_groups'), car = dash.data('carriers');
@@ -1803,7 +1820,7 @@ dash.calc('dotpeer', {
     const bhead = el('div', 'b-head'), btxt = el('div', 'b-htxt'), blogo = el('img', 'b-logo'); blogo.src = 'img/app-icon.svg'; blogo.alt = '';
     bhead.append(btxt, blogo); box.append(bhead);
     btxt.append(el('h1', '', pr.carrier + ' (' + t + ')'));
-    btxt.append(el('div', 'b-sub', 'Financial brief prepared ' + today + '. Latest reported quarter: ' + ql(pr.latest) + '. Public sources: SEC filings, DOT Form 41, union websites and news. $ millions unless noted. From the Airline Industry Monitor (beta): confirm key figures against the filings before relying on them.'));
+    btxt.append(el('div', 'b-sub', 'Financial brief prepared ' + today + '. Latest reported quarter: ' + ql(pr.latest) + '. Public sources: SEC filings, DOT Form 41, union websites and news. $ millions unless noted. From the Airline Industry Monitor.'));
 
     // latest quarter vs a year earlier
     const rows = fin.data.filter((r) => r.ticker === t);
@@ -1834,7 +1851,7 @@ dash.calc('dotpeer', {
     ]));
     const R = el('div');
     const act = peer.data.filter((r) => r.active);
-    const rank = (f, hi) => { const v = pr[f]; if (bad(v)) return '—'; const xs = act.map((r) => r[f]).filter((x) => !bad(x)).sort((a, b) => (hi ? b - a : a - b)); return (xs.indexOf(v) + 1) + ' of ' + xs.length; };
+    const rank = (f, hi) => { const v = pr[f]; if (bad(v)) return '—'; if (!pr.active) return '—'; const xs = act.map((r) => r[f]).filter((x) => !bad(x)).sort((a, b) => (hi ? b - a : a - b)); const i = xs.indexOf(v); return i < 0 ? '—' : (i + 1) + ' of ' + xs.length; };
     R.append(el('h2', '', 'Balance sheet and peer standing'), tbl([['Measure', 'l'], ['Value'], ['Peer rank (1 = highest)']], [
       [['Cash + short-term investments', 'l'], [fmtM(pr.liquidity)], [rank('liquidity', true)]],
       [['Debt', 'l'], [fmtM(pr.debt)], ['']],
@@ -1863,7 +1880,7 @@ dash.calc('dotpeer', {
       return out;
     };
     const ttmAt = (f, q) => { const s = ttmSeries(f).find((x) => x.q === q); return s ? s.v : null; };
-    const prevYearQ = (q) => Number(q.slice(0, 4)) - 1 + q.slice(4);
+    const prevYearQ = (q) => (q ? Number(q.slice(0, 4)) - 1 + q.slice(4) : null);
     const chg = (a, b) => (a === null || b === null || !b ? null : a / Math.abs(b) - 1);
     const BLUE = '#1f5fbf', ORANGE = '#d9761a', GREY = '#b9c0c8', NAVY = '#080082', RED = '#b00020', GREEN = '#1a7f4b';
     const svgBox = (H) => d3.select(box).append('svg').attr('viewBox', `0 0 640 ${H}`).attr('width', '100%');
@@ -1997,7 +2014,7 @@ dash.calc('dotpeer', {
       B.append(tbl([['Total return', 'l'], [t], ['S&P 500'], ['Airline ETF']], mkt.per.map((p) => [[p.n, 'l'], [sgn(p.me), neg(p.me)], [sgn(p.spy), neg(p.spy)], [sgn(p.jets), neg(p.jets)]])));
       g2.append(A, B); box.append(g2);
       const series = [[t, BLUE, false], ['SPY', '#666', true], ['JETS', ORANGE, true]].map(([tk, c, dsh]) => {
-        const h = MT[tk]; if (!h) return null; const b = mkBase(h.eod, mkt.start3);
+        const h = MT[tk]; if (!h || !h.eod || !h.eod.length) return null; const b = mkBase(h.eod, mkt.start3);
         return { tk, c, dsh, pts: h.eod.filter((r) => r[0] >= b[0]).filter((r, i, a) => i % 3 === 0 || i === a.length - 1).map((r) => ({ t: new Date(r[0] + 'T00:00:00Z'), v: r[2] / b[2] - 1 })) };
       }).filter(Boolean);
       if (series.length && series[0].pts.length > 10) {
@@ -2068,7 +2085,7 @@ dash.calc('dotpeer', {
         const allS = [...relStats(Rl, 'mkt', months).values()];
         const ind = (f, d) => d3.sum(allS, (s) => s[f]) / d3.sum(allS, (s) => s[d]);
         const peers = [...relStats(Rl, view, months).values()].filter((s) => s.flights >= 3000);  // ranked against the same view (brands, or operating airlines)
-        const rk = (f, hi) => { const xs = peers.map((s) => s[f]).filter((v) => !bad(v)).sort((a, b) => (hi ? b - a : a - b)); return me && !bad(me[f]) ? (xs.indexOf(me[f]) + 1) + ' of ' + xs.length : '—'; };
+        const rk = (f, hi) => { const xs = peers.map((s) => s[f]).filter((v) => !bad(v)).sort((a, b) => (hi ? b - a : a - b)); const i = me && !bad(me[f]) ? xs.indexOf(me[f]) : -1; return i < 0 ? '—' : (i + 1) + ' of ' + xs.length; };
         if (me && me.flights) {
           box.append(el('h2', '', 'Operational reliability'), el('div', 'b-note', 'DOT on-time records for scheduled U.S. domestic flights, ' + mlab(months[0]) + ' to ' + mlab(months[months.length - 1]) + (view === 'mkt' ? ', including regional partner flights sold under the brand' : ', flights the airline operated') + '. On time means arriving less than 15 minutes late; cancellation causes are the airlines’ own coding. Industry is all reporting carriers combined.'));
           const indOn = ind('ontime', 'flights'), indCanc = ind('cancelled', 'flights'), indAvg = ind('delay_min', 'arr');
@@ -2247,7 +2264,7 @@ dash.calc('dotpeer', {
     const tp = tip(box);
     svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
       .on('pointermove', (ev) => {
-        const [mx, my] = d3.pointer(ev); const i = Math.max(0, Math.min(rows.length - 1, Math.floor((mx - m.l) / x.step()))); const r = rows[i];
+        const [mx, my] = d3.pointer(ev); const i = d3.minIndex(rows, (rr) => Math.abs(x(rr.quarter) + x.bandwidth() / 2 - mx)); const r = rows[i];
         const sc = box.clientWidth / W;
         tp.show(mx * sc, my * sc, ql(r.quarter) + ' · ' + fmtM(r.rev), cats.slice().reverse().map(([k, n]) => ({ color: col(k), name: n, value: fmtM(num(r[k]) || 0) + ' (' + d3.format('.0%')((num(r[k]) || 0) / r.rev) + ')' })));
       })
@@ -2422,6 +2439,11 @@ dash.calc('dotpeer', {
   // keep the unrounded value on a table cell ($ millions) so CSV downloads aren't limited to the rounded display
   const withV = (cell, v) => { v = num(v); if (v !== null && isFinite(v)) cell.dataset.v = String(Math.round(v * 1e6)); return cell; };
   // CSV cells: dollar amounts become plain numbers in dollars ($20.2B -> 20200000000), multiples lose the ×, dashes go blank
+  // a cell's text without footnote markers (so "Delta¹" exports as "Delta", not "Delta 1")
+  const cellText = (td) => {
+    if (!td.querySelector('sup')) return td.innerText || td.textContent;
+    const c = td.cloneNode(true); c.querySelectorAll('sup').forEach((x) => x.remove()); return c.textContent;
+  };
   const csvCell = (t) => {
     t = String(t).replace(/\s+/g, ' ').replace(/ [↑↓]$/, '').replace(/†/g, '').trim();
     const m = t.match(/^([−-]?)\$([\d,]*\.?\d+)([BMK]?)$/);
@@ -2429,6 +2451,7 @@ dash.calc('dotpeer', {
     else if (/^[−-]?[\d.]+×$/.test(t)) t = t.replace('×', '').replace('−', '-');
     else if (/^[−+]?[\d.,]+%$/.test(t)) t = t.replace('−', '-');
     else if (/^[−-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, '').replace('−', '-');
+    else if (/^−\d*\.?\d+$/.test(t)) t = t.replace('−', '-');  // plain negative number with a typographic minus
     else if (t === '—') t = '';
     return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
   };
@@ -2439,7 +2462,7 @@ dash.calc('dotpeer', {
     const b = document.createElement('button'); b.className = 'am-csv'; b.type = 'button'; b.textContent = 'Download CSV';
     b.addEventListener('click', () => {
       const head = [...tbl.querySelectorAll('thead tr:last-child th')].flatMap((th) => (th.dataset.csvcols ? th.dataset.csvcols.split('|').map(csvCell) : [csvCell(th.textContent)]));
-      const body = [...tbl.querySelectorAll('tbody tr')].map((tr) => [...tr.children].flatMap((td) => (td.dataset.csv !== undefined ? JSON.parse(td.dataset.csv).map((v) => (v === null ? '' : String(v))) : [td.dataset.v !== undefined ? td.dataset.v : csvCell(td.innerText || td.textContent)])).join(','));
+      const body = [...tbl.querySelectorAll('tbody tr')].map((tr) => [...tr.children].flatMap((td) => (td.dataset.csv !== undefined ? JSON.parse(td.dataset.csv).map((v) => (v === null ? '' : String(v))) : [td.dataset.v !== undefined ? td.dataset.v : csvCell(cellText(td))])).join(','));
       const title = (card && card.querySelector('h2') ? card.querySelector('h2').childNodes[0].textContent : tbl.id).trim();
       const blob = new Blob(['﻿' + [head.join(','), ...body].join('\r\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -3033,7 +3056,10 @@ dash.calc('dotpeer', {
   document.getElementById('mk-one').addEventListener('change', (e) => dash.setParams({ mkone: e.target.value }));
   mkDate.addEventListener('change', () => { if (/^\d{4}-\d{2}-\d{2}$/.test(mkDate.value)) dash.setParams({ mkfrom: mkDate.value }); });
   function mkStart(from, latest) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(from || '')) return from;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(from || '')) {
+      if (from < latest) return from;
+      const d0 = new Date(latest + 'T12:00:00Z'); d0.setUTCDate(d0.getUTCDate() - 1); return d0.toISOString().slice(0, 10);  // a start on or after the last close: use the day before it
+    }
     const d = new Date(latest + 'T12:00:00Z');
     if (from === '1y' || from === '3y' || from === '5y') { d.setUTCFullYear(d.getUTCFullYear() - +from[0]); return d.toISOString().slice(0, 10); }
     return (+latest.slice(0, 4) - 1) + '-12-31';  // year to date: from last year's final close
@@ -3152,7 +3178,7 @@ dash.calc('dotpeer', {
     sw('sw-labor', C()[0]); sw('sw-fuel', C()[1]); sw('sw-ret', C()[0]); sw('sw-ni', 'var(--cds-chart-muted)');
     sw('sw2-labor', C()[0]); sw('sw2-fuel', C()[1]); sw('sw2-other', 'var(--cds-chart-muted)'); sw('sw2-rev', 'var(--color-fg)');
     const fin = dash.data('financials'), car = dash.data('carriers'), nws = dash.data('news');
-    const qtr = dash.data('qtr'), peer = dash.data('peer'), sum = dash.data('summary');
+    const qtr = dash.data('qtr'), peer = dash.data('peer');
     enrichPeer(peer, fin);
 
     // controls
@@ -3320,7 +3346,7 @@ dash.calc('dotpeer', {
     }
 
     // ---------- bargaining tab ----------
-    const lg = dash.data('labor_groups'), lc = dash.data('labor_companies');
+    const lg = dash.data('labor_groups');
     if (tab === 'labor' && lg.status === 'ok') {
       const all = lg.data;
       const carriers = [...new Set(all.map((r) => r.carrier))].sort();
@@ -3619,7 +3645,7 @@ dash.calc('dotpeer', {
         S2('t-opm', 'opm_' + pbasis, pct(opmA)); S2('t-opm-d', 'opm_' + pbasis, pts(dd(opmA, opmB)));
         S2('t-lab', 'labor_' + pbasis, fmtM(A.labor)); S2('t-lab-d', 'lyoy_' + pbasis, sgn(pr['lyoy_' + pbasis]));
         S2('t-lpo', 'lopex_' + pbasis, pct(lpA)); S2('t-lpo-d', 'lopex_' + pbasis, pts(dd(lpA, lpB)));
-        S2('t-fpo', 'lopex_' + pbasis, pct(fpA)); S2('t-fpo-d', 'lopex_' + pbasis, pts(dd(fpA, fpB)));
+        setMark(document.getElementById('t-fpo'), 'financials', 'fuel', w, pct(fpA)); setMark(document.getElementById('t-fpo-d'), 'financials', 'fuel', w, pts(dd(fpA, fpB)));
         S2('t-ret', 'ret_' + pbasis, fmtM(pr['ret_' + pbasis]));
         document.getElementById('t-opm').classList.toggle('am-neg', opmA !== null && opmA < 0);
       }
@@ -3710,23 +3736,21 @@ dash.calc('dotpeer', {
      installed app. The desktop layout above is not changed by any of it: the elements added here are
      hidden on wider screens, and every style rule sits inside the phone-width media query. -->
 <style>
+#dash-root .am-loadfail{margin:8px 0;padding:10px 12px 8px;border-left:3px solid var(--color-fg-muted);background:var(--color-bg);color:var(--color-fg);font-size:var(--cds-font-size-caption);font-weight:600}
+#dash-root .am-srcfail{display:none !important}
+#dash-root .am-t tbody tr[data-key]:focus-visible{outline:2px solid var(--sign-navy);outline-offset:-2px}
 #dash-root .am-mnav,#dash-root .am-mscrim,#dash-root .am-more,#dash-root .am-showall,#dash-root .am-fold-btn,#dash-root .am-swipe,#dash-root .am-install{display:none}
 /* phones, upright or sideways (a sideways phone is wide enough to get the desktop layout): no CSV downloads or print brief */
 @media (max-width:700px),(hover:none) and (pointer:coarse) and (max-height:500px){
   #dash-root .am-csvrow,#dash-root .am-csv,#dash-root #brief-btn{display:none}
 }
 @media (max-width:700px){
-  /* header: one compact line; the beta note shrinks to one line you can tap open */
+  /* header: one compact line */
   #dash-root .am-head{padding:14px 0 0}
   #dash-root .am-titlerow{gap:10px;flex-wrap:nowrap}
   #dash-root .am-logo{width:40px;height:40px}
   #dash-root .am-head h1{font-size:17px;padding:9px 10px 7px;white-space:nowrap;box-shadow:inset 0 0 0 2px var(--sign-navy),inset 0 0 0 3.5px var(--sign-on-navy)}
-  #dash-root .am-beta{display:none}
   #dash-root .am-asof{font-size:12px;margin-top:8px}
-  #dash-root .am-betanote{margin-top:8px;font-size:12px;padding:7px 10px 5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #dash-root .am-betanote::before{content:'Beta · ';font-weight:800}
-  #dash-root .am-betanote.am-open{white-space:normal}
-  #dash-root .am-take{font-size:16px;margin-top:12px}
 
   /* navigation: the tab row is replaced by the current page's name and a Menu button */
   #dash-root .am-tabs{display:none}
@@ -3892,18 +3916,20 @@ dash.calc('dotpeer', {
     window.scrollTo(0, 0);
   });
 
-  // ---------- beta note: tap to read it all (phones) ----------
-  var beta = root.querySelector('.am-betanote');
-  if (beta) beta.addEventListener('click', function () { if (phone.matches) beta.classList.toggle('am-open'); });
 
   // ---------- long card intros and definition lists (folded on phones; untouched on desktop) ----------
   function enhance() {
     root.querySelectorAll('.am-card .am-note').forEach(function (n) {
-      if (n.dataset.amClamp || (n.textContent || '').length < 170) return;
-      n.dataset.amClamp = '1'; n.classList.add('am-clamp');
-      var b = el('button', 'am-link am-more', 'More'); b.type = 'button';
-      b.addEventListener('click', function () { var o = n.classList.toggle('am-open'); b.textContent = o ? 'Less' : 'More'; });
-      n.after(b);
+      var long = (n.textContent || '').length >= 170;
+      var b = n.nextElementSibling && n.nextElementSibling.classList.contains('am-more') ? n.nextElementSibling : null;
+      if (!long) { n.classList.remove('am-clamp', 'am-open'); if (b) b.hidden = true; return; }  // e.g. a carrier with a short note
+      n.classList.add('am-clamp');
+      if (!b) {
+        b = el('button', 'am-link am-more', 'More'); b.type = 'button';
+        b.addEventListener('click', function () { var o = n.classList.toggle('am-open'); b.textContent = o ? 'Less' : 'More'; });
+        n.after(b);
+      }
+      b.hidden = false; b.textContent = n.classList.contains('am-open') ? 'Less' : 'More';
     });
     root.querySelectorAll('.am-foot').forEach(function (f) {
       if (f.dataset.amFold) return;
@@ -3934,7 +3960,65 @@ dash.calc('dotpeer', {
       hint.classList.toggle('on', phone.matches && box.scrollWidth > box.clientWidth + 4 && box.scrollLeft < 20);
     });
   }
-  if (window.dash && dash.onData) dash.onData(function () { setTimeout(enhance, 0); });
+  // ---------- a data file that failed to load: say so, instead of showing zeros or a blank chart ----------
+  function markFailures() {
+    if (!window.dash || !dash.failed) return;
+    var cards = new Map(), pagesBad = new Map();
+    root.querySelectorAll('[data-source]').forEach(function (e) {
+      if (e.closest('#brief')) return;
+      var tiles = e.parentElement && e.parentElement.closest('.am-tiles[data-source]'); if (tiles) return;  // a tile follows its row
+      var bad = e.getAttribute('data-source').split(' ').some(function (src) { return dash.failed(src); });
+      e.classList.toggle('am-srcfail', bad);
+      var card = e.closest('.am-card'), page = e.closest('.am-page');
+      if (card) cards.set(card, cards.get(card) || bad); else if (page) pagesBad.set(page, pagesBad.get(page) || bad);
+    });
+    function notice(box, bad) {
+      var note = box.querySelector(':scope > .am-loadfail');
+      if (bad && !note) {
+        note = el('div', 'am-loadfail', 'Some of the data for this section didn’t load, so it isn’t shown. Try again later; the rest of the page is unaffected.');
+        note.setAttribute('role', 'status');
+        var h = box.querySelector(':scope > h2'); if (h) h.after(note); else box.prepend(note);
+      }
+      if (note) note.hidden = !bad;
+    }
+    cards.forEach(function (bad, card) { notice(card, bad); });
+    pagesBad.forEach(function (bad, page) { notice(page, bad && !page.querySelector('.am-card > .am-loadfail:not([hidden])')); });
+  }
+
+  // ---------- keyboard access: clickable rows, tabs, chart labels ----------
+  var pages = tabs.map(function (t) { return document.getElementById(t.dataset.tab); });
+  tabs.forEach(function (t, i) {
+    t.id = t.id || 'tab-' + t.dataset.tab; t.setAttribute('aria-controls', t.dataset.tab);
+    if (pages[i]) { pages[i].setAttribute('role', 'tabpanel'); pages[i].setAttribute('aria-labelledby', t.id); }
+  });
+  function rovingTabs() { tabs.forEach(function (t) { t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1; }); }
+  nav.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault(); tabs[j].focus(); tabs[j].click();
+  });
+  new MutationObserver(rovingTabs).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  rovingTabs();
+  ['peer-table', 'dot-table'].forEach(function (id) {
+    var tb = document.querySelector('#' + id + ' tbody'); if (!tb) return;
+    tb.addEventListener('keydown', function (e) {
+      var tr = e.target.closest && e.target.closest('tr[data-key]');
+      if (tr && e.target === tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tr.click(); }
+    });
+  });
+  function a11y() {
+    root.querySelectorAll('#peer-table tbody tr[data-key], #dot-table tbody tr[data-key]').forEach(function (tr) { if (tr.tabIndex !== 0) tr.tabIndex = 0; });
+    root.querySelectorAll('.am-chart svg, .am-multi svg').forEach(function (svg) {
+      var card = svg.closest('.am-card'), h = card && card.querySelector('h2'), panel = svg.closest('.am-sm'), pt = panel && panel.querySelector('.am-sm-t');
+      var label = ((h ? h.textContent : '') + (pt ? ': ' + pt.textContent : '')).replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Chart: ' + label);
+    });
+  }
+
+  if (window.dash && dash.onData) dash.onData(function () { setTimeout(function () { markFailures(); enhance(); a11y(); }, 0); });
+  root.querySelectorAll('.am-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(a11y, 0); }); });
   root.querySelectorAll('.am-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(enhance, 0); }); });
   window.addEventListener('resize', function () { clearTimeout(enhance.t); enhance.t = setTimeout(enhance, 200); });
 
@@ -3944,10 +4028,11 @@ dash.calc('dotpeer', {
   var lastTouched = null;
   document.addEventListener('pointerleave', function (e) { if (e.pointerType === 'touch') e.stopPropagation(); }, true);
   document.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'touch' || !root.contains(e.target)) return;
+    if (e.pointerType !== 'touch') return;
     if (lastTouched && lastTouched !== e.target) {
       try { lastTouched.dispatchEvent(new PointerEvent('pointerleave', { bubbles: false, pointerType: 'mouse' })); } catch (err) {}
     }
+    if (!root.contains(e.target)) { lastTouched = null; return; }
     lastTouched = e.target;
     if (e.target instanceof SVGElement) {
       try { e.target.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, pointerType: 'touch', isPrimary: true })); } catch (err) {}
