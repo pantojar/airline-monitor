@@ -6,7 +6,13 @@
 <title>TWU Airline Industry Monitor</title>
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" href="img/app-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080082">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TWU Monitor">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex">
 <meta name="author" content="Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org)">
 <!-- TWU Airline Industry Monitor. Designed, built and maintained by Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org), Transport Workers Union of America, 2026. -->
@@ -96,6 +102,7 @@ window.dash = (function () {
         : 'SEC EDGAR filings, DOT Form 41 and news feeds');
       redraw();
     }).catch(function () {
+      if (DATA) return;  // a background refresh failed (no signal): keep showing what's already loaded
       state = 'error';
       asOf('Couldn’t load the data files. If you opened this file directly from your computer, use the website link instead.');
       redraw();
@@ -116,7 +123,7 @@ window.dash = (function () {
     resetParams: function () { params = Object.assign({}, DEFAULTS); redraw(); },
     colors: ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'],
     setLink: function (n) { try { history.replaceState(null, '', '#' + n); } catch (e) {} },
-    refresh: function () {},
+    refresh: function () { if (state !== 'loading') start(); },
   };
 })();
 </script>
@@ -1377,6 +1384,10 @@ dash.calc('dotpeer', {
         const W = wrap.clientWidth, tw = el.offsetWidth, th = el.offsetHeight;
         let left = x + 14; if (left + tw > W) left = Math.max(0, x - 14 - tw);
         let top = y - th / 2; top = Math.max(0, Math.min(top, wrap.clientHeight - th));
+        // keep the whole tip on screen (matters on phones, where a chart panel can be narrower than the tip)
+        const vw = document.documentElement.clientWidth, wx = wrap.getBoundingClientRect().left;
+        if (wx + left + tw > vw - 6) left = vw - 6 - tw - wx;
+        if (wx + left < 6) left = 6 - wx;
         el.style.left = left + 'px'; el.style.top = top + 'px';
       },
       hide() { el.hidden = true; },
@@ -1486,6 +1497,7 @@ dash.calc('dotpeer', {
     const y = d3.scaleBand(data.map((r) => r.code), [4, H - 18]).paddingInner(0.3);
     [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
       svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 16).attr('stroke', 'var(--cds-chart-grid)');
+      if (x(1) - x(0) < 220 && (t === 0.25 || t === 0.75)) return;  // narrow screen: label 0, 50 and 100% only
       svg.append('text').attr('x', x(t)).attr('y', H - 3).attr('text-anchor', t === 0 ? 'start' : t === 1 ? 'end' : 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.format('.0%')(t));
     });
     const tp = tip(box);
@@ -1527,8 +1539,9 @@ dash.calc('dotpeer', {
         .attr('stroke', (d) => (d === 0 ? 'var(--cds-chart-reference)' : 'var(--cds-chart-grid)')).attr('stroke-dasharray', (d) => (d === 0 ? '3 3' : null));
       g.selectAll('text.tk').data(ticks).join('text').attr('class', 'tk').attr('x', m.l - 4).attr('y', (d) => y(d) + 3).attr('text-anchor', 'end')
         .attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text((d) => tf(d));
-      const yrs = Q.filter((q) => q.endsWith('-03'));
-      g.selectAll('text.yr').data(yrs).join('text').attr('class', 'yr').attr('x', (q) => x(q)).attr('y', H - 3).attr('text-anchor', (q, i) => (i === 0 ? 'start' : 'middle'))
+      let yrs = Q.filter((q) => q.endsWith('-03')), yr0 = yrs[0];
+      if (yrs.length > 1 && x(yrs[1]) - x(yrs[0]) < 40) { yrs = yrs.slice(1); yr0 = null; }  // narrow panel: the first year's label would run into the second
+      g.selectAll('text.yr').data(yrs).join('text').attr('class', 'yr').attr('x', (q) => x(q)).attr('y', H - 3).attr('text-anchor', (q) => (q === yr0 ? 'start' : 'middle'))
         .attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text((q) => '’' + q.slice(2, 4));
       for (const s of series) {
         const pts = Q.map((q) => ({ q, v: s.get(qm, t, q) }));
@@ -1750,6 +1763,7 @@ dash.calc('dotpeer', {
     const y = d3.scaleBand(data.map((r) => r.code), [4, H - 18]).paddingInner(0.3);
     [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
       svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 16).attr('stroke', 'var(--cds-chart-grid)');
+      if (x(1) - x(0) < 220 && (t === 0.25 || t === 0.75)) return;  // narrow screen: label 0, 50 and 100% only
       svg.append('text').attr('x', x(t)).attr('y', H - 3).attr('text-anchor', t === 0 ? 'start' : t === 1 ? 'end' : 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.format('.0%')(t));
     });
     const tp = tip(box);
@@ -2781,9 +2795,11 @@ dash.calc('dotpeer', {
     const x = d3.scaleUtc([d3.utcYear.floor(ext[0]), d3.utcYear.ceil(ext[1])], [lab + 8, W - 12]);
     const y = d3.scaleBand(carriers, [4, H - 24]).paddingInner(0.2);
     const r = d3.scaleSqrt([0, d3.max(data, (d) => d.employees || 0) || 1], [3, 13]);
-    x.ticks(d3.utcYear.every(1)).forEach((t) => {
+    // year labels need ~40px each; on a narrow screen label every 2nd or 3rd year (gridlines stay yearly)
+    const yTicks = x.ticks(d3.utcYear.every(1)), yStep = yTicks.length > 1 ? Math.ceil(40 / (x(yTicks[1]) - x(yTicks[0]))) : 1;
+    yTicks.forEach((t, i) => {
       svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-grid)');
-      svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(t));
+      if (i % yStep === 0) svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(t));
     });
     carriers.forEach((c) => {
       svg.append('text').attr('x', lab).attr('y', y(c) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(c);
@@ -3687,5 +3703,263 @@ dash.calc('dotpeer', {
 </script>
 
 </div>
+<!-- ===================== PHONE LAYOUT AND APP =====================
+     Everything below applies only on screens under 700px wide (phones), or when the site runs as an
+     installed app. The desktop layout above is not changed by any of it: the elements added here are
+     hidden on wider screens, and every style rule sits inside the phone-width media query. -->
+<style>
+#dash-root .am-mnav,#dash-root .am-mscrim,#dash-root .am-more,#dash-root .am-showall,#dash-root .am-fold-btn,#dash-root .am-swipe,#dash-root .am-install{display:none}
+@media (max-width:700px){
+  /* header: one compact line; the beta note shrinks to one line you can tap open */
+  #dash-root .am-head{padding:14px 0 0}
+  #dash-root .am-titlerow{gap:10px;flex-wrap:nowrap}
+  #dash-root .am-logo{width:40px;height:40px}
+  #dash-root .am-head h1{font-size:17px;padding:9px 10px 7px;white-space:nowrap;box-shadow:inset 0 0 0 2px var(--sign-navy),inset 0 0 0 3.5px var(--sign-on-navy)}
+  #dash-root .am-beta{display:none}
+  #dash-root .am-asof{font-size:12px;margin-top:8px}
+  #dash-root .am-betanote{margin-top:8px;font-size:12px;padding:7px 10px 5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dash-root .am-betanote::before{content:'Beta · ';font-weight:800}
+  #dash-root .am-betanote.am-open{white-space:normal}
+  #dash-root .am-take{font-size:16px;margin-top:12px}
+
+  /* navigation: the tab row is replaced by the current page's name and a Menu button */
+  #dash-root .am-tabs{display:none}
+  #dash-root .am-mnav{display:flex;position:sticky;top:0;z-index:21;align-items:stretch;gap:8px;margin:14px -16px 16px;padding:8px 16px;background:var(--color-bg);border-bottom:1px solid var(--color-border-line)}
+  #dash-root .am-mnav-cur{flex:1;min-width:0;display:flex;align-items:center;font-weight:800;font-size:16px;line-height:1.1;padding:11px 12px 9px;border-radius:3px;background:var(--sign-navy);color:var(--sign-on-navy);
+    box-shadow:inset 0 0 0 2px var(--sign-navy),inset 0 0 0 3.5px var(--sign-on-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dash-root .am-mnav-cur span{overflow:hidden;text-overflow:ellipsis}
+  #dash-root .am-mnav-btn{appearance:none;flex:none;display:inline-flex;align-items:center;gap:8px;border:0;margin:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;line-height:1;padding:11px 14px 9px;border-radius:3px;background:var(--sign-light);color:var(--sign-on-light)}
+  #dash-root .am-mnav-btn svg{width:16px;height:16px;flex:none;margin-top:-2px}
+  #dash-root .am-mnav-btn:active,#dash-root .am-mitem:active{background:var(--sign-hover)}
+  #dash-root .am-mmenu{position:absolute;left:0;right:0;top:100%;display:grid;gap:6px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:var(--color-bg);border-bottom:1px solid var(--color-border-line);
+    box-shadow:0 10px 24px rgba(21,32,43,.18);max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
+  #dash-root .am-mitem{appearance:none;display:block;width:100%;text-align:left;border:0;margin:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;line-height:1.1;padding:14px 14px 12px;border-radius:3px;background:var(--sign-light);color:var(--sign-on-light)}
+  #dash-root .am-mitem[aria-current=page]{background:var(--sign-navy);color:var(--sign-on-navy);box-shadow:inset 0 0 0 2px var(--sign-navy),inset 0 0 0 3.5px var(--sign-on-navy)}
+  #dash-root .am-mscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:20;background:rgba(8,0,40,.28)}
+
+  /* small multiples: two across instead of one */
+  #dash-root .am-multi{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+
+  /* card intros: two lines, with More to read the rest */
+  #dash-root .am-note.am-clamp:not(.am-open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-bottom:0}
+  #dash-root .am-note.am-clamp.am-open{margin-bottom:0}
+  #dash-root .am-more{display:inline-block;margin:2px 0 var(--cds-gap-md);padding:6px 0 4px}
+  /* definitions and numbered notes: folded away behind a button */
+  #dash-root .am-fold-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:10px 12px 8px;width:100%;text-align:left;font-size:var(--cds-font-size-caption);font-weight:800;background:var(--color-bg);color:var(--color-fg);border:0;border-radius:3px;cursor:pointer;font-family:inherit}
+  #dash-root .am-fold-btn::before{content:'';width:0;height:0;border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+  #dash-root .am-fold-btn[aria-expanded=true]::before{transform:rotate(90deg)}
+  #dash-root .am-foot.am-fold:not(.am-open){display:none}
+
+  /* tables: one scroll direction at a time, and a hint when there are more columns to the right */
+  #dash-root .am-tbl-box{max-height:none;
+    background:linear-gradient(to left,var(--color-panel) 30%,transparent) right center/36px 100% no-repeat local,
+               radial-gradient(farthest-side at 100% 50%,rgba(21,32,43,.22),transparent) right center/12px 100% no-repeat scroll}
+  #dash-root .am-swipe.on{display:block;text-align:right;font-size:12px;font-weight:600;color:var(--color-fg-muted);margin:0 0 4px}
+  #dash-root .am-csvrow{display:none}
+
+  /* bargaining table: one card per represented group */
+  #dash-root #labor-table thead{display:none}
+  #dash-root #labor-table,#dash-root #labor-table tbody{display:block}
+  #dash-root #labor-table tr{display:block;padding:12px 0 10px;border-bottom:1px solid var(--color-border-line)}
+  #dash-root #labor-table td{display:block;position:static;box-shadow:none;background:none;border:0;padding:0;text-align:left;white-space:normal;min-width:0;max-width:none;font-size:13px;line-height:1.4}
+  #dash-root #labor-table tbody tr:hover td{background:none}
+  #dash-root #labor-table td:nth-child(1){font-size:15px;font-weight:800}
+  #dash-root #labor-table td:nth-child(2){font-size:14px;font-weight:600;margin-bottom:6px}
+  #dash-root #labor-table td:nth-child(n+4):nth-child(-n+7){display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:10px;padding:2px 0}
+  #dash-root #labor-table td:nth-child(n+4):nth-child(-n+7)::before{color:var(--color-fg-muted);font-weight:600}
+  #dash-root #labor-table td:nth-child(4)::before{content:'Employees'}
+  #dash-root #labor-table td:nth-child(5)::before{content:'Amendable'}
+  #dash-root #labor-table td:nth-child(6)::before{content:'Status'}
+  #dash-root #labor-table td:nth-child(7)::before{content:'Last updated'}
+  #dash-root #labor-table td:nth-child(6) > *{grid-column:2;justify-self:start}
+  #dash-root #labor-table td:nth-child(8){margin-top:6px;color:var(--color-fg-muted);font-size:12px}
+  #dash-root #labor-table td:nth-child(8):empty{display:none}
+
+  /* carrier pickers: one row you swipe sideways */
+  #dash-root #h2h-chips,#dash-root #mk-sel,#dash-root #rel-sel,#dash-root #tag-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:calc(100% + 14px);margin-right:-14px;padding-right:14px;-webkit-overflow-scrolling:touch}
+  #dash-root #h2h-chips::-webkit-scrollbar,#dash-root #mk-sel::-webkit-scrollbar,#dash-root #rel-sel::-webkit-scrollbar,#dash-root #tag-chips::-webkit-scrollbar{display:none}
+  #dash-root #h2h-chips .am-chip,#dash-root #mk-sel .am-chip,#dash-root #rel-sel .am-chip,#dash-root #tag-chips .am-chip{flex:none}
+  #dash-root #h2h-chips,#dash-root #rel-sel,#dash-root #mk-sel{flex-basis:100%}
+
+  /* bigger touch targets */
+  #dash-root .am-chip{min-height:38px;padding:10px 12px 7px}
+  #dash-root .am-sel{min-height:40px}
+  #dash-root .am-chk input[type=checkbox]{width:20px;height:20px}
+  #dash-root .am-link{padding:6px 0 4px}
+
+  /* family budget: labels above their boxes */
+  #dash-root #fbc-card label:has(#fbc-base),#dash-root #fbc-card label:has(#fbc-q){display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%}
+  #dash-root #fbc-card label:has(#fbc-base) .am-sel,#dash-root #fbc-card #fbc-q{width:100%;max-width:none;margin-left:0;box-sizing:border-box}
+  #dash-root #fbc-ch{margin-left:0 !important}
+
+  #dash-root #fbc-card label:has(#fbc-hc){display:flex;flex-wrap:wrap;gap:4px 6px}
+  /* small-multiple titles: the figure drops under a long carrier name instead of squeezing it */
+  #dash-root .am-sm-t{flex-wrap:wrap;column-gap:6px;row-gap:0}
+  #dash-root .am-sm-t b,#dash-root .am-sm-t span{white-space:nowrap}
+  #dash-root .am-sm-t span{margin-left:auto}
+  /* bargaining cards: the first 15, then a button for the rest */
+  #dash-root #labor-table:not(.am-all) tbody tr:nth-child(n+16){display:none}
+  #dash-root .am-showall:not([hidden]){display:block;width:100%;margin-top:10px;min-height:42px}
+
+  /* "add to home screen" hint */
+  #dash-root .am-install:not([hidden]){display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding:10px 12px 8px;border-radius:4px;background:var(--color-panel);border:1px solid var(--color-border-line);font-size:13px;line-height:1.45}
+  #dash-root .am-install img{width:36px;height:36px;border-radius:8px;flex:none}
+  #dash-root .am-install div{flex:1}
+  #dash-root .am-install b{font-weight:800}
+  #dash-root .am-install .am-x{appearance:none;border:0;background:none;font:inherit;font-size:20px;line-height:1;color:var(--color-fg-muted);padding:2px 4px;cursor:pointer}
+  #dash-root .am-install .am-go{margin-top:6px}
+
+  /* installed app: room for the iPhone home bar */
+  #dash-root{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+}
+</style>
+<script>
+(function () {
+  var root = document.querySelector('#dash-root .am');
+  if (!root) return;
+  var phone = window.matchMedia('(max-width:700px)');
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  // ---------- menu button (phones) ----------
+  var nav = root.querySelector('.am-tabs');
+  var tabs = Array.prototype.slice.call(nav.querySelectorAll('.am-tab'));
+  var bar = el('div', 'am-mnav');
+  var cur = el('div', 'am-mnav-cur'); cur.setAttribute('aria-live', 'polite'); var curT = el('span'); cur.append(curT);
+  var btn = el('button', 'am-mnav-btn'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'am-mmenu');
+  var ICON_MENU = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2.5" width="14" height="2.2" rx="1" fill="currentColor"/><rect x="1" y="7" width="14" height="2.2" rx="1" fill="currentColor"/><rect x="1" y="11.5" width="14" height="2.2" rx="1" fill="currentColor"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var menu = el('div', 'am-mmenu'); menu.id = 'am-mmenu'; menu.hidden = true; menu.setAttribute('role', 'menu');
+  var scrim = el('div', 'am-mscrim'); scrim.hidden = true;
+  var items = tabs.map(function (t) {
+    var b = el('button', 'am-mitem', t.textContent); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.dataset.tab = t.dataset.tab;
+    b.addEventListener('click', function () {
+      setOpen(false);
+      if (t.getAttribute('aria-selected') !== 'true') t.click();
+      // start the new page at its top, just under the menu bar
+      var head = root.querySelector('.am-head');
+      var y0 = head ? head.getBoundingClientRect().bottom + window.scrollY : 0;
+      if (window.scrollY > y0) window.scrollTo(0, y0);
+    });
+    menu.append(b); return b;
+  });
+  bar.append(cur, btn, menu);
+  nav.after(bar); bar.after(scrim);
+  function setOpen(open) {
+    menu.hidden = !open; scrim.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.innerHTML = (open ? ICON_CLOSE : ICON_MENU) + '<span>' + (open ? 'Close' : 'Menu') + '</span>';
+    if (open) { var c = menu.querySelector('[aria-current=page]'); if (c) c.focus({ preventScroll: true }); }
+  }
+  function sync() {
+    var sel = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    curT.textContent = sel.textContent;
+    items.forEach(function (b) { if (b.dataset.tab === sel.dataset.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+  scrim.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+  phone.addEventListener && phone.addEventListener('change', function () { setOpen(false); });
+  new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  setOpen(false); sync();
+
+  // ---------- beta note: tap to read it all (phones) ----------
+  var beta = root.querySelector('.am-betanote');
+  if (beta) beta.addEventListener('click', function () { if (phone.matches) beta.classList.toggle('am-open'); });
+
+  // ---------- long card intros and definition lists (folded on phones; untouched on desktop) ----------
+  function enhance() {
+    root.querySelectorAll('.am-card .am-note').forEach(function (n) {
+      if (n.dataset.amClamp || (n.textContent || '').length < 170) return;
+      n.dataset.amClamp = '1'; n.classList.add('am-clamp');
+      var b = el('button', 'am-link am-more', 'More'); b.type = 'button';
+      b.addEventListener('click', function () { var o = n.classList.toggle('am-open'); b.textContent = o ? 'Less' : 'More'; });
+      n.after(b);
+    });
+    root.querySelectorAll('.am-foot').forEach(function (f) {
+      if (f.dataset.amFold) return;
+      f.dataset.amFold = '1'; f.classList.add('am-fold');
+      var label = f.classList.contains('am-defs') ? 'Definitions' : 'Notes';
+      var b = el('button', 'am-fold-btn', label); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function () { var o = f.classList.toggle('am-open'); b.setAttribute('aria-expanded', String(o)); });
+      f.before(b);
+    });
+    var lt = document.getElementById('labor-table');
+    if (lt) {
+      var lbox = lt.closest('.am-tbl-box'), sa = lbox.nextElementSibling && lbox.nextElementSibling.classList.contains('am-showall') ? lbox.nextElementSibling : null;
+      if (!sa) {
+        sa = el('button', 'am-chip am-showall'); sa.type = 'button'; lbox.after(sa);
+        sa.addEventListener('click', function () { lt.classList.toggle('am-all'); enhance(); if (!lt.classList.contains('am-all')) lbox.scrollIntoView({ block: 'start' }); });
+      }
+      var nrows = lt.tBodies[0] ? lt.tBodies[0].rows.length : 0;
+      sa.hidden = nrows <= 15;
+      sa.textContent = lt.classList.contains('am-all') ? 'Show fewer' : 'Show all ' + nrows + ' groups';
+    }
+    root.querySelectorAll('.am-tbl-box').forEach(function (box) {
+      if (box.querySelector('#labor-table')) return;
+      var hint = box.previousElementSibling && box.previousElementSibling.classList.contains('am-swipe') ? box.previousElementSibling : null;
+      if (!hint) {
+        hint = el('div', 'am-swipe', 'Swipe sideways for more columns →'); box.before(hint);
+        box.addEventListener('scroll', function () { if (box.scrollLeft > 20) hint.classList.remove('on'); }, { passive: true });
+      }
+      hint.classList.toggle('on', phone.matches && box.scrollWidth > box.clientWidth + 4 && box.scrollLeft < 20);
+    });
+  }
+  if (window.dash && dash.onData) dash.onData(function () { setTimeout(enhance, 0); });
+  root.querySelectorAll('.am-tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(enhance, 0); }); });
+  window.addEventListener('resize', function () { clearTimeout(enhance.t); enhance.t = setTimeout(enhance, 200); });
+
+  // ---------- chart tooltips with a finger ----------
+  // A tap fires no "move" event and a finger lifting counts as "leaving" the chart, so the hover
+  // tooltips never appeared on a phone. Here a tap shows the tooltip and it stays until you tap elsewhere.
+  var lastTouched = null;
+  document.addEventListener('pointerleave', function (e) { if (e.pointerType === 'touch') e.stopPropagation(); }, true);
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch' || !root.contains(e.target)) return;
+    if (lastTouched && lastTouched !== e.target) {
+      try { lastTouched.dispatchEvent(new PointerEvent('pointerleave', { bubbles: false, pointerType: 'mouse' })); } catch (err) {}
+    }
+    lastTouched = e.target;
+    if (e.target instanceof SVGElement) {
+      try { e.target.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, pointerType: 'touch', isPrimary: true })); } catch (err) {}
+    }
+  }, true);
+
+  // ---------- app: offline copy, refresh on return, install hint ----------
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  // an installed app has no pull-to-refresh: fetch new data when it comes back after an hour or more
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (standalone && hiddenAt && Date.now() - hiddenAt > 3600e3 && window.dash && dash.refresh) dash.refresh();
+  });
+
+  var KEY = 'am-install-hint';
+  function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function dismiss(box) { box.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function hint(html, onGo) {
+    if (standalone || dismissed() || !phone.matches) return;
+    var box = el('div', 'am-install'); box.setAttribute('role', 'note');
+    var img = el('img'); img.src = 'img/app-icon-180.png'; img.alt = '';
+    var txt = el('div'); txt.innerHTML = html;
+    var x = el('button', 'am-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Dismiss');
+    x.addEventListener('click', function () { dismiss(box); });
+    if (onGo) { var go = el('button', 'am-chip am-printbtn am-go', 'Install app'); go.type = 'button'; go.addEventListener('click', function () { onGo(box); }); txt.append(el('br'), go); }
+    box.append(img, txt, x);
+    var head = root.querySelector('.am-head'); if (head) head.append(box);
+  }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) hint('<b>Get the app.</b> Tap <b>Share</b> <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" style="vertical-align:-1px"><path d="M8 1.5v8M5 4.2 8 1.5l3 2.7M4.5 6.5H3.5v8h9v-8h-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>, then <b>Add to Home Screen</b>, to open the Monitor full screen from its own icon.');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    var prompt = e;
+    hint('<b>Get the app.</b> Install the Monitor to open it full screen from its own icon.', function (box) {
+      prompt.prompt(); prompt.userChoice.then(function () { dismiss(box); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
