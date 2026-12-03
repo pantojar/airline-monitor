@@ -245,5 +245,18 @@
   "source_name": "InsideFlyer",
   "confirmed": "2026-12-03",
   "unit": "Mainline"
+ },
+ {
+  "ticker": "UAL",
+  "group": "Security Officers",
+  "override": true,
+  "status": "Ratified",
+  "status_date": "2026-08-19",
+  "status_note": "Security Officer Employees Agreement 2026-2031 Ratified",
+  "source_url": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf",
+  "source_title": "Security Officer Employees Agreement 2026-2031 Ratified",
+  "source_name": "IAM District 141",
+  "confirmed": "2026-12-03",
+  "unit": "United Airlines, Inc."
  }
 ]
