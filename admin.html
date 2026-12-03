@@ -54,6 +54,7 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px
 .pill{display:inline-block;border:1.5px solid currentColor;border-radius:3px;padding:1px 7px 0;font-size:12px;font-weight:700;margin-right:6px}
 .pill.u{border-style:dashed}
 .meta{font-size:13px;color:var(--muted)}
+.meta.src a{color:inherit}
 .sig{margin:8px 0;padding:8px 10px;border-left:3px dashed var(--muted);background:color-mix(in srgb,var(--bg) 60%,var(--panel))}
 .sig a{color:inherit}
 .quote{font-size:13px;color:var(--muted);margin-top:4px}
@@ -176,8 +177,8 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px
   }
 
   // ---------- the data the site shows ----------
-  let GROUPS = [], VIEW = 'sig';
-  fetch('data/labor.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((d) => { GROUPS = d.groups || []; render(); })
+  let GROUPS = [], COMPANIES = {}, VIEW = 'sig';
+  fetch('data/labor.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((d) => { GROUPS = d.groups || []; COMPANIES = d.companies || {}; render(); })
     .catch(() => { $('list').replaceChildren(el('p', 'err', 'Couldn’t load data/labor.json.')); });
   $('t-sig').addEventListener('click', () => { VIEW = 'sig'; render(); });
   $('t-all').addEventListener('click', () => { VIEW = 'all'; render(); });
@@ -205,9 +206,7 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px
     const sub = r.unit && r.unit !== 'Mainline' && !r.carrier.startsWith(r.unit) && !r.unit.startsWith(r.carrier);
     const who = el('div', 'who', (sub ? r.unit + ' (' + r.carrier + ')' : r.carrier) + ' · ' + r.group);
     if (r.union) who.append(' ', el('small', '', r.union));
-    const now = el('div', 'meta'); now.append('Confirmed status: ', pill(r.status));
-    now.append(r.status_source === '10-K' ? 'from the 10-K' + (r.amendable_text ? ' (' + (/^amendable/i.test(r.amendable_text) ? r.amendable_text.toLowerCase() : 'amendable ' + r.amendable_text) + ')' : '') : (r.status_source === '10-Q' ? '10-Q, ' : 'confirmed, ') + fmtD(r.status_date));
-    box.append(who, now);
+    box.append(who, statusLine(r));
     const sigs = r.signals || [];
     const show = VIEW === 'sig' ? [r.signal] : sigs.slice(0, 1);
     show.filter(Boolean).forEach((s) => box.append(signalBox(r, s, true)));
@@ -220,6 +219,30 @@ label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:8px
       box.append(b, slot);
     }
     return box;
+  }
+
+  // the confirmed status and the document it came from: the 10-K, the 10-Q, or the source of a confirmed milestone
+  function statusLine(r) {
+    const d = el('div', 'meta');
+    d.append('Confirmed status: ', pill(r.status));
+    const amend = r.amendable_text ? (/^amendable/i.test(r.amendable_text) ? r.amendable_text.toLowerCase() : 'amendable ' + r.amendable_text) : '';
+    const src = el('div', 'meta src');
+    if (r.status_source === '10-Q') {
+      d.append(fmtD(r.status_date));
+      src.append('Source: ', link(r.filing_url, 'the company’s 10-Q'));
+      if (r.filing_quote) src.append(el('div', 'quote', '“' + r.filing_quote.slice(0, 300) + (r.filing_quote.length > 300 ? '…' : '') + '”'));
+    } else if (r.status_source === 'manual') {
+      d.append(fmtD(r.status_date));
+      if (r.news && r.news.url) src.append('Source: ', link(r.news.url, r.news.title || r.news.url), r.news.source ? ' (' + r.news.source + ')' : '');
+      else src.append('Source: entered by hand, no link saved');
+      if (r.filing_quote) src.append(el('div', 'quote', r.filing_quote));
+    } else {
+      const k = (COMPANIES[r.ticker] || {}).tenk || {};
+      if (amend) d.append(amend);
+      src.append('Source: ', k.url ? link(k.url, 'the company’s 10-K, filed ' + fmtD(k.filed)) : 'the company’s 10-K', r.manual ? ' (amendable date entered by hand)' : '');
+      if (r.footnote) src.append(el('div', 'quote', r.footnote));
+    }
+    const w = el('div'); w.append(d, src); return w;
   }
 
   function signalBox(r, s, actions) {
