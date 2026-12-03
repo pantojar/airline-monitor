@@ -173,5 +173,18 @@
   "source_title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
   "source_name": "AMFA",
   "confirmed": "2026-12-03"
+ },
+ {
+  "ticker": "AAL",
+  "group": "Stock Clerks",
+  "override": true,
+  "status": "In negotiations",
+  "status_date": "2026-11-05",
+  "status_note": "IAM/PSA Airlines Stores Negotiations Update",
+  "source_url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-16/",
+  "source_title": "IAM/PSA Airlines Stores Negotiations Update",
+  "source_name": "IAM District 142",
+  "confirmed": "2026-12-03",
+  "unit": "PSA"
  }
 ]
