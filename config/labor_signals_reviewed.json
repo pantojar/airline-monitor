@@ -70,5 +70,14 @@
   "decision": "confirmed",
   "date": "2026-12-03",
   "note": "Contract rejected, 2026-09-24"
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Pilots",
+  "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaXFLbE1LNmQwZEZMb0RLMXpadXlEMlFHdVBaeDJUX3JPQjU0ekZ1ZWRNODR1SHAxUUZVZklSMG1JNnZXU213aXdfZVJJV3N3NUNFMFQwX3NvLTA2Y1diTEdrLVNlVkNyYlRCQ29yRktKSkJocjdFbnJ1cXg0S24tc1JjMVZ6ZHNwcjVpTGpWemc?oc=5",
+  "decision": "confirmed",
+  "date": "2026-12-03",
+  "note": "In negotiations, 2026-09-17"
  }
 ]
