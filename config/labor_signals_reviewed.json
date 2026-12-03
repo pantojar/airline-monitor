@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "ticker": "ULCC",
+  "unit": null,
+  "group": "Flight Attendants",
+  "url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
+  "decision": "confirmed",
+  "date": "2026-12-03",
+  "note": "Picketing, 2026-11-20"
+ }
+]
