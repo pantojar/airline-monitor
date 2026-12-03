@@ -160,5 +160,14 @@
   "decision": "confirmed",
   "date": "2026-12-03",
   "note": "Contract rejected, 2026-06-26"
+ },
+ {
+  "ticker": "ALGT",
+  "unit": "Sun Country",
+  "group": "Fleet Service (below the wing)",
+  "url": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/",
+  "decision": "confirmed",
+  "date": "2026-12-03",
+  "note": "Ratified, 2025-11-10"
  }
 ]
