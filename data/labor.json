@@ -2328,8 +2328,8 @@
    "carrier": "American Airlines",
    "open": false,
    "craft": "dispatchers",
-   "status": "Contract in effect",
-   "status_source": "10-K",
+   "status": "Ratified",
+   "status_source": "manual",
    "tenk_filed": "2026-02-18",
    "manual_note": "New five-year agreement ratified October 2026; the 10-K still shows the old contract's 2025 amendable date.",
    "union_events": [
@@ -2345,15 +2345,6 @@
    ],
    "signals": [
     {
-     "kind": "news",
-     "status": "Ratified",
-     "date": "2026-10-28",
-     "title": "American Dispatchers, Operations Specialists Approve New Contract",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEZXUXBpZ1ZvOVVuRVNuVjJYUS1QeDJLRnI2X1U2RGsxNHlndHotVFVqWjBqdW9CUnFFc2NYMFRNdUFWQkR3M1hhWWV5Z3Njc2hKS29jRXk4MzlmUk5zaFdxX2NIWXJ6ZWgxaGNrVlhZS1hmQVF5S2lLVGRSOTZsMTRySGE3RENfQy10bFhrR3ljb3kyS1ZwVmdGU1NwRE9ZakxJ?oc=5",
-     "source": "AirlineGeeks.com",
-     "quote": ""
-    },
-    {
      "kind": "union",
      "status": "Ratified",
      "date": "2026-10-27",
@@ -2363,16 +2354,16 @@
      "quote": "American Airlines dispatchers and operations specialists approve new 5-year contract."
     }
    ],
-   "signal": {
-    "kind": "news",
-    "status": "Ratified",
-    "date": "2026-10-28",
+   "signal": null,
+   "status_changed": "2026-10-27",
+   "status_date": "2026-10-28",
+   "filing_quote": "American Dispatchers, Operations Specialists Approve New Contract",
+   "news": {
     "title": "American Dispatchers, Operations Specialists Approve New Contract",
     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEZXUXBpZ1ZvOVVuRVNuVjJYUS1QeDJLRnI2X1U2RGsxNHlndHotVFVqWjBqdW9CUnFFc2NYMFRNdUFWQkR3M1hhWWV5Z3Njc2hKS29jRXk4MzlmUk5zaFdxX2NIWXJ6ZWgxaGNrVlhZS1hmQVF5S2lLVGRSOTZsMTRySGE3RENfQy10bFhrR3ljb3kyS1ZwVmdGU1NwRE9ZakxJ?oc=5",
     "source": "AirlineGeeks.com",
-    "quote": ""
-   },
-   "status_changed": "2026-12-03"
+    "date": "2026-10-28"
+   }
   },
   {
    "unit": "Mainline",
@@ -2906,8 +2897,8 @@
    "carrier": "PSA Airlines",
    "open": false,
    "craft": null,
-   "status": "Not stated",
-   "status_source": "10-K",
+   "status": "In negotiations",
+   "status_source": "manual",
    "tenk_filed": "2026-02-18",
    "union_events": [
     {
@@ -2952,15 +2943,6 @@
      "kind": "union",
      "status": "In negotiations",
      "date": "2026-11-05",
-     "title": "IAM/PSA Airlines Stores Negotiations Update",
-     "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-16/",
-     "source": "IAM District 142",
-     "quote": "IAM/PSA Airlines Stores Negotiations Update."
-    },
-    {
-     "kind": "union",
-     "status": "In negotiations",
-     "date": "2026-11-05",
      "title": "204-OH IAM PSA Stores Negotiations Update",
      "url": "https://atd142.org/wp-content/uploads/2026/11/204-OH_IAM-PSA-Stores-Negotiations-Update.pdf",
      "source": "IAM District 142",
@@ -2976,16 +2958,17 @@
      "quote": "IAM/PSA Airlines Stores Negotiations Update."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "In negotiations",
-    "date": "2026-11-05",
+   "signal": null,
+   "status_changed": "2026-10-09",
+   "status_date": "2026-11-05",
+   "filing_quote": "IAM/PSA Airlines Stores Negotiations Update",
+   "news": {
     "title": "IAM/PSA Airlines Stores Negotiations Update",
     "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-16/",
     "source": "IAM District 142",
-    "quote": "IAM/PSA Airlines Stores Negotiations Update."
+    "date": "2026-11-05"
    },
-   "status_changed": "2026-12-03"
+   "manual_note": null
   },
   {
    "unit": "PSA",
@@ -3217,8 +3200,8 @@
    "carrier": "Southwest Airlines",
    "open": false,
    "craft": "mechanics",
-   "status": "Amendable within a year",
-   "status_source": "10-K",
+   "status": "Tentative agreement",
+   "status_source": "manual",
    "tenk_filed": "2026-02-05",
    "union_events": [
     {
@@ -3231,27 +3214,18 @@
      "quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached Nov 20, 2026 November 20, 2026 We are happy to share that Southwest Airlines and the Aircraft Mechanics Fraternal Association (AMFA) have reached an Agreement in Concept on a contract extension through 2030 for our Appearance Technicians and an Agreement in Concept for our Mechanics and Related Employees for the same duration."
     }
    ],
-   "signals": [
-    {
-     "kind": "union",
-     "status": "Tentative agreement",
-     "date": "2026-11-20",
-     "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
-     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
-     "source": "AMFA",
-     "quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached Nov 20, 2026 November 20, 2026 We are happy to share that Southwest Airlines and the Aircraft Mechanics Fraternal Association (AMFA) have reached an Agreement in Concept on a contract extension through 2030 for our Appearance Technicians and an Agreement in Concept for our Mechanics and Related Employees for the same duration."
-    }
-   ],
-   "signal": {
-    "kind": "union",
-    "status": "Tentative agreement",
-    "date": "2026-11-20",
+   "signals": [],
+   "signal": null,
+   "status_changed": "2026-11-20",
+   "status_date": "2026-11-20",
+   "filing_quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
+   "news": {
     "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
     "source": "AMFA",
-    "quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached Nov 20, 2026 November 20, 2026 We are happy to share that Southwest Airlines and the Aircraft Mechanics Fraternal Association (AMFA) have reached an Agreement in Concept on a contract extension through 2030 for our Appearance Technicians and an Agreement in Concept for our Mechanics and Related Employees for the same duration."
+    "date": "2026-11-20"
    },
-   "status_changed": "2026-07-01"
+   "manual_note": null
   },
   {
    "unit": null,
@@ -3267,8 +3241,8 @@
    "carrier": "Southwest Airlines",
    "open": false,
    "craft": "mechanics",
-   "status": "Amendable within a year",
-   "status_source": "10-K",
+   "status": "Tentative agreement",
+   "status_source": "manual",
    "tenk_filed": "2026-02-05",
    "union_events": [
     {
@@ -3293,15 +3267,6 @@
    "signals": [
     {
      "kind": "union",
-     "status": "Tentative agreement",
-     "date": "2026-11-20",
-     "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
-     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
-     "source": "AMFA",
-     "quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached Nov 20, 2026 November 20, 2026 We are happy to share that Southwest Airlines and the Aircraft Mechanics Fraternal Association (AMFA) have reached an Agreement in Concept on a contract extension through 2030 for our Appearance Technicians and an Agreement in Concept for our Mechanics and Related Employees for the same duration."
-    },
-    {
-     "kind": "union",
      "status": "In negotiations",
      "date": "2026-08-24",
      "title": "AMFA-SWA AMT Negotiations Update #1",
@@ -3310,16 +3275,17 @@
      "quote": "AMFA-SWA AMT Negotiations Update #1."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Tentative agreement",
-    "date": "2026-11-20",
+   "signal": null,
+   "status_changed": "2026-11-20",
+   "status_date": "2026-11-20",
+   "filing_quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
+   "news": {
     "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
     "source": "AMFA",
-    "quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached Nov 20, 2026 November 20, 2026 We are happy to share that Southwest Airlines and the Aircraft Mechanics Fraternal Association (AMFA) have reached an Agreement in Concept on a contract extension through 2030 for our Appearance Technicians and an Agreement in Concept for our Mechanics and Related Employees for the same duration."
+    "date": "2026-11-20"
    },
-   "status_changed": "2026-08-01"
+   "manual_note": null
   },
   {
    "unit": null,
@@ -3713,9 +3679,9 @@
    "carrier": "Horizon Air",
    "open": true,
    "craft": "flight attendants",
-   "status": "In mediation",
-   "status_source": "10-K",
-   "status_date": "2026-02-12",
+   "status": "Picketing",
+   "status_source": "manual",
+   "status_date": "2026-10-16",
    "tenk_filed": "2026-02-12",
    "union_events": [
     {
@@ -3757,15 +3723,6 @@
    ],
    "signals": [
     {
-     "kind": "union",
-     "status": "Picketing",
-     "date": "2026-10-16",
-     "title": "Horizon AFA Flight Attendants Picket Across the System",
-     "url": "https://afacwa.org/horizon-afa-flight-attendants-picket-across-the-system/",
-     "source": "AFA-CWA",
-     "quote": "Horizon AFA Flight Attendants Picket Across the System."
-    },
-    {
      "kind": "news",
      "status": "Picketing",
      "date": "2026-10-16",
@@ -3784,16 +3741,16 @@
      "quote": "Turn Out for Horizon and Frontier Flight Attendant Pickets."
     }
    ],
-   "signal": {
-    "kind": "union",
-    "status": "Picketing",
-    "date": "2026-10-16",
+   "signal": null,
+   "status_changed": "2026-10-02",
+   "filing_quote": "Horizon AFA Flight Attendants Picket Across the System",
+   "news": {
     "title": "Horizon AFA Flight Attendants Picket Across the System",
     "url": "https://afacwa.org/horizon-afa-flight-attendants-picket-across-the-system/",
     "source": "AFA-CWA",
-    "quote": "Horizon AFA Flight Attendants Picket Across the System."
+    "date": "2026-10-16"
    },
-   "status_changed": "2026-12-03"
+   "manual_note": null
   },
   {
    "unit": "Horizon",
