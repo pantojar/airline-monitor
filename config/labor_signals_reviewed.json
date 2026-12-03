@@ -115,5 +115,14 @@
   "decision": "confirmed",
   "date": "2026-12-03",
   "note": "Ratified, 2026-08-19"
+ },
+ {
+  "ticker": "DAL",
+  "unit": null,
+  "group": "Pilots",
+  "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQktJdm5VU3hia1lBRU9NekNKVXR3TXNkdjBNUlVZTlB2QkZOOXB0Ump3cmlBcWZ5UEo0RVJnWW9KNHVmMVBNTTgwNlpYcnRFQnU2U2MyM25sTzc1SWw3bmR1X0gtWlY3ZDI5WGVXVm9RY3o2T041ZmRTMlgxZEZRNnk0VWk2dlFJa3ZLRFFn?oc=5",
+  "decision": "dismissed",
+  "date": "2026-12-03",
+  "note": null
  }
 ]
