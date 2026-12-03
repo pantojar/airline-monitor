@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-03T19:20:38Z",
+  "at": "2026-12-03T20:12:27Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-03T19:34:37Z",
+ "generated": "2026-12-03T20:22:48Z",
  "news": {
-  "at": "2026-12-03T19:21:18Z",
-  "items": 102,
+  "at": "2026-12-03T20:13:04Z",
+  "items": 104,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable"
@@ -344,7 +344,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-03T19:21:19Z",
+  "at": "2026-12-03T20:13:05Z",
   "latest": "2026-12-01",
   "rows": 1226,
   "diesel_close": "2026-12-02",
@@ -357,14 +357,9 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-03T19:30:31Z",
+  "at": "2026-12-03T20:22:22Z",
   "groups": 102,
-  "errors": [
-   "news United Ground Express passenger service: HTTPError",
-   "news American Airlines pilots: HTTPError",
-   "news American Airlines fleet service: HTTPError",
-   "news Southwest Airlines dispatchers: HTTPError"
-  ],
+  "errors": [],
   "union_sites": [
    {
     "name": "IAM District 141",
@@ -617,12 +612,12 @@
   ]
  },
  "cpi": {
-  "at": "2026-12-03T19:21:19Z",
+  "at": "2026-12-03T20:13:05Z",
   "cpiw": "2026-10",
   "cpiu": "2026-10"
  },
  "revsplit": {
-  "at": "2026-12-03T19:20:39Z",
+  "at": "2026-12-03T20:12:28Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -659,15 +654,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-03T19:34:37Z",
+  "at": "2026-12-03T20:22:48Z",
   "checked": "2026-12-03",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {
-   "2026-08": 673065,
-   "2026-09": 630177,
-   "2026-10": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-03T12:35:58Z",
@@ -681,7 +672,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-03T19:30:31+00:00",
+  "at": "2026-12-03T20:22:22+00:00",
   "ok": true,
   "days": 1067,
   "latest": "2026-12-02",
@@ -689,7 +680,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-03T19:30:49+00:00",
+  "at": "2026-12-03T20:22:48+00:00",
   "ok": true,
   "weekly_entries": 85,
   "determinations": 40,
