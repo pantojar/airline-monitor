@@ -232,5 +232,18 @@
   "source_name": "World Socialist Web Site",
   "confirmed": "2026-12-03",
   "unit": "United Airlines, Inc."
+ },
+ {
+  "ticker": "AAL",
+  "group": "Pilots",
+  "override": true,
+  "status": "In negotiations",
+  "status_date": "2026-09-17",
+  "status_note": "American pilots question CEO as contract talks begin",
+  "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaXFLbE1LNmQwZEZMb0RLMXpadXlEMlFHdVBaeDJUX3JPQjU0ekZ1ZWRNODR1SHAxUUZVZklSMG1JNnZXU213aXdfZVJJV3N3NUNFMFQwX3NvLTA2Y1diTEdrLVNlVkNyYlRCQ29yRktKSkJocjdFbnJ1cXg0S24tc1JjMVZ6ZHNwcjVpTGpWemc?oc=5",
+  "source_title": "American pilots question CEO as contract talks begin",
+  "source_name": "InsideFlyer",
+  "confirmed": "2026-12-03",
+  "unit": "Mainline"
  }
 ]
