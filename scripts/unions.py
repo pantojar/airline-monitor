@@ -299,7 +299,16 @@ def list_items(f, site, since):
 
 
 # ---------------------------------------------------------------- events
-OTHER_CARRIERS = r"Air Canada|WestJet|Air Wisconsin|Spirit|Breeze|Avelo|Sun Country|GoJet|CommuteAir|Atlas Air|FedEx|\bUPS\b|Kalitta|Omni Air|Amerijet|Silver Airways|Cape Air|Hawaiian|Horizon|Envoy|Piedmont|\bPSA\b|Endeavor|Mesa|SkyWest|Republic|Frontier|JetBlue|Allegiant|Alaska|Southwest|Delta|American|United"
+# Airlines a union post may be about. Names that are also ordinary words only count capitalized, and "United States",
+# "American Federation of ...", "Delta Dental" and the like don't count as airlines.
+OTHER_CARRIERS = ("Air Canada|WestJet|Air Wisconsin|(?-i:Spirit|SPIRIT)|(?-i:Breeze|BREEZE)|Avelo|Sun Country|GoJet|CommuteAir|Atlas Air|FedEx|\\bUPS\\b|Kalitta|Omni Air|"
+                  "Amerijet|Silver Airways|Cape Air|Hawaiian|(?-i:Horizon|HORIZON)|Envoy|Piedmont|\\bPSA\\b|(?-i:Endeavor|ENDEAVOR)|(?-i:Mesa|MESA)\\b|SkyWest|"
+                  "(?-i:Republic|REPUBLIC)(?!\\s+(?:of|Services)\\b)|(?-i:Frontier|FRONTIER)|JetBlue|Allegiant|Alaska|(?-i:Southwest|SOUTHWEST)|"
+                  "Norse|Icelandair|Porter Airlines|Flair Air|Lynx Air|(?-i:Swoop)|Sunwing|Virgin Atlantic|Virgin America|British Airways|Lufthansa|Air France|KLM|Qantas|Aer Lingus|Emirates|"
+                  "Qatar Airways|Etihad|\\bJSX\\b|Contour Air|Southern Airways|Ameriflight|Avianca|Copa Airlines|Volaris|Aeromexico|ABX Air|Air Transport International|"
+                  "Mokulele|Elite Airways|Sky Lease|Western Global|National Airlines|Global Crossing|GlobalX|iAero|Eastern Airlines|Sun Air|"
+                  "(?-i:Delta|DELTA)(?!\\s+(?:Dental|variant|Force)\\b)|"
+                  + '(?<!Latin )(?<!North )(?<!South )(?<!Central )(?<!African )(?<!Asian )(?<!Native )(?<!All-)(?-i:American|AMERICAN)(?!s\\b|\\s+(?:Federation|Postal|Association|Rescue|Red Cross|Express|workers|people|families|jobs|economy|taxpayers|public|Dream)\\b)' + "|" + '(?-i:United|UNITED)(?!\\s+(?:States|Kingdom|Nations|Arab|Auto|Steel|Food|Way|Parcel|Mine|Methodist|Church|Nurses|Healthcare|Rentals|Natural|Express)\\b)')
 
 
 def carrier_counts(text, site, aliases):

@@ -31,6 +31,7 @@ SECTIONS = [
     (r"ratifications?\s*/\s*closed\s+cases?", "Ratified or closed (mediation)"),
     (r"(?:meetings,\s*)?training,?\s+and\s+facilitation", "Training or facilitation"),
     (r"new\s+applications?", "Representation application"),
+    (r"elections?\s+authorized", "Election authorized"),
     (r"ballot\s+instructions\s+mailed", "Ballots mailed"),
     (r"elections?\s+underway", "Election underway"),
     (r"cases?\s+closed", "Representation case closed"),
@@ -40,7 +41,7 @@ SECTIONS = [
 HEAD_RE = re.compile(r"^\s*(?:" + "|".join(f"({p})" for p, _ in SECTIONS) + r")\s*:?\s*(.*)$", re.I)
 CASE_RE = re.compile(r"\b(?:A|R|CR|CJ|RD|T|F|E)-\s?\d{3,5}\b")
 NOISE_RE = re.compile(r"^(?:MEDIATION\s*/\s*ADR|REPRESENTATION|Weekly Activity Report\b.*|[A-Z][a-z]+ \d{1,2}(?:, \d{4})?\s*[–-]\s*[A-Z]?[a-z]* ?\d{1,2},? \d{4})\s*:?$", re.I)
-SKIP_LINE_RE = re.compile(r"^(?:case\s*(?:#|no\.?)|carrier|org\.?|craft|approx|mediator|investigator|count\s+date|disposition|status|date|docket)(?:\b|(?<=#)|(?<=\.))", re.I)
+SKIP_LINE_RE = re.compile(r"^(?:case\s*(?:#|no\.?)|carrier|org\.?|craft|approx|mediator|investigator|count\s+date|disposition|status|date|docket|PMS)(?:\b|(?<=#)|(?<=\.))", re.I)
 RAIL_RE = re.compile(r"rail(?:road|way)?s?\b|\bRR\b|\btransit\b|\bmetra\b|amtrak|\bLIRR\b|\bNICTD\b|\bCOASTER\b|\bBLET\b|SMART-TD|\bBMWED|\bBRS\b|\bTCU\b|\bATDA\b", re.I)
 
 
@@ -102,6 +103,8 @@ def parse_weekly(page):
     def flush():
         nonlocal buf, case
         t = " ".join(buf).strip(" –-:")
+        if not case and len(t.split()) < 4:  # a stray label or column heading, not an entry
+            t = ""
         if label and t and not re.fullmatch(r"none\.?", t, re.I):
             out.append((label, case, t))
         buf, case = [], None
@@ -197,6 +200,14 @@ def update_nmb(root, meta, weeks=26):
             raise ValueError("no fiscal-year links found on the determinations page")
     except Exception as e:  # noqa: BLE001
         errors.append(f"determinations: {type(e).__name__}: {e}"[:200])
+    # a case is listed again in each week's report while it's open: keep the week it was first reported
+    # (for an election underway, the latest week), so each milestone appears once
+    keep = {}
+    for w in sorted(weekly, key=lambda x: x["week"]):
+        k = (w["case"] or w["text"], w["section"])
+        if k not in keep or w["section"] == "Election underway":
+            keep[k] = w
+    weekly = sorted(keep.values(), key=lambda x: x["week"], reverse=True)
     for e in errors:
         print(f"[warn] NMB {e}", file=sys.stderr)
     path = os.path.join(root, "data", "nmb.json")

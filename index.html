@@ -1505,15 +1505,18 @@ dash.calc('dotpeer', {
   const tabs = [...root.querySelectorAll('.am-tab')];
   function showTab(id, link) {
     if (!document.getElementById(id)) return;
+    const changed = tab !== id;
     tab = id;
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
     root.querySelectorAll('.am-page').forEach((p) => { p.hidden = p.id !== id; });
     if (link) dash.setLink(id);
     draw();
+    if (changed && drawn) window.scrollTo(0, 0);  // a new tab starts at the top of the page
     // visitor stats: count each tab opened (GoatCounter; no cookies, no personal data)
     if (link) { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: '/tab/' + id, title: 'Tab: ' + id }); } catch (e) {} }
   }
   tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
+  try { history.scrollRestoration = 'manual'; } catch (e) {}  // Back/Forward also open a tab at its top
   // Back / Forward: show the tab named in the address (no hash = Company Financials); other #links are left alone
   window.addEventListener('popstate', () => {
     const h = dash.tabFromLink(), pg = h ? document.getElementById(h) : null;
@@ -4280,10 +4283,6 @@ dash.calc('dotpeer', {
     b.addEventListener('click', function () {
       setOpen(false);
       if (t.getAttribute('aria-selected') !== 'true') t.click();
-      // start the new page at its top, just under the menu bar
-      var head = root.querySelector('.am-head');
-      var y0 = head ? head.getBoundingClientRect().bottom + window.scrollY : 0;
-      if (window.scrollY > y0) window.scrollTo(0, y0);
     });
     menu.append(b); return b;
   });
