@@ -63,12 +63,19 @@
   "source_name": "CWA Piedmont Agents"
  },
  {
-  "ticker": "AAL",
-  "group": "Dispatchers",
-  "override": true,
   "amendable": "2031-10",
   "amendable_text": "October 2031",
   "note": "New five-year agreement ratified October 2026; the 10-K still shows the old contract's 2025 amendable date.",
+  "ticker": "AAL",
+  "group": "Dispatchers",
+  "override": true,
+  "status": "Ratified",
+  "status_date": "2026-10-28",
+  "status_note": "American Dispatchers, Operations Specialists Approve New Contract",
+  "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEZXUXBpZ1ZvOVVuRVNuVjJYUS1QeDJLRnI2X1U2RGsxNHlndHotVFVqWjBqdW9CUnFFc2NYMFRNdUFWQkR3M1hhWWV5Z3Njc2hKS29jRXk4MzlmUk5zaFdxX2NIWXJ6ZWgxaGNrVlhZS1hmQVF5S2lLVGRSOTZsMTRySGE3RENfQy10bFhrR3ljb3kyS1ZwVmdGU1NwRE9ZakxJ?oc=5",
+  "source_title": "American Dispatchers, Operations Specialists Approve New Contract",
+  "source_name": "AirlineGeeks.com",
+  "confirmed": "2026-12-03",
   "unit": "Mainline"
  },
  {
