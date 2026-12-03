@@ -16,11 +16,14 @@ A GitHub Actions job (`.github/workflows/update.yml`) runs every morning:
 4. It downloads the daily U.S. Gulf Coast jet fuel spot price (EIA, via FRED series DJFUELUSGULF) into `data/fuel_spot.json`.
 5. Once a week `scripts/proxy.py` checks each company's two most recent proxy statements (DEF 14A) and reads the CEO pay-ratio disclosure — median employee pay, CEO total and the ratio — into `data/exec_pay.json`. Compensation actually paid and CEO names come from `config/exec_pay.json`, entered by hand from each proxy.
 6. Once a week `scripts/fbc.py` checks the Economic Policy Institute's Family Budget Calculator page for the newest dataset (`fbc_data_YYYY.xlsx`, updated once a year) and, when it has changed, rebuilds `data/fbc.json` (metro areas) and `data/fbc_county.json` (counties).
-7. It commits the changed files, and GitHub Pages republishes the site.
+7. `scripts/tsa.py` reads TSA's daily checkpoint numbers (tsa.gov/travel/passenger-volumes) into `data/tsa.json`, keeping about three years so the page can compare with last year. TSA turns away requests that don't look like a browser, so the script identifies as one.
+8. `scripts/nmb.py` reads the National Mediation Board's weekly activity reports (last six months) and determinations (this fiscal year and last) into `data/nmb.json`, matching entries to carriers with the name patterns in `config/labor_names.json`.
+9. While reading SEC EDGAR it also saves direct links to each company's latest 10-Q, 10-K and proxy in `data/carriers.json`, for the Carrier Detail tab.
+10. It commits the changed files, and GitHub Pages republishes the site.
 
 If a carrier or feed fails to download, the previous data is kept and the failure is recorded in `data/meta.json`.
 
-To run it on demand, open the **Actions** tab, choose **Refresh data**, then **Run workflow**. Tick *Also refresh DOT Form 41 data now* to pull DOT data outside the weekly cycle (BTS publishes quarterly financials about 75 days after quarter end; Q3 2026 is due December 17).
+To run it on demand, open the **Actions** tab, choose **Refresh data**, then **Run workflow**. Tick *Also refresh DOT Form 41 data now* to pull DOT data outside the weekly cycle (BTS publishes quarterly financials about 75 days after quarter end).
 
 ## On a phone, and as an app
 
@@ -32,6 +35,10 @@ The site can also be installed as an app with its own icon: airliners on rising 
 - **Android:** Chrome offers **Install app** (or use the ⋮ menu).
 
 `manifest.webmanifest` names the app and its icons. `sw.js` keeps a copy of the page and the latest data on the phone, so the app opens quickly and still shows the last data with no signal. It always tries for fresh data first. If you change `sw.js`'s caching rules, bump its `VERSION` so phones drop their old copies.
+
+## Sharing a view
+
+The address keeps the tab and every selection that differs from the defaults, e.g. `#carrier?carrier=UAL&basis=ttm` or `#pay?rwwage=42.50&rwfrom=2021-06`. **Copy link to this view** under the update time copies it (on a phone it opens the share sheet). **Copy chart** above each chart copies it as a picture for slides or a memo (or saves a PNG where the browser can't copy pictures).
 
 ## Files you might edit
 

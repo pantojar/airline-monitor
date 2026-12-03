@@ -65,8 +65,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="vendor/d3.min.js"></script>
 <script>
 window.dash = (function () {
-  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '' };
-  var params = Object.assign({}, DEFAULTS), calcs = {}, order = [], res = null, fns = [];
+  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null };
+  var params = Object.assign({}, DEFAULTS, paramsFromLink()), calcs = {}, order = [], res = null, fns = [];
   var DATA = null, state = 'loading';
   function compute() {
     res = {};
@@ -85,7 +85,27 @@ window.dash = (function () {
     return fetch('data/' + n + '.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(n + ' ' + r.status); return r.json(); });
   }
-  var FAILED = {};  // data sets whose file failed to load on the last refresh
+  var FAILED = {};
+  // ---- settings in the address, so a link opens the same view: #tab?key=value&key=value (defaults left out)
+  function enc(v) { return v === null ? 'null' : String(v); }
+  function linkFor(tab) {
+    var q = Object.keys(params).filter(function (k) { return params[k] !== undefined && enc(params[k]) !== enc(DEFAULTS[k]); })
+      .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(enc(params[k])); }).join('&');
+    return '#' + tab + (q ? '?' + q : '');
+  }
+  function paramsFromLink() {
+    var q = location.hash.split('?')[1], out = {};
+    if (!q) return out;
+    q.split('&').forEach(function (kv) {
+      var i = kv.indexOf('='); if (i < 1) return;
+      var k = decodeURIComponent(kv.slice(0, i)), v = decodeURIComponent(kv.slice(i + 1)), d = DEFAULTS[k];
+      out[k] = v === 'null' ? null : typeof d === 'boolean' || v === 'true' || v === 'false' ? v === 'true' : typeof d === 'number' && v !== '' && !isNaN(+v) ? +v : v;
+    });
+    return out;
+  }
+  function syncLink() {  // keep the address in step with the settings (no new history entry)
+    try { var tab = decodeURIComponent(location.hash.slice(1).split('?')[0]); if (tab) { var h = linkFor(tab); if (location.hash !== h) history.replaceState(null, '', h); } } catch (e) {}
+  }  // data sets whose file failed to load on the last refresh
   function asOf(text) { var el = document.getElementById('asof'); if (el) el.textContent = text; }
   function start() {
     var failedNow = {};
@@ -108,12 +128,14 @@ window.dash = (function () {
       opt('revenue_split', [], ['revsplit']),
       opt('markets', {}, ['markets']),
       opt('reliability', { fields: [], rows: [] }, ['reliability']),
+      opt('tsa', { rows: [] }, ['tsa']),
+      opt('nmb', { weekly: [], determinations: [] }, ['nmb_weekly', 'nmb_det']),
     ]).then(function (v) {
       var today = new Date().toISOString().slice(0, 10);
       var curated = v[2].filter(function (r) { return !(r.kind === 'Upcoming' && r.date < today); });
       DATA = { financials: v[0], carriers: v[1], news: curated.concat(v[3]), dot: v[5], dot_carriers: v[6], meta: [v[4] || {}],
         dot_annual: v[7], dot_fuel: v[8], fuel_spot: v[9].map(function (r) { return { date: r[0], price: r[1], est: r[2] === 1 }; }), exec_pay: v[10],
-        labor_groups: v[11].groups || [], labor_companies: Object.values(v[11].companies || {}), labor_meta: [{ generated: v[11].generated }], cpi: [v[12] || {}], revsplit: v[13] || [], markets: [v[14] || {}], reliability: [v[15] || { fields: [], rows: [] }] };
+        labor_groups: v[11].groups || [], labor_companies: Object.values(v[11].companies || {}), labor_meta: [{ generated: v[11].generated }], cpi: [v[12] || {}], revsplit: v[13] || [], markets: [v[14] || {}], reliability: [v[15] || { fields: [], rows: [] }] , tsa: (v[16] && v[16].rows) || [], nmb_weekly: (v[17] && v[17].weekly) || [], nmb_det: (v[17] && v[17].determinations) || []};
       res = null; state = 'ok';
       FAILED = {}; Object.keys(failedNow).forEach(function (k) { if (k !== 'news' || failedNow[k] > 1) FAILED[k] = true; });  // news fails only if both its files did
       var g = v[4] && v[4].generated ? new Date(v[4].generated) : null;
@@ -147,11 +169,15 @@ window.dash = (function () {
       var self = this; return c.inputs.some(function (i) { return self.failed(i, seen); });
     },
     params: function () { return Object.assign({}, params); },
-    setParams: function (o) { Object.assign(params, o); redraw(); },
+    setParams: function (o) { Object.assign(params, o); syncLink(); redraw(); },
+    defaults: function () { return Object.assign({}, DEFAULTS); },
     resetParams: function () { params = Object.assign({}, DEFAULTS); redraw(); },
     colors: ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'],
     // each tab gets its own browser history entry, so Back returns to the tab you came from
-    setLink: function (n) { try { if (location.hash !== '#' + n) history.pushState(null, '', '#' + n); } catch (e) {} },
+    setLink: function (n) { try { var h = linkFor(n); if (location.hash !== h) history.pushState(null, '', h); } catch (e) {} },
+    tabFromLink: function () { return decodeURIComponent(location.hash.slice(1).split('?')[0]); },
+    paramsFromLink: paramsFromLink,
+    link: function () { return location.href.split('#')[0] + linkFor(this.tabFromLink() || 'peers'); },
     refresh: function () { if (state !== 'loading') start(); },
   };
 })();
@@ -516,6 +542,7 @@ window.dash = (function () {
     <div class="am-bar">
       <select class="am-sel" id="car-sel" aria-label="Carrier" data-source="carriers"></select>
       <span class="am-note" id="car-status" style="margin:0"></span>
+      <span class="am-filings" id="car-filings" data-source="carriers"></span>
       <span class="sp"></span>
       <button class="am-chip am-printbtn" id="brief-btn" type="button">Print carrier brief</button>
     </div>
@@ -582,6 +609,11 @@ window.dash = (function () {
         </table>
       </div>
       <p class="am-note" style="margin-top:var(--cds-gap-sm)"><button class="am-link" id="to-dot">Compare with every operating carrier</button></p>
+    </div>
+    <div class="am-card" id="cnews-card">
+      <h2 id="cnews-h">Recent news</h2>
+      <div class="am-news" id="cnews-list" data-source="news"></div>
+      <p class="am-note" style="margin:var(--cds-gap-sm) 0 0"><button class="am-link" id="cnews-more">All news for this carrier</button></p>
     </div>
   </section>
 
@@ -785,6 +817,26 @@ window.dash = (function () {
       <div class="am-wrap am-chart" id="tsr-chart" data-source="markets"></div>
     </div>
 
+    <div class="am-card" id="tsa-card">
+      <h2>Air travel demand: TSA checkpoint numbers</h2>
+      <p class="am-note">Travelers screened at U.S. airport security checkpoints each day, from the Transportation Security Administration. It is the earliest read on industry demand, out daily, months before airlines and DOT report traffic. Averages smooth out the weekly cycle; last year is matched by day of the week (364 days earlier), so weekends line up with weekends.</p>
+      <div class="am-tiles" id="tsa-tiles" data-source="tsa" style="margin-bottom:var(--cds-gap-md)">
+        <div class="am-tile"><div class="k" id="tsa-day-k">Latest day</div><div class="v" id="tsa-day">—</div><div class="d" id="tsa-day-d">—</div></div>
+        <div class="am-tile"><div class="k">7-day average</div><div class="v" id="tsa-7">—</div><div class="d" id="tsa-7-d">—</div></div>
+        <div class="am-tile"><div class="k">28-day average</div><div class="v" id="tsa-28">—</div><div class="d" id="tsa-28-d">—</div></div>
+        <div class="am-tile"><div class="k" id="tsa-ytd-k">Year to date</div><div class="v" id="tsa-ytd">—</div><div class="d" id="tsa-ytd-d">—</div></div>
+      </div>
+      <div class="am-bar" style="margin-bottom:var(--cds-gap-sm)">
+        <span id="tsa-range">
+          <button class="am-chip" data-range="3m" aria-pressed="false">3 months</button>
+          <button class="am-chip" data-range="1y" aria-pressed="true">1 year</button>
+          <button class="am-chip" data-range="2y" aria-pressed="false">2 years</button>
+        </span>
+      </div>
+      <div class="am-legend" id="tsa-legend"></div>
+      <div class="am-wrap am-chart" id="tsa-chart" data-source="tsa"></div>
+    </div>
+
     <div class="am-card" id="fuel-card">
       <h2>Jet fuel price</h2>
       <p class="am-note">Daily U.S. Gulf Coast jet fuel spot price (EIA, via FRED; the newest days are estimated from EIA's daily diesel price until EIA posts jet fuel, usually within a week), with the average price U.S. passenger airlines actually paid each month, including taxes, into-plane fees and hedging (DOT Form 41). Dollars per gallon.</p>
@@ -832,6 +884,20 @@ window.dash = (function () {
         <div class="am-tile"><div class="k">Latest 12-month change</div><div class="v" id="cpi-yoy">—</div><div class="d" id="cpi-yoy-d">—</div></div>
       </div>
       <div class="am-wrap am-chart" id="cpi-chart" data-source="cpi"></div>
+    </div>
+
+    <div class="am-card" id="rw-card">
+      <h2>What a pay rate is worth today</h2>
+      <p class="am-note">Carry a pay rate forward with the Consumer Price Index to see what it takes today to buy what it bought then: for example, the top rate when a contract was ratified or became amendable. Uses the index chosen above (<span id="rw-idx">CPI-W</span>).</p>
+      <div class="am-bar">
+        <label class="am-chk">$<input type="number" class="am-sel" id="rw-wage" min="0" step="0.01" inputmode="decimal" style="width:7em" aria-label="Pay rate"> an hour in</label>
+        <select class="am-sel" id="rw-m" aria-label="Month"></select><select class="am-sel" id="rw-y" aria-label="Year"></select>
+      </div>
+      <div class="am-tiles" id="rw-tiles" data-source="cpi">
+        <div class="am-tile"><div class="k" id="rw-eq-k">Same buying power today</div><div class="v" id="rw-eq">—</div><div class="d" id="rw-eq-d">—</div></div>
+        <div class="am-tile"><div class="k">Raise needed to keep pace</div><div class="v" id="rw-raise">—</div><div class="d" id="rw-raise-d">—</div></div>
+        <div class="am-tile"><div class="k" id="rw-real-k">The same rate today is worth</div><div class="v" id="rw-real">—</div><div class="d" id="rw-real-d">—</div></div>
+      </div>
     </div>
 
     <div class="am-card" id="fbc-card">
@@ -909,11 +975,41 @@ window.dash = (function () {
       <label class="am-chk"><input type="checkbox" id="lopen"> Past amendable date or active news only</label>
     </div>
 
+    <div class="am-card" id="lchg-card">
+      <h2>Recent changes</h2>
+      <p class="am-note">Groups whose contract status changed in the last 30 days, newest first. Follows the carrier filter above.</p>
+      <ul class="am-chg" id="lchg-list" data-source="labor_groups"></ul>
+    </div>
+
     <div class="am-card" id="cal-card">
       <h2>Contract calendar</h2>
       <p class="am-note">Each dot is a represented group at its amendable date, sized by headcount and colored by status. The line marks today. Groups to its left are open for negotiation.</p>
       <div class="am-legend" id="cal-legend"></div>
       <div class="am-wrap am-chart" id="cal-chart" data-source="labor_groups"></div>
+    </div>
+
+    <div class="am-card" id="nmb-card">
+      <h2>National Mediation Board</h2>
+      <p class="am-note">Mediation and representation milestones from the NMB itself: new mediation cases, mediator assignments, ratifications and closed cases, representation applications, ballots and elections (weekly activity reports, last six months), and the Board's decisions (determinations, this fiscal year and last). Follows the carrier filter above. Entries are matched to carriers by name; open the report or decision to confirm.</p>
+      <div class="am-bar"><span id="nmb-scope">
+        <button class="am-chip" data-scope="dash" aria-pressed="true">Carriers on this dashboard</button>
+        <button class="am-chip" data-scope="air" aria-pressed="false">All airlines</button>
+        <button class="am-chip" data-scope="all" aria-pressed="false">Airlines and railroads</button>
+      </span></div>
+      <h3 class="fbc-h3">Weekly activity</h3>
+      <div class="am-tbl-box">
+        <table class="am-t" id="nmb-weekly" data-source="nmb_weekly">
+          <thead><tr><th class="l">Week ending</th><th class="l">Activity</th><th class="l">Case</th><th class="l">Details</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3 class="fbc-h3">Determinations</h3>
+      <div class="am-tbl-box">
+        <table class="am-t" id="nmb-det" data-source="nmb_det">
+          <thead><tr><th class="l">Date</th><th class="l">Carrier</th><th class="l">Union</th><th class="l">Craft or class</th><th class="l">Decision</th><th class="l">Case</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="am-card" id="ltable-card">
@@ -957,6 +1053,9 @@ window.dash = (function () {
         <li><b>Last fiscal year</b> is the four quarters of each carrier's most recent fiscal year covered by a 10-K (every carrier covered uses the calendar year). CapEx uses the 10-K's full-year figure. Debt, cash, leverage and fleet age stay at the latest balance sheet whichever period is chosen. On the Unit Costs &amp; Labor (DOT) tab, last fiscal year is the latest full calendar year of Form 41 reports, since DOT collects them by calendar year.</li>
         <li><b>Cash + ST investments</b> excludes undrawn credit lines, so it runs below the "total liquidity" carriers quote.</li>
         <li><b>Debt</b> is as each carrier tags it. Some include finance leases and some do not, so compare debt levels across carriers with care.</li>
+        <li><b>Air travel demand (TSA).</b> Travelers screened at U.S. airport checkpoints each day, from TSA's passenger volumes pages (tsa.gov/travel/passenger-volumes), read every morning. Comparisons with last year use the same days of the week (364 days earlier); year to date uses calendar dates.</li>
+        <li><b>National Mediation Board.</b> The NMB's weekly activity reports (last six months) and its determinations (this fiscal year and last), read every morning from nmb.gov. The weekly reports are formatted by hand, so each entry is read as text and matched to carriers by name; the report link opens the original.</li>
+        <li><b>Filing links.</b> The 10-Q, 10-K and Proxy links on Carrier Detail open each company's latest filing of that type on SEC EDGAR, from EDGAR's list of the company's filings.</li>
         <li><b>Operating carriers (DOT Form 41).</b> Each airline certificate files its own reports with the Department of Transportation, published by BTS on TranStats. The dashboard uses Schedule P-1.2 (profit and loss), P-6 (salaries by employee group, benefits, fuel), P-1(a) (monthly employees) and T-100 (available seat miles, all services). Figures are summed across DOT reporting regions to a system total. Financial schedules run about one quarter behind SEC filings; BTS releases each quarter’s figures about two and a half months after the quarter ends; the job checks for new DOT data weekly.</li>
         <li><b>Salaries &amp; benefits (DOT)</b> is DOT's total salaries and related fringe benefits, less its "personnel expense" line (training, uniforms, crew travel and the like). That definition reproduces the SEC labor line exactly for single-certificate carriers such as United and Southwest. <b>FTEs</b> are the quarter's average monthly full-time equivalents. <b>Labor cost per FTE</b> is salaries &amp; benefits divided by average FTEs, stated per year.</li>
         <li><b>Summing operating carriers</b> does not reproduce a parent's SEC figures. Revenue a wholly owned regional earns from its parent under a capacity-purchase agreement is counted on both certificates, and the parent's SEC labor line can exclude regional labor (American reports it inside "regional expenses"). Regionals' fuel and some airport costs are typically paid by the mainline partner.</li>
@@ -1417,9 +1516,11 @@ dash.calc('dotpeer', {
   tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab, true)));
   // Back / Forward: show the tab named in the address (no hash = Company Financials); other #links are left alone
   window.addEventListener('popstate', () => {
-    const h = location.hash.slice(1), pg = h ? document.getElementById(h) : null;
+    const h = dash.tabFromLink(), pg = h ? document.getElementById(h) : null;
     const id = !h ? 'peers' : pg && pg.classList.contains('am-page') ? h : null;
-    if (id && id !== tab) showTab(id, false);
+    if (!id) return;
+    dash.setParams(Object.assign(dash.defaults(), dash.paramsFromLink()));
+    if (id !== tab) showTab(id, false);
   });
 
   // controls
@@ -3719,12 +3820,296 @@ dash.calc('dotpeer', {
     if (tab === 'reliability') drawRel(P);
     if (tab === 'markets') drawMarkets(P, peer);
 
+    drawExtras(P);
+
     if (!drawn && fin.status === 'ok') {
       drawn = true;
-      const h = location.hash.slice(1);
+      const h = dash.tabFromLink();
       if (h && h !== tab && document.getElementById(h) && document.getElementById(h).classList.contains('am-page')) showTab(h, false);
     }
   }
+
+  // =====================================================================================================
+  // Added features: TSA demand, NMB activity, recent status changes, real-wage calculator, filing links,
+  // carrier news, copy chart as PNG, copy link to this view
+  // =====================================================================================================
+  const fmtMil = (v) => (bad(v) ? '—' : d3.format('.2f')(v / 1e6) + 'M');
+  const addDays = (s, k) => { const t = new Date(s + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 10); };
+  const extLink = (href, text, title) => {
+    const a = document.createElement('a'); a.textContent = text;
+    if (/^https:\/\//.test(href || '')) { a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    if (title) a.title = title; return a;
+  };
+  const cell = (t, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; if (t instanceof Node) c.append(t); else c.textContent = t; return c; };
+
+  // ---------- controls (wired once) ----------
+  root.querySelectorAll('#tsa-range .am-chip').forEach((b) => b.addEventListener('click', () => dash.setParams({ tsarange: b.dataset.range })));
+  root.querySelectorAll('#nmb-scope .am-chip').forEach((b) => b.addEventListener('click', () => dash.setParams({ nmbscope: b.dataset.scope })));
+  const rwWage = document.getElementById('rw-wage'), rwM = document.getElementById('rw-m'), rwY = document.getElementById('rw-y');
+  let rwT;
+  rwWage.addEventListener('input', () => { clearTimeout(rwT); rwT = setTimeout(() => { if (rwWage.value !== '' && +rwWage.value >= 0) dash.setParams({ rwwage: rwWage.value }); }, 350); });
+  [rwM, rwY].forEach((el) => el.addEventListener('change', () => dash.setParams({ rwfrom: rwY.value + '-' + rwM.value })));
+  document.getElementById('cnews-more').addEventListener('click', () => {
+    dash.setParams({ tag: dash.params().carrier || 'DAL' });
+    const b = root.querySelector('.am-tab[data-tab="news"]'); if (b) b.click();
+  });
+
+  // ---------- TSA checkpoint numbers (Markets & Fuel) ----------
+  function drawTsa(P) {
+    const d = dash.data('tsa');
+    root.querySelectorAll('#tsa-range .am-chip').forEach((b) => b.setAttribute('aria-pressed', String((P.tsarange || '1y') === b.dataset.range)));
+    if (d.status !== 'ok' || !d.data.length) return;
+    const map = new Map(d.data), last = d.data[d.data.length - 1][0];
+    const avg = (end, n) => { let s = 0; for (let i = 0; i < n; i++) { const v = map.get(addDays(end, -i)); if (v == null) return null; s += v; } return s / n; };
+    const chg = (a, b) => (a === null || b === null || !b ? null : a / b - 1);
+    const n0 = map.get(last), n1 = map.get(addDays(last, -364));
+    document.getElementById('tsa-day-k').textContent = 'Latest day: ' + d3.utcFormat('%a %b %-d')(new Date(last + 'T12:00:00Z'));
+    document.getElementById('tsa-day').textContent = d3.format(',')(n0);
+    document.getElementById('tsa-day-d').textContent = n1 ? sgn(chg(n0, n1)) + ' vs. same weekday last year' : '—';
+    const a7 = avg(last, 7), a7l = avg(addDays(last, -364), 7), a28 = avg(last, 28), a28l = avg(addDays(last, -364), 28);
+    document.getElementById('tsa-7').textContent = fmtMil(a7);
+    document.getElementById('tsa-7-d').textContent = a7l ? sgn(chg(a7, a7l)) + ' vs. last year' : '—';
+    document.getElementById('tsa-28').textContent = fmtMil(a28);
+    document.getElementById('tsa-28-d').textContent = a28l ? sgn(chg(a28, a28l)) + ' vs. last year' : '—';
+    // year to date, calendar dates against the same calendar dates last year
+    const y = +last.slice(0, 4), lyEnd = (y - 1) + last.slice(4);
+    let cur = 0, prev = 0, nc = 0, np = 0;
+    for (const [dd, v] of d.data) {
+      if (dd >= y + '-01-01' && dd <= last) { cur += v; nc++; }
+      if (dd >= (y - 1) + '-01-01' && dd <= lyEnd) { prev += v; np++; }
+    }
+    document.getElementById('tsa-ytd-k').textContent = y + ' to date';
+    document.getElementById('tsa-ytd').textContent = d3.format('.1f')(cur / 1e6) + 'M';
+    document.getElementById('tsa-ytd-d').textContent = np && Math.abs(nc - np) <= 2 ? sgn(cur / prev - 1) + ' vs. ' + (y - 1) + ' to date' : 'travelers screened';
+    // chart: 7-day average vs. the same days a year earlier
+    const span = { '3m': 91, '1y': 365, '2y': 730 }[P.tsarange || '1y'] || 365;
+    const S = [];
+    for (let i = span - 1; i >= 0; i--) {
+      const dd = addDays(last, -i), v = avg(dd, 7); if (v === null) continue;
+      S.push({ t: new Date(dd + 'T12:00:00Z'), d: dd, v, ly: avg(addDays(dd, -364), 7) });
+    }
+    const box = document.getElementById('tsa-chart'); clearSvg(box);
+    document.getElementById('tsa-legend').replaceChildren(...[['var(--c1)', '7-day average'], ['var(--cds-chart-muted)', 'Same days a year earlier']].map(([c, t]) => {
+      const s = document.createElement('span'); const i = document.createElement('i'); i.className = 'am-sw'; i.style.background = c; s.append(i, t); return s; }));
+    if (S.length < 2) return;
+    const W = Math.max(300, box.clientWidth), H = 280;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('display', 'block');
+    const vals = S.flatMap((p) => [p.v, p.ly]).filter((v) => v !== null);
+    const yS = d3.scaleLinear([d3.min(vals) * 0.96, d3.max(vals) * 1.02], [H - 22, 10]).nice();
+    const ticks = yS.ticks(5), fy = (v) => d3.format('.1f')(v / 1e6) + 'M';
+    const m = { l: Math.ceil(d3.max(ticks, (t) => textW(svg, fy(t)))) + 10, r: 12 };
+    const x = d3.scaleUtc([S[0].t, S[S.length - 1].t], [m.l, W - m.r]);
+    svg.selectAll('line.gr').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => yS(t)).attr('y2', (t) => yS(t)).attr('stroke', 'var(--cds-chart-grid)');
+    svg.selectAll('text.tk').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => yS(t) + 4).attr('text-anchor', 'end').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(fy);
+    svg.selectAll('text.xt').data(x.ticks(W < 520 ? 4 : 8)).join('text').attr('x', (t) => x(t)).attr('y', H - 5).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)')
+      .style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat(span > 400 ? "%b '%y" : '%b %-d'));
+    const ly = S.filter((p) => p.ly !== null);
+    svg.append('path').datum(ly).attr('fill', 'none').attr('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3')
+      .attr('d', d3.line().x((p) => x(p.t)).y((p) => yS(p.ly)));
+    svg.append('path').datum(S).attr('fill', 'none').attr('stroke', 'var(--c1)').attr('stroke-width', 2).attr('stroke-linejoin', 'round')
+      .attr('d', d3.line().x((p) => x(p.t)).y((p) => yS(p.v)));
+    const tp = tip(box);
+    const rule = svg.append('line').attr('y1', 10).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-axis)').attr('opacity', 0);
+    const bis = d3.bisector((p) => p.t).center;
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [mx, my] = d3.pointer(ev); const p = S[bis(S, x.invert(mx))];
+        rule.attr('x1', x(p.t)).attr('x2', x(p.t)).attr('opacity', 1);
+        const sc = box.clientWidth / W;
+        tp.show(mx * sc, my * sc, '7 days to ' + dfmt(p.d), [{ color: 'var(--c1)', name: 'Daily average', value: d3.format(',.0f')(p.v) },
+          { color: 'var(--cds-chart-muted)', name: 'Year earlier', value: p.ly === null ? '—' : d3.format(',.0f')(p.ly) }, { name: 'Change', value: sgn(chg(p.v, p.ly)) }]);
+      })
+      .on('pointerleave', () => { rule.attr('opacity', 0); tp.hide(); });
+  }
+
+  // ---------- Bargaining: recent status changes and NMB activity ----------
+  function statusPill(r) {
+    const pill = document.createElement('span'); pill.className = 'am-pill'; pill.style.color = lcat(r.status)[1];
+    const link = r.status_source === 'union' && r.union_event ? r.union_event.url : r.status_source === '10-Q' ? r.filing_url : r.news ? r.news.url : null;
+    if (link && /^https:\/\//.test(link)) pill.append(extLink(link, r.status)); else pill.textContent = r.status;
+    return pill;
+  }
+  function drawLaborExtras(P) {
+    const lg = dash.data('labor_groups'), lc = P.lcarrier || 'All';
+    if (lg.status === 'ok') {
+      const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      const rows = lg.data.filter((r) => (lc === 'All' || r.carrier === lc) && r.status_changed && r.status_changed.slice(0, 10) >= cut)
+        .sort((a, b) => (a.status_changed < b.status_changed ? 1 : -1));
+      const ul = document.getElementById('lchg-list');
+      if (!rows.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No status changes in the last 30 days' + (lc === 'All' ? '.' : ' for ' + lc + '.'); ul.replaceChildren(li); }
+      else ul.replaceChildren(...rows.map((r) => {
+        const li = document.createElement('li');
+        const dt = document.createElement('span'); dt.className = 'am-chg-d'; dt.textContent = d3.utcFormat('%b %-d')(new Date(r.status_changed.slice(0, 10) + 'T12:00:00Z'));
+        const who = document.createElement('span'); who.className = 'am-chg-w';
+        const b = document.createElement('b'); b.textContent = (r.unit && r.unit !== 'Mainline' ? r.unit : r.carrier) + ' · ' + r.group; who.append(b, document.createTextNode(r.union ? ' (' + r.union + ')' : ''));
+        const now = document.createElement('span'); now.className = 'am-chg-s'; now.append(document.createTextNode('now '), statusPill(r));
+        li.append(dt, who, now); return li;
+      }));
+    }
+    const wk = dash.data('nmb_weekly'), dt = dash.data('nmb_det'), scope = P.nmbscope || 'dash';
+    root.querySelectorAll('#nmb-scope .am-chip').forEach((b) => b.setAttribute('aria-pressed', String(scope === b.dataset.scope)));
+    const inScope = (r, name) => (scope === 'all' || (scope === 'air' ? !r.rail : !!r.ticker)) && (lc === 'All' || name === lc);
+    const none = (n, txt) => { const tr = document.createElement('tr'); const c = cell(txt, 'l'); c.colSpan = n; c.style.color = 'var(--color-fg-muted)'; tr.append(c); return [tr]; };
+    const hint = lc === 'All' ? (scope === 'dash' ? ' Try “All airlines”.' : '') : ' for ' + lc + '.';
+    if (wk.status === 'ok') {
+      const rows = wk.data.filter((r) => inScope(r, r.carrier)).sort((a, b) => (a.week < b.week ? 1 : a.week > b.week ? -1 : 0));
+      document.querySelector('#nmb-weekly tbody').replaceChildren(...(rows.length ? rows.map((r) => {
+        const tr = document.createElement('tr');
+        const det = cell(r.text, 'l w'); det.append(document.createTextNode(' '), extLink(r.url, 'Report'));
+        tr.append(cell(dfmt(r.week), 'l ws'), cell(r.section, 'l'), cell(r.case || '—', 'l ws'), det); return tr;
+      }) : none(4, 'No NMB weekly activity in the last six months' + (hint.startsWith(' for') ? hint : '.' + hint))));
+    }
+    if (dt.status === 'ok') {
+      const rows = dt.data.filter((r) => inScope(r, r.matched)).sort((a, b) => (a.date < b.date ? 1 : -1));
+      document.querySelector('#nmb-det tbody').replaceChildren(...(rows.length ? rows.map((r) => {
+        const tr = document.createElement('tr');
+        tr.append(cell(dfmt(r.date), 'l ws'), cell(r.carrier, 'l'), cell(r.union, 'l'), cell(r.craft, 'l'), cell(r.url ? extLink(r.url, r.disposition, 'Open the decision (PDF)') : r.disposition, 'l'), cell(r.case, 'l ws'));
+        return tr;
+      }) : none(6, 'No determinations this fiscal year or last' + (hint.startsWith(' for') ? hint : '.' + hint))));
+    }
+  }
+
+  // ---------- Cost of Living: what a pay rate is worth today ----------
+  function drawRealWage(P) {
+    const cd = dash.data('cpi'); if (cd.status !== 'ok' || !cd.data[0]) return;
+    const idx = P.cpiidx || 'cpiw', ser = cd.data[0][idx] || []; if (ser.length < 2) return;
+    document.getElementById('rw-idx').textContent = idx === 'cpiu' ? 'CPI-U' : 'CPI-W';
+    const val = new Map(ser), latest = ser[ser.length - 1][0], first = ser[0][0];
+    let from = P.rwfrom && val.has(P.rwfrom) ? P.rwfrom : ymAdd(latest, -36);
+    if (!val.has(from)) from = first;
+    const years = [...new Set(ser.map((r) => r[0].slice(0, 4)))].reverse();
+    if (rwY.options.length !== years.length) rwY.replaceChildren(...years.map((y) => new Option(y, y)));
+    if (!rwM.options.length) rwM.replaceChildren(...MONTHS.map((mn, i) => new Option(mn, String(i + 1).padStart(2, '0'))));
+    rwY.value = from.slice(0, 4); rwM.value = from.slice(5, 7);
+    if (document.activeElement !== rwWage) rwWage.value = P.rwwage || '30.00';
+    const wage = parseFloat(P.rwwage || '30'), ratio = val.get(latest) / val.get(from);
+    const money = (v) => (isFinite(v) ? '$' + d3.format(',.2f')(v) : '—');
+    document.getElementById('rw-eq-k').textContent = 'Same buying power in ' + ymLabel(latest);
+    document.getElementById('rw-eq').textContent = money(wage * ratio) + '/hr';
+    document.getElementById('rw-eq-d').textContent = 'Prices ' + (ratio >= 1 ? 'up ' : 'down ') + d3.format('.1%')(Math.abs(ratio - 1)) + ' since ' + ymLabel(from);
+    document.getElementById('rw-raise').textContent = sgn(ratio - 1);
+    document.getElementById('rw-raise-d').textContent = money(wage) + ' → ' + money(wage * ratio) + ' an hour';
+    document.getElementById('rw-real-k').textContent = money(wage) + '/hr in ' + ymLabel(latest) + ' buys what';
+    document.getElementById('rw-real').textContent = money(wage / ratio) + '/hr';
+    document.getElementById('rw-real-d').textContent = 'bought in ' + ymLabel(from) + ' (' + sgn(1 / ratio - 1) + ' buying power)';
+  }
+
+  // ---------- Carrier Detail: filing links and recent news ----------
+  function drawCarrierExtras(P) {
+    const t = P.carrier || 'DAL', car = dash.data('carriers'), nws = dash.data('news');
+    const c = car.status === 'ok' ? car.data.find((x) => x.ticker === t) : null;
+    const fl = document.getElementById('car-filings');
+    if (c) {
+      const parts = [['10-Q', '10-Q'], ['10-K', '10-K'], ['DEF 14A', 'Proxy']].map(([form, label]) => {
+        const f = c.filings && c.filings[form];
+        const browse = 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + encodeURIComponent(c.cik) + '&type=' + encodeURIComponent(form) + '&dateb=&owner=include&count=40';
+        return f ? extLink(f.url, label, 'Latest ' + form + ', filed ' + dfmt(f.filed) + ' (SEC EDGAR)') : extLink(browse, label, form + ' filings on SEC EDGAR');
+      });
+      const lab = document.createElement('span'); lab.className = 'am-filings-k'; lab.textContent = 'Filings:';
+      const out = [lab]; parts.forEach((a, i) => { if (i) out.push(document.createTextNode(' · ')); out.push(a); });
+      fl.replaceChildren(...out);
+    }
+    if (nws.status === 'ok') {
+      document.getElementById('cnews-h').textContent = 'Recent news: ' + (c ? c.carrier : t);
+      const list = nws.data.filter((r) => String(r.tags).split(' ').includes(t)).sort((a, b) => (a.date < b.date ? 1 : -1));
+      const box = document.getElementById('cnews-list');
+      if (list.length) newsItems(box, list, 8);
+      else { const p = document.createElement('p'); p.className = 'am-note'; p.textContent = 'No recent headlines tagged ' + t + '.'; box.replaceChildren(p); }
+      document.getElementById('cnews-more').textContent = list.length > 8 ? 'All ' + list.length + ' ' + t + ' headlines on the News tab' : 'Open the News tab';
+    }
+  }
+
+  function drawExtras(P) {
+    if (tab === 'markets') drawTsa(P);
+    if (tab === 'labor') drawLaborExtras(P);
+    if (tab === 'pay') drawRealWage(P);
+    if (tab === 'carrier') drawCarrierExtras(P);
+  }
+
+  // ---------- copy link to this view ----------
+  (function () {
+    const asof = document.getElementById('asof'); if (!asof) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'am-link am-copylink'; b.textContent = 'Copy link to this view';
+    b.title = 'Copies a link that opens this tab with the current selections';
+    b.addEventListener('click', () => {
+      const url = dash.link(), done = (ok) => { b.textContent = ok ? 'Link copied' : 'Copy failed'; setTimeout(() => { b.textContent = 'Copy link to this view'; }, 2000); };
+      if (navigator.share && matchMedia('(max-width:700px)').matches) { navigator.share({ title: document.title, url }).catch(() => {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => done(true), () => { window.prompt('Copy this link:', url); });
+    });
+    asof.after(b);
+  })();
+
+  // ---------- copy a chart as a PNG (for slides and memos) ----------
+  const STYLE_PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity',
+    'font-size', 'font-weight', 'font-family', 'text-anchor', 'dominant-baseline', 'visibility', 'display'];
+  function svgImage(svg) {
+    // a standalone copy of a chart: CSS variables and stylesheet rules resolved into each element's own style
+    const r = svg.getBoundingClientRect(), clone = svg.cloneNode(true);
+    const src = [svg, ...svg.querySelectorAll('*')], dst = [clone, ...clone.querySelectorAll('*')];
+    src.forEach((el, i) => {
+      const cs = getComputedStyle(el); let st = '';
+      STYLE_PROPS.forEach((p) => { const v = cs.getPropertyValue(p); if (v) st += p + ':' + v + ';'; });
+      dst[i].setAttribute('style', st);
+      ['fill', 'stroke'].forEach((a) => { const v = dst[i].getAttribute(a); if (v && v.includes('var(')) dst[i].removeAttribute(a); });
+    });
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', r.width); clone.setAttribute('height', r.height);
+    const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    return new Promise((ok, no) => { const img = new Image(); img.onload = () => ok({ img, w: r.width, h: r.height }); img.onerror = no; img.src = url; });
+  }
+  async function chartPng(card, area) {
+    const cs = getComputedStyle(card), bg = cs.backgroundColor || '#fff', fg = getComputedStyle(root).color || '#000';
+    const muted = getComputedStyle(document.querySelector('#dash-root .am-note') || root).color;
+    const font = getComputedStyle(root).fontFamily;
+    // a heading's parts (title, then any subtitle element) joined with a dash; a small chart's name and figure with spaces
+    const partsText = (el, sep) => [...el.childNodes].map((n) => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(sep);
+    const h2 = card.querySelector('h2'), title = h2 ? partsText(h2, ' — ') : '';
+    const legend = [...card.querySelectorAll('.am-legend span')].filter((s) => s.offsetParent)
+      .map((s) => { const sw = s.querySelector('i, .am-sw'); const scs = sw ? getComputedStyle(sw) : null;
+        return { t: s.textContent.trim(), c: scs ? (scs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? scs.backgroundColor : scs.borderTopColor) : fg }; });
+    // panels: one chart, or each small multiple with its title
+    const panels = area.classList.contains('am-multi')
+      ? [...area.querySelectorAll('.am-sm')].filter((p) => p.offsetParent && p.querySelector('svg')).map((p) => ({ el: p, svg: p.querySelector('svg'), t: p.querySelector('.am-sm-t') ? partsText(p.querySelector('.am-sm-t'), '  ') : '' }))
+      : [{ el: area, svg: area.querySelector('svg'), t: '' }];
+    const imgs = await Promise.all(panels.map((p) => svgImage(p.svg)));
+    const ar = area.getBoundingClientRect(), pad = 20, titleH = title ? 34 : 0, legH = legend.length ? 26 : 0, footH = 26;
+    const W = Math.ceil(ar.width) + pad * 2, H = Math.ceil(ar.height) + pad * 2 + titleH + legH + footH, S = 2;
+    const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+    const g = cv.getContext('2d'); g.scale(S, S);
+    g.fillStyle = bg === 'rgba(0, 0, 0, 0)' ? '#fff' : bg; g.fillRect(0, 0, W, H);
+    let y = pad;
+    if (title) { g.fillStyle = fg; g.font = '800 18px ' + font; g.textBaseline = 'top'; g.fillText(title, pad, y); y += titleH; }
+    if (legH) { let x = pad; g.font = '600 12px ' + font; g.textBaseline = 'middle';
+      legend.forEach((l) => { g.fillStyle = l.c; g.fillRect(x, y + 4, 10, 10); g.fillStyle = fg; g.fillText(l.t, x + 15, y + 9); x += 15 + g.measureText(l.t).width + 16; });
+      y += legH; }
+    panels.forEach((p, i) => {
+      const pr = p.el.getBoundingClientRect(), sr = p.svg.getBoundingClientRect();
+      const ox = pad + (pr.left - ar.left), oy = y + (pr.top - ar.top);
+      if (p.t) { g.fillStyle = fg; g.font = '700 12px ' + font; g.textBaseline = 'top'; g.fillText(p.t.replace(/\s+/g, ' ').trim(), ox, oy); }
+      g.drawImage(imgs[i].img, pad + (sr.left - ar.left), y + (sr.top - ar.top), imgs[i].w, imgs[i].h);
+    });
+    g.fillStyle = muted; g.font = '400 11px ' + font; g.textBaseline = 'bottom';
+    g.fillText('Airline Industry Monitor · ' + d3.utcFormat('%B %-d, %Y')(new Date()), pad, H - 8);
+    return new Promise((ok) => cv.toBlob(ok, 'image/png'));
+  }
+  root.querySelectorAll('.am-card').forEach((card) => {
+    const area = card.querySelector(':scope > .am-chart, :scope > .am-multi, :scope > .am-wrap.am-chart'); if (!area || card.closest('#brief')) return;
+    const row = document.createElement('div'); row.className = 'am-csvrow am-pngrow';
+    const b = document.createElement('button'); b.className = 'am-csv'; b.type = 'button'; b.textContent = 'Copy chart';
+    b.title = 'Copy this chart as a picture, to paste into slides, a document or an email';
+    const say = (t) => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy chart'; }, 2200); };
+    b.addEventListener('click', () => {
+      const name = ((card.querySelector('h2') || {}).textContent || 'chart').replace(/[^\w &-]+/g, '').trim() || 'chart';
+      const blobP = chartPng(card, area);
+      const download = () => blobP.then((blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name + ' ' + new Date().toISOString().slice(0, 10) + '.png';
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); say('Saved as PNG'); });
+      if (navigator.clipboard && window.ClipboardItem) {
+        // the blob is handed over as a promise so Safari keeps the click's permission while the picture is drawn
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP })]).then(() => say('Copied'), download);
+      } else download();
+    });
+    row.append(b); area.before(row);
+  });
 
   dash.onData(draw);
 })();
@@ -3736,6 +4121,23 @@ dash.calc('dotpeer', {
      installed app. The desktop layout above is not changed by any of it: the elements added here are
      hidden on wider screens, and every style rule sits inside the phone-width media query. -->
 <style>
+#dash-root .am-filings{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:inline-flex;gap:4px;align-items:baseline;flex-wrap:wrap}
+#dash-root .am-filings-k{font-weight:600;margin-right:2px}
+#dash-root .am-filings a{font-weight:600}
+#dash-root .am-chg{list-style:none;margin:0;padding:0}
+#dash-root .am-chg li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-border-line)}
+#dash-root .am-chg li:first-child{border-top:0}
+#dash-root .am-chg .am-chg-d{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-weight:600}
+#dash-root .am-chg .am-chg-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:nowrap}
+#dash-root .am-chg li.am-empty-li{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+#dash-root #cnews-h{margin-bottom:var(--cds-gap-sm)}
+#dash-root .am-copylink{display:inline-block;margin-top:4px;font-size:var(--cds-font-size-caption)}
+#dash-root #nmb-weekly td.w{min-width:16rem;max-width:34rem}
+@media (max-width:700px){
+  #dash-root .am-chg li{grid-template-columns:3.6em minmax(0,1fr)}
+  #dash-root .am-chg .am-chg-s{grid-column:2;white-space:normal}
+  #dash-root .am-filings{flex-basis:100%}
+}
 #dash-root .am-loadfail{margin:8px 0;padding:10px 12px 8px;border-left:3px solid var(--color-fg-muted);background:var(--color-bg);color:var(--color-fg);font-size:var(--cds-font-size-caption);font-weight:600}
 #dash-root .am-srcfail{display:none !important}
 #dash-root .am-t tbody tr[data-key]:focus-visible{outline:2px solid var(--sign-navy);outline-offset:-2px}
