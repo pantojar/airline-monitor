@@ -22,6 +22,17 @@ If a carrier or feed fails to download, the previous data is kept and the failur
 
 To run it on demand, open the **Actions** tab, choose **Refresh data**, then **Run workflow**. Tick *Also refresh DOT Form 41 data now* to pull DOT data outside the weekly cycle (BTS publishes quarterly financials about 75 days after quarter end; Q3 2026 is due December 17).
 
+## On a phone, and as an app
+
+On screens under 700px wide the page switches to a phone layout: a **Menu** button in place of the tab row, two small charts across instead of one, card intros shortened to two lines (tap **More**), definitions folded away, bargaining groups as cards, and bigger buttons. All of it lives in the block marked `PHONE LAYOUT AND APP` at the end of `index.html`; the desktop layout doesn't use any of it.
+
+The site can also be installed as an app with its own icon: airliners on rising bars, in navy and gold. The drawing is `img/app-icon.svg`; `img/app-icon-*.png`, `favicon.*` and `apple-touch-icon.png` are rendered from it.
+
+- **iPhone:** open the site in Safari, tap **Share**, then **Add to Home Screen**.
+- **Android:** Chrome offers **Install app** (or use the ⋮ menu).
+
+`manifest.webmanifest` names the app and its icons. `sw.js` keeps a copy of the page and the latest data on the phone, so the app opens quickly and still shows the last data with no signal. It always tries for fresh data first. If you change `sw.js`'s caching rules, bump its `VERSION` so phones drop their old copies.
+
 ## Files you might edit
 
 | File | What it controls |

@@ -1,0 +1,17 @@
+{
+  "name": "TWU Airline Industry Monitor",
+  "short_name": "TWU Monitor",
+  "description": "Airline financials, labor costs, bargaining, cost of living, markets, reliability and news, from the TWU Economic Analysis and Research department.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080082",
+  "theme_color": "#080082",
+  "icons": [
+    { "src": "img/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
