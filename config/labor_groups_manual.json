@@ -219,5 +219,18 @@
   "source_name": "AFA-CWA",
   "confirmed": "2026-12-03",
   "unit": "PSA"
+ },
+ {
+  "ticker": "UAL",
+  "group": "Technicians",
+  "override": true,
+  "status": "Contract rejected",
+  "status_date": "2026-09-24",
+  "status_note": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
+  "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13cm9TU3hGLWRxaGhwVnpFN0hZcFU5RlRqb0k1OE53UFV4YkN3d1cyTjhaQURXSVB4bWVCM290bEVES0U1cjBCcG40c25CT0V4YjJlZXZjSGRwVmZ0UVRNNVRqcFJPbjNB?oc=5",
+  "source_title": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
+  "source_name": "World Socialist Web Site",
+  "confirmed": "2026-12-03",
+  "unit": "United Airlines, Inc."
  }
 ]
