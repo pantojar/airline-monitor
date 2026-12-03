@@ -281,7 +281,7 @@ if __name__ == "__main__":
     meta_path = os.path.join(DATA, "meta.json")
     meta = load(meta_path, {}) or {}
     p = argv[argv.index("--file") + 1] if "--file" in argv else None
-    update_fbc(ROOT, meta, "TWU-Airline-Industry-Monitor (github.com/pantojar/airline-monitor)", force="--force" in argv, path=p)
+    update_fbc(ROOT, meta, "Airline-Industry-Monitor (github.com/pantojar/airline-monitor)", force="--force" in argv, path=p)
     tmp = meta_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
