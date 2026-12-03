@@ -387,28 +387,24 @@ def update_labor(root, meta, ua, carriers, force=False):
                         errors.append(f"news {carrier['name']} {craft}: {type(e).__name__}")
                         news_cache[key] = None
                 items = news_cache[key]
-                if items is None:  # keep last week's result on a failed search
-                    pr = next((p for p in prev.get("groups", []) if p.get("ticker") == t and p.get("group") == g["group"] and p.get("unit") == g.get("unit")), None)
-                    if pr and pr.get("status_source") == "news":
-                        for f in ("status", "status_source", "news"):
-                            row[f] = pr.get(f)
+                if items is None:  # keep last week's signal on a failed search
+                    pr = next((p for p in prev.get("groups", []) if p.get("ticker") == t and p.get("group") == group[:1].upper() + group[1:] and p.get("unit") == unit), None)
+                    row["_news_sig"] = next((x for x in (pr or {}).get("signals") or [] if x.get("kind") == "news"), None)
                 else:
                     st, it = status_from_news(items, carrier["match"], craft_rx)
-                    if st and it["date"] >= (row.get("status_date") or ""):
-                        row["status"], row["status_source"], row["news"], row["status_date"] = st, "news", it, it["date"]
-            # the company's own 10-Q report of a ratification wins unless a later headline says otherwise
+                    if st:
+                        row["_news_sig"] = news_signal(st, it)
+            row["tenk_filed"] = (rec.get("tenk") or {}).get("filed")
+            # the company's own 10-Q report of a ratification
             tq = rec.get("tenq") or {}
             unit_word = None if unit in (None, "Mainline", "Alaska", "United Airlines, Inc.") else unit.split()[0]
             for craft_r, uw, ym, sent in ratifications(tq.get("sentences")):
                 if craft_r != craft or (uw or None) != (unit_word if unit_word in re.findall(SUBSIDIARY_WORDS, sent) else None):
                     continue
-                news_date = (row.get("news") or {}).get("date", "")
-                if not news_date or ym >= news_date[:7] or row["status"] in ("In negotiations", "Picketing"):
+                if ym >= (row.get("status_date") or "")[:7]:
                     row["status"], row["status_source"], row["status_date"], row["filing_quote"] = "Ratified", "10-Q", ym, sent
                     row["filing_url"] = tq.get("url")
                 break
-            if row.get("news"):
-                row["status_date"] = row.get("status_date") or row["news"]["date"]
             groups.append(row)
         # companies that describe contracts in prose: one row per craft the prose mentions, status from news only
         prose = (rec.get("tenk") or {}).get("prose") or []
@@ -449,7 +445,8 @@ def update_labor(root, meta, ua, carriers, force=False):
                             news_cache[key] = []
                     st, it = status_from_news(news_cache[key] or [], carrier["match"], craft_rx)
                     if st:
-                        row["status"], row["status_source"], row["news"], row["status_date"] = st, "news", it, it["date"]
+                        row["_news_sig"] = news_signal(st, it)
+                row["tenk_filed"] = (rec.get("tenk") or {}).get("filed")
                 tq = rec.get("tenq") or {}
                 for craft_r, uw, ym, sent in ratifications(tq.get("sentences")):
                     if craft_r == craft and ym >= (row.get("status_date") or "")[:7]:
@@ -471,8 +468,9 @@ def update_labor(root, meta, ua, carriers, force=False):
                 if row.get("status_source") == "10-K":
                     soon = not row["open"] and amend[:7] <= (today + dt.timedelta(days=365)).isoformat()[:7]
                     row["status"] = "Past amendable date" if row["open"] else ("Amendable within a year" if soon else "Contract in effect")
-            # a dated event entered by hand (e.g. a ratification), with its source
-            if m.get("status"):
+            # a confirmed, dated event (entered by hand or confirmed in the weekly review), with its source;
+            # a later 10-Q ratification still wins
+            if m.get("status") and (row.get("status_source") != "10-Q" or (m.get("status_date") or "") >= (row.get("status_date") or "")[:len(m.get("status_date") or "")]):
                 row["status"], row["status_source"], row["status_date"] = m["status"], "manual", m.get("status_date")
                 row["filing_quote"] = m.get("status_note")
             if m.get("source_url"):
@@ -503,30 +501,38 @@ def update_labor(root, meta, ua, carriers, force=False):
     except Exception as e:  # noqa: BLE001
         uevents, ureport = {}, [{"error": f"{type(e).__name__}: {e}"[:200]}]
         errors.append("union sites: " + type(e).__name__)
-    rank = {"union": 3, "10-Q": 2, "news": 1, "10-K": 0}
+    # Union posts and news headlines are SIGNALS: shown beside a group as unconfirmed, never as its status.
+    # The status comes only from the 10-K, the 10-Q, or a confirmed entry in config/labor_groups_manual.json.
+    # Signals already reviewed and dismissed (config/labor_signals_reviewed.json) are left out.
+    try:
+        reviewed = json.load(open(os.path.join(root, "config", "labor_signals_reviewed.json"), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        reviewed = []
+    dismissed = {(r.get("ticker"), r.get("unit"), (r.get("group") or "").lower(), r.get("url")) for r in reviewed if r.get("decision") == "dismissed"}
     for row in groups:
         evs = uevents.get((row["ticker"], row.get("unit"), row["group"])) or uevents.get((row["ticker"], row.get("unit"), row.get("group_raw", ""))) or []
-        if not evs:
-            continue
         row["union_events"] = evs[:4]
-        # a contract ratified within the past year isn't back in negotiations on the strength of one post
-        # (a post about another airline can mention negotiating); a later ratification, TA or vote still counts
         rat = [x["date"][:10] for x in evs if x["status"] == "Ratified"]
         if row.get("status") == "Ratified" and row.get("status_date"):
             rat.append(row["status_date"][:10])
 
-        def plausible(x):
+        def plausible(x):  # a contract ratified within the past year isn't back in negotiations on one post's say-so
             if x["status"] != "In negotiations" or not rat:
                 return True
             last = max(rat)
             return not (last <= x["date"][:10] and _days(last, x["date"][:10]) < 365)
-        e = next((x for x in evs if plausible(x)), None)
-        if e is None:
-            continue
-        cur = (row.get("status_date") or "")[:10]
-        if e["date"] >= cur[:len(e["date"])] or rank["union"] > rank.get(row.get("status_source"), 0) and e["date"][:7] >= cur[:7]:
-            row["status"], row["status_source"], row["status_date"] = e["status"], "union", e["date"]
-            row["union_event"] = e
+        sigs = [dict(kind="union", status=e["status"], date=e["date"], title=e["title"], url=e["url"], source=e["source"], quote=e.get("quote", ""))
+                for e in evs if plausible(e)]
+        if row.get("_news_sig") and plausible(row["_news_sig"]):
+            sigs.append(row["_news_sig"])
+        row.pop("_news_sig", None)
+        key = lambda x: (row["ticker"], row.get("unit"), (row.get("group") or "").lower(), x["url"])
+        sigs = sorted([x for x in sigs if key(x) not in dismissed], key=lambda x: x["date"], reverse=True)[:3]
+        row["signals"] = sigs
+        # the newest signal that is newer than what's confirmed (and than the 10-K it would otherwise contradict)
+        base = max((row.get("status_date") or "") if row.get("status_source") != "10-K" else "", row.get("tenk_filed") or "")
+        new = [x for x in sigs if not base or x["date"][:len(base)] > base]
+        row["signal"] = new[0] if new and new[0]["status"] != row.get("status") else None
     # a new contract ratified after the amendable date the last 10-K gave: no longer open, until the next 10-K updates the date
     for row in groups:
         if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):
@@ -538,6 +544,10 @@ def update_labor(root, meta, ua, carriers, force=False):
         json.dump(out, f, indent=1, ensure_ascii=False)
     meta["labor"] = {"at": out["generated"], "groups": len(groups), "errors": errors, "union_sites": ureport}
     return True
+
+
+def news_signal(status, item):
+    return {"kind": "news", "status": status, "date": item["date"], "title": item["title"], "url": item["url"], "source": item.get("source", ""), "quote": ""}
 
 
 def _days(a, b):
