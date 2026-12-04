@@ -558,11 +558,11 @@ window.dash = (function () {
       </div>
       <div class="am-tiles" id="tiles">
         <div class="am-tile"><div class="k">Revenue</div><div class="v" id="t-rev">—</div><div class="d"><span id="t-rev-d">—</span> YoY</div></div>
+        <div class="am-tile"><div class="k">Operating income</div><div class="v" id="t-opi">—</div><div class="d"><span id="t-opi-d">—</span> YoY</div></div>
+        <div class="am-tile"><div class="k">Net income</div><div class="v" id="t-ni">—</div><div class="d"><span id="t-ni-d">—</span> YoY</div></div>
         <div class="am-tile"><div class="k">Operating margin</div><div class="v" id="t-opm">—</div><div class="d" id="t-opm-d">—</div></div>
         <div class="am-tile"><div class="k">Labor cost</div><div class="v" id="t-lab">—</div><div class="d"><span id="t-lab-d">—</span> YoY</div></div>
         <div class="am-tile"><div class="k">Labor % of opex</div><div class="v" id="t-lpo">—</div><div class="d" id="t-lpo-d">—</div></div>
-        <div class="am-tile"><div class="k">Fuel % of opex</div><div class="v" id="t-fpo">—</div><div class="d" id="t-fpo-d">—</div></div>
-        <div class="am-tile"><div class="k">Returned to shareholders</div><div class="v" id="t-ret">—</div><div class="d" id="t-ret-d">Buybacks + dividends</div></div>
       </div>
     </div>
     <div class="am-card" id="cost-card">
@@ -3714,6 +3714,9 @@ dash.calc('dotpeer', {
       cs.textContent = (c.status && c.status !== 'Active' ? c.status + '. ' : '') + (c.note || '');
       const rows = fin.data.filter((r) => r.ticker === t).sort((a, b) => (a.quarter < b.quarter ? -1 : 1));
       const q = pr.latest;
+      const back = (qq, n) => { let y = +qq.slice(0, 4), mo = +qq.slice(5, 7) - 3 * n; while (mo < 1) { mo += 12; y -= 1; } return y + '-' + String(mo).padStart(2, '0'); };
+      const dM = (a, b) => { a = num(a); b = num(b); return a === null || b === null ? '—' : (a - b > 0 ? '+' : '') + fmtM(a - b); };
+      const negT = (id, v) => document.getElementById(id).classList.toggle('am-neg', num(v) !== null && num(v) < 0);
       if (pbasis === 'lq') {
         document.getElementById('tiles-h').textContent = q ? 'Latest quarter: ' + ql(q) : 'Latest quarter';
         document.getElementById('tiles-note').textContent = 'Changes are against the same quarter a year earlier.';
@@ -3722,34 +3725,37 @@ dash.calc('dotpeer', {
         const qr = qtr.data.find((r) => r.ticker === t && r.quarter === q) || {};
         const S2 = (id, src, field, txt) => setMark(document.getElementById(id), src, field, w, txt);
         S2('t-rev', 'financials', 'rev', fmtM(f.rev)); S2('t-rev-d', 'qtr', 'rev_yoy', sgn(qr.rev_yoy));
+        const f0 = q ? rows.find((r) => r.quarter === back(q, 4)) || {} : {};
+        S2('t-opi', 'financials', 'opinc', fmtM(f.opinc)); S2('t-opi-d', 'financials', 'opinc', dM(f.opinc, f0.opinc));
+        S2('t-ni', 'financials', 'ni', fmtM(f.ni)); S2('t-ni-d', 'financials', 'ni', dM(f.ni, f0.ni));
+        negT('t-opi', f.opinc); negT('t-ni', f.ni);
         S2('t-opm', 'qtr', 'op_margin', pct(qr.op_margin)); S2('t-opm-d', 'qtr', 'opm_chg', pts(qr.opm_chg));
         S2('t-lab', 'financials', 'labor', fmtM(f.labor)); S2('t-lab-d', 'qtr', 'labor_yoy', sgn(qr.labor_yoy));
         S2('t-lpo', 'qtr', 'labor_pct_opex', pct(qr.labor_pct_opex)); S2('t-lpo-d', 'qtr', 'lopex_chg', pts(qr.lopex_chg));
-        S2('t-fpo', 'qtr', 'fuel_pct_opex', pct(qr.fuel_pct_opex)); S2('t-fpo-d', 'qtr', 'fuel_chg', pts(qr.fuel_chg));
-        S2('t-ret', 'qtr', 'returns', fmtM(qr.returns));
         document.getElementById('t-opm').classList.toggle('am-neg', num(qr.op_margin) < 0);
       } else {
         // trailing 12 months or last fiscal year, each against the four quarters before it
         const end = pbasis === 'fy' ? pr.fy_q : (pr['rev_ttm'] !== null ? q : null);
-        const back = (qq, n) => { let y = +qq.slice(0, 4), mo = +qq.slice(5, 7) - 3 * n; while (mo < 1) { mo += 12; y -= 1; } return y + '-' + String(mo).padStart(2, '0'); };
         const W = (e) => {
           const rs = e ? [3, 2, 1, 0].map((i) => rows.find((r) => r.quarter === back(e, i))) : [];
           const S = (fl) => (rs.length === 4 && rs.every((r) => r && num(r[fl]) !== null) ? rs.reduce((a, r) => a + num(r[fl]), 0) : null);
-          return { rev: S('rev'), opex: S('opex'), labor: S('labor'), fuel: S('fuel'), opinc: S('opinc') };
+          return { rev: S('rev'), opex: S('opex'), labor: S('labor'), opinc: S('opinc'), ni: S('ni') };
         };
         const A = W(end), B = end ? W(back(end, 4)) : W(null);
         const dv2 = (a, b) => (a === null || b === null || !b ? null : a / b), dd = (a, b) => (a === null || b === null ? null : a - b);
-        const opmA = dv2(A.opinc, A.rev), opmB = dv2(B.opinc, B.rev), lpA = dv2(A.labor, A.opex), lpB = dv2(B.labor, B.opex), fpA = dv2(A.fuel, A.opex), fpB = dv2(B.fuel, B.opex);
+        const opmA = dv2(A.opinc, A.rev), opmB = dv2(B.opinc, B.rev), lpA = dv2(A.labor, A.opex), lpB = dv2(B.labor, B.opex);
         document.getElementById('tiles-h').textContent = pbasis === 'fy' ? (pr.fy_label ? 'Fiscal year ' + pr.fy_label.slice(3) : 'Last fiscal year') : (end ? 'Trailing 12 months through ' + ql(end) : 'Trailing 12 months');
         document.getElementById('tiles-note').textContent = pbasis === 'fy' ? 'Changes are against the fiscal year before.' : 'Changes are against the 12 months before.';
         const w = 'ticker=' + encodeURIComponent(t);
         const S2 = (id, field, txt) => setMark(document.getElementById(id), 'peer', field, w, txt);
         S2('t-rev', 'rev_' + pbasis, fmtM(A.rev)); S2('t-rev-d', 'rev_' + pbasis, sgn(dv2(A.rev, B.rev) === null ? null : A.rev / B.rev - 1));
+        const SF = (id, field, txt) => setMark(document.getElementById(id), 'financials', field, w, txt);
+        SF('t-opi', 'opinc', fmtM(A.opinc)); SF('t-opi-d', 'opinc', dM(A.opinc, B.opinc));
+        SF('t-ni', 'ni', fmtM(A.ni)); SF('t-ni-d', 'ni', dM(A.ni, B.ni));
+        negT('t-opi', A.opinc); negT('t-ni', A.ni);
         S2('t-opm', 'opm_' + pbasis, pct(opmA)); S2('t-opm-d', 'opm_' + pbasis, pts(dd(opmA, opmB)));
         S2('t-lab', 'labor_' + pbasis, fmtM(A.labor)); S2('t-lab-d', 'lyoy_' + pbasis, sgn(pr['lyoy_' + pbasis]));
         S2('t-lpo', 'lopex_' + pbasis, pct(lpA)); S2('t-lpo-d', 'lopex_' + pbasis, pts(dd(lpA, lpB)));
-        setMark(document.getElementById('t-fpo'), 'financials', 'fuel', w, pct(fpA)); setMark(document.getElementById('t-fpo-d'), 'financials', 'fuel', w, pts(dd(fpA, fpB)));
-        S2('t-ret', 'ret_' + pbasis, fmtM(pr['ret_' + pbasis]));
         document.getElementById('t-opm').classList.toggle('am-neg', opmA !== null && opmA < 0);
       }
       costChart(document.getElementById('det-chart'), rows.filter((r) => num(r.opex) !== null));
