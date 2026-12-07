@@ -1,6 +1,96 @@
 {
  "weekly": [
   {
+   "week": "2026-12-04",
+   "section": "Election underway",
+   "case": "R-7696",
+   "text": "September 29, 2026 Kingman Terminal Railroad BLET 2 – Train and Engine Service Employees December 9, 2026",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Election underway",
+   "case": "R-7698",
+   "text": "October 8, 2026 CareFlite CWA 61 – Air Transport Nurses, Air Transport Paramedics, and Air Clinical Supervisors January 5, 2027",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": false
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Election underway",
+   "case": "R-7693",
+   "text": "September 18, 2026 Twin Cities & Western Railroad SMART 22 – Train and Engine Service Employees January 20, 2027",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Election underway",
+   "case": "R-7694",
+   "text": "September 22, 2026 Union Pacific Railroad ATDA 300 – Train Dispatchers January 12, 2027",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Representation application",
+   "case": "R-7699",
+   "text": "November 30, 2026 Allegiant Air, LLC AMFA / IBT, Airline Division 736 – Mechanics and Related Employees Yoder / Shorter",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": "ALGT",
+   "carrier": "Allegiant Air",
+   "rail": false
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Representation application",
+   "case": "R-7700",
+   "text": "December 2, 2026 Alameda Belt Line BLET 4 – Train and Engine Service Employees Hennessey / Butler",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Representation application",
+   "case": "R-7701",
+   "text": "December 2, 2026 Alameda Belt Line BLET 1 – Maintenance of Way Employee Hennessey / Butler",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Representation case closed",
+   "case": "R-7692",
+   "text": "September 11, 2026 JSX Air IAM 127 – Flight Attendants Certification",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": false
+  },
+  {
+   "week": "2026-12-04",
+   "section": "Representation case closed",
+   "case": "RD-7628",
+   "text": "September 2, 2026 Buffalo & Pittsburgh Railroad IBEW 6 – Electricians Dismissal",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-30-2026-december-4-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
    "week": "2026-11-27",
    "section": "Election underway",
    "case": "RD-7628",
@@ -19,46 +109,6 @@
    "ticker": null,
    "carrier": null,
    "rail": false
-  },
-  {
-   "week": "2026-11-27",
-   "section": "Election underway",
-   "case": "R-7696",
-   "text": "September 29, 2026 Kingman Terminal Railroad BLET 2 – Train and Engine Service Employees December 9, 2026",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-23-2026-november-27-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
-  },
-  {
-   "week": "2026-11-27",
-   "section": "Election underway",
-   "case": "R-7698",
-   "text": "October 8, 2026 CareFlite CWA 61 – Air Transport Nurses, Air Transport Paramedics, and Air Clinical Supervisors January 5, 2027",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-23-2026-november-27-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": false
-  },
-  {
-   "week": "2026-11-27",
-   "section": "Election underway",
-   "case": "R-7693",
-   "text": "September 18, 2026 Twin Cities & Western Railroad SMART 22 – Train and Engine Service Employees January 20, 2027",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-23-2026-november-27-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
-  },
-  {
-   "week": "2026-11-27",
-   "section": "Election underway",
-   "case": "R-7694",
-   "text": "September 22, 2026 Union Pacific Railroad ATDA 300 – Train Dispatchers January 12, 2027",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-november-23-2026-november-27-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
   },
   {
    "week": "2026-11-20",
@@ -822,16 +872,6 @@
   },
   {
    "week": "2026-06-12",
-   "section": "Election underway",
-   "case": "R-7684",
-   "text": "(CR-7272) January 26, 2026 Northern Ohio and Western Railway BLET 2 – Operating / Non-Operating Employees June 16, 2026",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-june-8-2026-june-12-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
-  },
-  {
-   "week": "2026-06-12",
    "section": "Representation application",
    "case": "R-7687",
    "text": "June 9, 2026 Cal Northern Railroad BRS 4 – Signal Department Employees Gross / Shorter",
@@ -841,14 +881,14 @@
    "rail": true
   },
   {
-   "week": "2026-06-05",
-   "section": "Representation application",
-   "case": "CR-7277",
-   "text": "June 1, 2026 American Airlines TWU / IAM Association 3 – Mechanics and Related Employees Hennessey / Butler",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-june-1-2026-june-5-2026/",
-   "ticker": "AAL",
-   "carrier": "American Airlines",
-   "rail": false
+   "week": "2026-06-12",
+   "section": "Election underway",
+   "case": "R-7684",
+   "text": "(CR-7272) January 26, 2026 Northern Ohio and Western Railway BLET 2 – Operating / Non-Operating Employees June 16, 2026",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-june-8-2026-june-12-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
   }
  ],
  "determinations": [
@@ -1373,7 +1413,7 @@
    "rail": true
   }
  ],
- "generated": "2026-12-07T02:24:07+00:00",
+ "generated": "2026-12-07T23:50:46+00:00",
  "sources": {
   "weekly": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/",
   "determinations": "https://nmb.gov/NMB_Application/index.php/agency-determinations/"
