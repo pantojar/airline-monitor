@@ -236,7 +236,7 @@ window.dash = (function () {
   body.am-printing-brief #dash-root .am > *:not(#brief){display:none !important}
   body.am-printing-brief #dash-root #brief{display:block;font-family:var(--font-anthropic-sans);color:#000;font-size:10.5pt;line-height:1.4}
   /* anything else: the tab on screen, without the controls */
-  body:not(.am-printing-brief) #dash-root :is(.am-tabs,.am-mnav,.am-mscrim,.am-bar,.am-csvrow,.am-csv,#brief-btn,.am-install,.am-more,.am-fold-btn,.am-swipe,.am-showall){display:none !important}
+  body:not(.am-printing-brief) #dash-root :is(.am-tabs,.am-mnav,.am-mscrim,.am-bar,.am-csvrow,.am-csv,#brief-btn,.am-install,.am-more,.am-fold-btn,.am-swipe,.am-showall,.am-copylink,.am-lookswitch){display:none !important}
   body:not(.am-printing-brief) #dash-root .am-foot.am-fold{display:block !important}
   body:not(.am-printing-brief) #dash-root .am-note.am-clamp{display:block !important;-webkit-line-clamp:none !important;overflow:visible !important}
   body:not(.am-printing-brief) #dash-root .am-tbl-box{max-height:none !important;overflow:visible !important}
@@ -4365,6 +4365,16 @@ dash.calc('dotpeer', {
   });
 
 
+  // ---------- a link ending in #peers opens at the top of the page ----------
+  // The browser jumps to the element whose id matches the address, so a plain "#peers" link (the only tab whose
+  // section is visible while the page loads) scrolled the header away and slid the filters under the tab bar.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var id = location.hash.slice(1).split('?')[0], sec = id && document.getElementById(id);
+      if (sec && sec.classList.contains('am-page') && window.scrollY > 0 && Math.abs(sec.getBoundingClientRect().top) < 2) window.scrollTo(0, 0);
+    }, 0);
+  });
+
   // ---------- long card intros and definition lists (folded on phones; untouched on desktop) ----------
   function enhance() {
     root.querySelectorAll('.am-card .am-note').forEach(function (n) {
@@ -4695,6 +4705,15 @@ html.am-v2 #dash-root ol.am-foot.am-fold.am-open{padding-left:2.4rem}
 /* footer */
 html.am-v2 #dash-root .am-credit{border-top-color:var(--v2-line)}
 #dash-root .am-lookswitch{display:inline-block;margin-top:6px}
+
+/* printing a tab: the same density as the classic design, so wide tables still fit the page, and no screen shading */
+@media print{
+  html.am-v2 #dash-root table.am-t{font-size:12px}
+  html.am-v2 #dash-root .am-t :is(th,td),html.am-v2 #dash-root .am-t thead th:first-child{padding:6px 8px 5px}
+  html.am-v2 #dash-root :is(.am-card,.am-head,.am-tabs){box-shadow:none}
+  html.am-v2 #dash-root .am-head{clip-path:none}
+  html.am-v2 #dash-root .am-titlerow{padding-right:0}
+}
 
 /* phones */
 @media (max-width:700px){
