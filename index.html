@@ -998,10 +998,12 @@ window.dash = (function () {
     </div>
 
     <div class="am-card" id="cal-card">
-      <h2>Contract calendar</h2>
-      <p class="am-note">Each dot is a represented group at its amendable date, sized by headcount and colored by status. The line marks today. Groups to its left are open for negotiation. Follows the filters above.</p>
+      <h2 id="cal-h">Contract status board</h2>
+      <p class="am-note" id="cal-note"></p>
+      <div class="am-bar" id="bd-cols" hidden></div>
       <div class="am-legend" id="cal-legend"></div>
       <div class="am-wrap am-chart" id="cal-chart" data-source="labor_groups"></div>
+      <p class="am-note" id="cal-undated" hidden></p>
     </div>
 
     <div class="am-card" id="nmb-card">
@@ -2930,45 +2932,186 @@ dash.calc('dotpeer', {
     return a.length === 4 ? a : a.length === 7 ? d3.utcFormat('%b %Y')(new Date(a + '-15T00:00:00Z')) : d3.utcFormat('%b %-d, %Y')(new Date(a + 'T00:00:00Z'));
   };
 
-  function calendar(box, rows) {
-    clearSvg(box);
-    const data = rows.filter((r) => amDate(r));
-    if (!data.length) return;
-    const carriers = [...new Set(data.map((r) => r.carrier))];
-    const W = Math.max(320, box.clientWidth), band = 30, H = carriers.length * band + 30;
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('display', 'block');
-    const lab = Math.max(...carriers.map((c) => textW(svg, c))) + 12;
-    const now = new Date();
-    const ext = d3.extent([...data.map(amDate), now]);
-    const x = d3.scaleUtc([d3.utcYear.floor(ext[0]), d3.utcYear.ceil(ext[1])], [lab + 8, W - 12]);
-    const y = d3.scaleBand(carriers, [4, H - 24]).paddingInner(0.2);
-    const r = d3.scaleSqrt([0, d3.max(data, (d) => d.employees || 0) || 1], [3, 13]);
-    // year labels need ~40px each; on a narrow screen label every 2nd or 3rd year (gridlines stay yearly)
-    const yTicks = x.ticks(d3.utcYear.every(1)), yStep = yTicks.length > 1 ? Math.ceil(40 / (x(yTicks[1]) - x(yTicks[0]))) : 1;
-    yTicks.forEach((t, i) => {
-      svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-grid)');
-      if (i % yStep === 0) svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(t));
-    });
+  // ---------- contract status board (no filter) and contract timeline (a carrier or employee group chosen) ----------
+  const bdMonth = (a) => (!a ? '' : a.length === 4 ? a : d3.utcFormat('%b %Y')(new Date((a.length === 7 ? a + '-15' : a) + 'T00:00:00Z')));
+  const QUIET = new Set(['Contract in effect', 'Not stated', 'See 10-K text']);
+  const bdWhen = (r) => {
+    if (r.status === 'Ratified' && r.status_date) return 'ratified ' + bdMonth(r.status_date.slice(0, 7));
+    if (!r.amendable) return r.amendable_text && r.amendable_text.length < 30 ? r.amendable_text : 'no amendable date stated';
+    if (r.open) return r.amendable.length === 4 ? 'amendable ' + r.amendable + ', open' : 'open since ' + bdMonth(r.amendable);
+    return 'amendable ' + bdMonth(r.amendable);
+  };
+  const GENERIC = /^(pilots|flight attendants|inflight|dispatchers|mechanics|fleet service|passenger service)$/i;
+  // short status labels for the board, so a label and its date fit on one line
+  const SHORT = { 'Contract rejected': 'TA rejected', 'Strike vote': 'Strike vote', 'Seeking release': 'Release request', 'In mediation': 'Mediation', 'Picketing': 'Picketing',
+    'In negotiations': 'Negotiating', 'Past amendable date': 'Open', 'Tentative agreement': 'TA', 'Ratified': 'Ratified', 'Amendable within a year': 'Amendable soon' };
+  // shorter group names for the board (the full name is in the tooltip and the table)
+  const bdName = (g) => g.replace(/\s*\(formerly known as [^)]*\)/i, '').replace(/Technical Operations/g, 'Tech Ops').replace(/Maintenance/g, 'Maint.')
+    .replace(/Instructors/g, 'Instr.').replace(/Superintendents/g, 'Supts.').replace(/Representatives/g, 'Reps').replace(/Customer Service Agents, Customer Reps, and Source of Support Reps/, 'Customer Service Agents & Reps')
+    .replace(/ (and|&) [Rr]elated( Employees| classifications)?$/, ' & related').replace(/Flight Simulator/g, 'Simulator');
+  const bdShortWhen = (r) => {
+    if (r.status === 'Ratified') return r.status_date ? bdMonth(r.status_date.slice(0, 7)) : '';
+    if (!r.amendable) return '';
+    if (r.open) return 'since ' + (r.amendable.length === 4 ? String(+r.amendable + 1) : bdMonth(r.amendable));
+    return r.status === 'Amendable within a year' ? bdMonth(r.amendable) : 'amend. ' + bdMonth(r.amendable);
+  };
+  let bdCol = 'Mechanics & related';
+  // show a group's row in the table below and flash it
+  function jumpTo(r) {
+    const lt = document.getElementById('labor-table'), key = [r.ticker, r.unit || '', r.group].join(',');
+    const sa = root.querySelector('.am-showall');
+    if (sa && !sa.hidden && !lt.classList.contains('am-all')) sa.click();
+    const tr = [...lt.tBodies[0].rows].find((t) => t.dataset.key === key); if (!tr) return;
+    tr.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    tr.classList.remove('am-flash'); void tr.offsetWidth; tr.classList.add('am-flash');
+    setTimeout(() => tr.classList.remove('am-flash'), 2600);
+  }
+  function groupTip(tp, d, x, y) {
+    tp.show(x, y, d.carrier + ' · ' + d.group, [
+      { name: 'Union', value: (d.union || '—').slice(0, 48) }, { name: 'Employees', value: d.employees ? d3.format(',')(d.employees) : '—' },
+      { name: 'Amendable', value: amText(d) }, { color: lcat(d.status)[1], name: 'Status', value: d.status + (d.status_date ? ' · ' + bdMonth(d.status_date.slice(0, 7)) : '') }]);
+  }
+  function carrierOrder(rows) {
+    const cr = dash.data('carriers'), tick = cr.status === 'ok' ? cr.data.map((c) => c.ticker) : [];
+    const emp = d3.rollup(rows, (v) => d3.sum(v, (r) => r.employees || 0), (r) => r.carrier), tk = new Map(rows.map((r) => [r.carrier, r.ticker]));
+    const ti = (t) => (tick.indexOf(t) < 0 ? 99 : tick.indexOf(t));
+    return [...emp.keys()].sort((a, b) => ti(tk.get(a)) - ti(tk.get(b)) || emp.get(b) - emp.get(a) || a.localeCompare(b));
+  }
+  function board(box, rows) {
+    const phone = window.matchMedia('(max-width:700px)').matches;
+    const cols = LGROUPS.filter((g) => rows.some((r) => lgrp(r) === g));
+    if (!cols.includes(bdCol)) bdCol = cols[0];
+    const chips = document.getElementById('bd-cols');
+    chips.hidden = !phone;
+    chips.replaceChildren(...(phone ? cols : []).map((g) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'am-chip'; b.textContent = g; b.setAttribute('aria-pressed', String(g === bdCol));
+      b.addEventListener('click', () => { bdCol = g; dash.setParams({}); }); return b;
+    }));
+    const on = chips.querySelector('[aria-pressed=true]');
+    if (on) requestAnimationFrame(() => { chips.scrollLeft = Math.max(0, on.offsetLeft - chips.offsetLeft - 16); });  // the chosen group in view
+    const show = phone ? [bdCol] : cols;
+    const cell = new Map(d3.groups(rows, (r) => r.carrier + '|' + lgrp(r)));
+    const carriers = carrierOrder(rows).filter((c) => show.some((g) => cell.has(c + '|' + g)));
+    const wrap = document.createElement('div'); wrap.className = 'am-tbl-box am-board-box';
+    const t = document.createElement('table'); t.className = 'am-t am-board';
+    const hr = document.createElement('tr');
+    ['Carrier', ...show].forEach((h, i) => { const th = document.createElement('th'); th.className = 'l'; th.textContent = h; hr.append(th); });
+    t.createTHead().append(hr);
+    const tb = t.createTBody();
     carriers.forEach((c) => {
-      svg.append('text').attr('x', lab).attr('y', y(c) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(c);
-      svg.append('line').attr('x1', lab + 8).attr('x2', W - 12).attr('y1', y(c) + y.bandwidth() / 2).attr('y2', y(c) + y.bandwidth() / 2).attr('stroke', 'var(--cds-chart-grid)');
-    });
-    svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', 0).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', x(now) + 4).attr('y', 10).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Today');
-    const tp = tip(box);
-    const byRow = d3.group(data, (d) => d.carrier);
-    for (const [c, ds] of byRow) {
-      ds.sort((a, b) => (b.employees || 0) - (a.employees || 0)).forEach((d, i) => {
-        const cy = y(c) + y.bandwidth() / 2 + ((i % 3) - 1) * 4;
-        svg.append('circle').attr('cx', x(amDate(d))).attr('cy', cy).attr('r', r(d.employees || 0)).attr('fill', lcat(d.status)[1]).attr('fill-opacity', 0.75)
-          .attr('stroke', 'var(--color-panel)').attr('stroke-width', 1)
-          .on('pointermove', (ev) => { const sc = box.clientWidth / W; const [mx, my] = d3.pointer(ev, svg.node());
-            tp.show(mx * sc, my * sc, d.carrier + ' · ' + d.group, [
-              { name: 'Union', value: (d.union || '—').slice(0, 48) }, { name: 'Employees', value: d.employees ? d3.format(',')(d.employees) : '—' },
-              { name: 'Amendable', value: amText(d) }, { color: lcat(d.status)[1], name: 'Status', value: d.status + (d.status_date ? ' · ' + d.status_date.slice(0, 7) : '') }]); })
-          .on('pointerleave', () => tp.hide());
+      const tr = document.createElement('tr'); const n = document.createElement('td'); n.className = 'l bd-car'; n.textContent = c; tr.append(n);
+      show.forEach((g) => {
+        const tdc = document.createElement('td'); tdc.className = 'l bd-cell';
+        const list = (cell.get(c + '|' + g) || []).slice().sort((a, b) => (b.employees || 0) - (a.employees || 0));
+        list.forEach((r) => {
+          const e = document.createElement('div'); e.className = 'bd-e'; e.tabIndex = 0; e.setAttribute('role', 'button');
+          e.title = r.group + (r.union ? ' (' + r.union.replace(/\s*\(“?[^)]*\)\s*$/, '') + ')' : '') + (r.employees ? ', ' + d3.format(',')(r.employees) + ' employees' : '') + '. Click to see it in the table.';
+          if (list.length > 1 || !GENERIC.test(r.group)) { const nm = document.createElement('div'); nm.className = 'bd-g'; nm.textContent = bdName(r.group); e.append(nm); }
+          const line = document.createElement('div'); line.className = 'bd-l';
+          if (QUIET.has(r.status)) {
+            const q = document.createElement('span'); q.className = 'bd-d';
+            q.textContent = r.status === 'Contract in effect' ? (r.amendable ? 'Amendable ' + bdMonth(r.amendable) : 'In effect') : 'Not stated';
+            line.append(q);
+          } else {
+            const st = document.createElement('span'); st.className = 'am-pill'; st.style.color = lcat(r.status)[1]; st.textContent = SHORT[r.status] || r.status;
+            const w = document.createElement('span'); w.className = 'bd-d'; w.textContent = bdShortWhen(r);
+            line.append(st, w);
+          }
+          e.append(line);
+          e.addEventListener('click', () => jumpTo(r));
+          e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jumpTo(r); } });
+          tdc.append(e);
+        });
+        tr.append(tdc);
       });
+      tb.append(tr);
+    });
+    wrap.append(t); box.append(wrap);
+  }
+  const fitText = (svg, t, w) => { if (textW(svg, t) <= w) return t; let s = t; while (s.length > 4 && textW(svg, s + '…') > w) s = s.slice(0, -1); return s.trimEnd() + '…'; };
+  function timeline(box, rows) {
+    const dated = rows.filter((r) => (r.status === 'Ratified' && r.status_date) || amDate(r));
+    const now = new Date(), yr = 365.25 * 864e5;
+    const kind = (r) => (r.status === 'Ratified' && r.status_date ? 'rat' : r.open ? 'open' : 'next');
+    // a year alone counts as open from January 1 of the next year (as in the table), so plot it at that year's end
+    const keyDate = (r) => (kind(r) === 'rat' ? new Date(r.status_date.slice(0, 7) + '-15T00:00:00Z') : r.amendable && r.amendable.length === 4 ? new Date(r.amendable + '-12-31T00:00:00Z') : amDate(r));
+    const rank = { open: 0, next: 1, rat: 2 };
+    dated.sort((a, b) => rank[kind(a)] - rank[kind(b)] || (kind(a) === 'rat' ? keyDate(b) - keyDate(a) : keyDate(a) - keyDate(b)) || (b.employees || 0) - (a.employees || 0));
+    if (!dated.length) { const e = document.createElement('div'); e.className = 'am-fail am-empty'; e.textContent = 'No dated contracts in this selection.'; box.append(e); return; }
+    const P = dash.params(), oneCarrier = (P.lcarrier || 'All') !== 'All';
+    const label = (r) => (oneCarrier ? r.group : r.carrier + ' · ' + r.group);
+    const W = Math.max(300, box.clientWidth), stacked = W < 640;
+    const svg = d3.select(box).append('svg').attr('width', '100%').style('display', 'block');
+    const lw = stacked ? 0 : Math.min(W * 0.34, Math.max(...dated.map((r) => textW(svg, label(r)))) + 14);
+    const band = stacked ? 58 : 30, top = 18, H = top + dated.length * band + 22;
+    svg.attr('viewBox', `0 0 ${W} ${H}`);
+    const lo0 = d3.min(dated, keyDate), hi0 = d3.max(dated, keyDate);
+    const lo = d3.utcYear.floor(new Date(Math.max(Math.min(+lo0, now - 2 * yr), now - 6 * yr)));
+    const hi = d3.utcYear.ceil(new Date(Math.min(Math.max(+hi0, +now + 2 * yr), +now + 5 * yr)));
+    const x = d3.scaleUtc([lo, hi], [lw + 6, W - 10]);
+    const cx = (d) => x(new Date(Math.max(+lo, Math.min(+hi, +d))));
+    const yTicks = x.ticks(d3.utcYear.every(1)), step = yTicks.length > 1 ? Math.ceil(36 / (x(yTicks[1]) - x(yTicks[0]))) : 1;
+    yTicks.forEach((tk, i) => {
+      svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', top - 4).attr('y2', H - 20).attr('stroke', 'var(--cds-chart-grid)');
+      if (i % step === 0) svg.append('text').attr('x', x(tk)).attr('y', H - 5).attr('text-anchor', x(tk) > W - 24 ? 'end' : 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(tk));
+    });
+    svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', top - 6).attr('y2', H - 20).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', x(now)).attr('y', 11).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Today');
+    const tp = tip(box), sc = () => box.clientWidth / W;
+    dated.forEach((r, i) => {
+      const y0 = top + i * band, ty = stacked ? y0 + 46 : y0 + band / 2, col = lcat(r.status)[1], k = kind(r), d = keyDate(r);
+      const g = svg.append('g').attr('class', 'tl-row').style('cursor', 'pointer');
+      g.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', band).attr('fill', 'transparent');
+      if (i) g.append('line').attr('x1', 0).attr('x2', W).attr('y1', y0).attr('y2', y0).attr('stroke', 'var(--cds-chart-grid)').attr('stroke-opacity', 0.6);
+      const lab = label(r);
+      g.append('text').attr('x', stacked ? 0 : lw - 4).attr('y', stacked ? y0 + 14 : ty + 4).attr('text-anchor', stacked ? 'start' : 'end').attr('fill', 'var(--color-fg)')
+        .style('font-size', 'var(--cds-font-size-caption)').style('font-weight', r.open && k !== 'rat' ? 600 : 400)
+        .text(fitText(svg, lab, stacked ? W - 4 : lw - 8));
+      let note, nx, anchor = 'start';
+      if (k === 'open') {
+        const x0 = cx(d);
+        g.append('rect').attr('x', x0).attr('y', ty - 5).attr('width', Math.max(2, x(now) - x0)).attr('height', 10).attr('rx', 2).attr('fill', col).attr('fill-opacity', 0.85);
+        if (d < lo) g.append('text').attr('x', x0 + 2).attr('y', ty + 4).attr('fill', 'var(--color-panel)').style('font-size', '11px').text('◀');
+        note = r.status + ' · ' + bdWhen(r); nx = x(now) + 6;
+      } else {
+        g.append('circle').attr('cx', cx(d)).attr('cy', ty).attr('r', 5.5).attr('fill', col).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+        note = k === 'rat' ? 'Ratified ' + bdMonth(r.status_date.slice(0, 7)) : (QUIET.has(r.status) ? '' : r.status + ' · ') + bdWhen(r);
+        nx = cx(d) + 9;
+      }
+      // phones: the note gets its own line under the name; wide screens: beside the mark, or before it near the right edge
+      let ny = ty + 4;
+      if (stacked) { nx = 0; ny = y0 + 30; note = fitText(svg, note, W - 4); }
+      else if (nx + textW(svg, note) > W - 4) { anchor = 'end'; nx = cx(d) - 9; }
+      g.append('text').attr('x', nx).attr('y', ny).attr('text-anchor', anchor).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(note);
+      g.on('pointermove', (ev) => { const [mx, my] = d3.pointer(ev, svg.node()); groupTip(tp, r, mx * sc(), my * sc()); })
+        .on('pointerleave', () => tp.hide()).on('click', () => jumpTo(r));
+    });
+  }
+  function contractCard(rows, P) {
+    const box = document.getElementById('cal-chart'), filtered = (P.lcarrier || 'All') !== 'All' || (P.lgroup || 'All') !== 'All';
+    clearSvg(box); box.querySelectorAll(':scope > .am-board-box, :scope > .am-swipe').forEach((n) => n.remove());
+    const card = document.getElementById('cal-card'), png = card.querySelector('.am-pngrow');
+    const und = document.getElementById('cal-undated');
+    if (!filtered) {
+      document.getElementById('cal-h').textContent = 'Contract status board';
+      document.getElementById('cal-note').textContent = 'Every represented group, by carrier and employee group: its confirmed status and when its contract became or becomes amendable. Click a group to see it, with its sources, in the table above. Pick a carrier or employee group above to see a timeline instead.';
+      document.getElementById('cal-legend').replaceChildren();
+      if (png) png.hidden = true; und.hidden = true;
+      board(box, rows);
+      return;
     }
+    document.getElementById('bd-cols').hidden = true;
+    if (png) png.hidden = false;
+    const what = [(P.lgroup || 'All') !== 'All' ? P.lgroup : '', (P.lcarrier || 'All') !== 'All' ? P.lcarrier : ''].filter(Boolean).join(', ');
+    document.getElementById('cal-h').textContent = 'Contract timeline: ' + what;
+    document.getElementById('cal-note').textContent = 'One row per represented group. A bar runs from the amendable date to today for a contract that is open; a dot marks an upcoming amendable date, or a ratification. Hover for details; click a row to see it in the table above. Clear the filters to return to the status board.';
+    const present = [...new Set(rows.map((r) => lcat(r.status)[0]))];
+    const cats = [...new Map(Object.values(LCAT).map((v) => [v[0], v[1]]))].filter(([n]) => present.includes(n));
+    document.getElementById('cal-legend').replaceChildren(...cats.map(([n, c]) => { const sp = document.createElement('span'); const w = document.createElement('i'); w.className = 'am-sw'; w.style.background = c; w.style.borderRadius = '50%'; sp.append(w, document.createTextNode(n)); return sp; }));
+    timeline(box, rows);
+    const undated = rows.filter((r) => !(r.status === 'Ratified' && r.status_date) && !amDate(r));
+    und.hidden = !undated.length;
+    und.textContent = undated.length ? 'No amendable date stated: ' + undated.map((r) => ((P.lcarrier || 'All') !== 'All' ? '' : r.carrier + ' ') + r.group + ' (' + r.status + ')').join('; ') + '.' : '';
   }
 
   // ---------- main draw ----------
@@ -3503,10 +3646,8 @@ dash.calc('dotpeer', {
       document.getElementById('lt-hot').textContent = d3.format(',')(base.filter((r) => ['In mediation', 'Seeking release', 'Strike vote', 'Picketing', 'Contract rejected'].includes(r.status) && recent(r)).length);
       document.getElementById('labor-note').title = '';
       document.getElementById('lt-rat').textContent = d3.format(',')(base.filter((r) => r.status === 'Ratified' && recent(r)).length);
-      // legend and calendar
-      const cats = [...new Map(Object.values(LCAT).map((v) => [v[0], v[1]]))];
-      document.getElementById('cal-legend').replaceChildren(...cats.map(([n, c]) => { const sp = document.createElement('span'); const w = document.createElement('i'); w.className = 'am-sw'; w.style.background = c; w.style.borderRadius = '50%'; sp.append(w, document.createTextNode(n)); return sp; }));
-      calendar(document.getElementById('cal-chart'), rows.filter((r) => !r.prose));
+      // contract status board, or a timeline when a carrier or employee group is chosen
+      contractCard(rows, P);
       // table
       const ord = (r) => (r.open && r.status !== 'Ratified' ? 0 : r.prose ? 2 : 1);
       const dflt = (a, b) => ord(a) - ord(b) || String(a.amendable || '9999').localeCompare(String(b.amendable || '9999')) || (b.employees || 0) - (a.employees || 0);
@@ -4699,6 +4840,24 @@ html.am-v2 #dash-root .am-pill[style*="--c5)"]{color:color-mix(in srgb,var(--c5)
 html.am-v2 #dash-root .am-pill[style*="--c6)"]{color:color-mix(in srgb,var(--c6) 80%,var(--v2-fg)) !important}
 html.am-v2 #dash-root .am-pill.am-pill-u{border:1px dashed currentColor;background:none;padding:2px 7px 1px;font-weight:600;opacity:1}
 
+/* Bargaining: contract status board (carriers x employee groups) and the flash on a table row it points to */
+html.am-v2 #dash-root .am-board-box{max-height:min(48rem,calc(100vh - 120px))}
+html.am-v2 #dash-root table.am-board{table-layout:fixed;min-width:60rem}
+html.am-v2 #dash-root .am-board th{white-space:normal;vertical-align:bottom;line-height:1.25}
+html.am-v2 #dash-root .am-board th:first-child{width:9.5rem}
+html.am-v2 #dash-root .am-board td{vertical-align:top;white-space:normal;padding:8px 9px 4px}
+html.am-v2 #dash-root .am-board .bd-car{font-weight:600;padding-top:11px}
+html.am-v2 #dash-root .am-board tbody tr:hover td{background:none}
+html.am-v2 #dash-root .bd-e{margin:0 -5px 3px;padding:3px 5px 4px;border-radius:6px;cursor:pointer;line-height:1.3}
+html.am-v2 #dash-root .bd-e:hover,html.am-v2 #dash-root .bd-e:focus-visible{background:var(--v2-low)}
+html.am-v2 #dash-root .bd-g{font-size:12.5px;font-weight:600;color:var(--v2-fg);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.am-v2 #dash-root .bd-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+html.am-v2 #dash-root .bd-e .am-pill{font-size:12px;padding:2px 6px 1px;line-height:1.3}
+html.am-v2 #dash-root .bd-d{font-size:12.5px;color:var(--v2-muted);white-space:nowrap}
+html.am-v2 #dash-root #cal-chart .tl-row:hover rect:first-child{fill:var(--v2-low)}
+html.am-v2 #dash-root .am-t tbody tr.am-flash td{animation:am-flash 2.4s ease-out}
+@keyframes am-flash{0%,45%{background-color:color-mix(in srgb,var(--v2-primary) 16%,var(--v2-card))}100%{background-color:transparent}}
+
 /* news */
 html.am-v2 #dash-root .am-item h3{font-family:var(--v2-head-font);font-weight:700;font-size:16.5px;letter-spacing:-.1px}
 html.am-v2 #dash-root .am-kind{background:var(--v2-low);color:var(--v2-muted);border-radius:4px;padding:2px 8px 1px}
@@ -4748,6 +4907,10 @@ html.am-v2 #dash-root .am-credit{border-top-color:var(--v2-line)}
   html.am-v2 #dash-root .am-tbl-box{border-radius:6px}
   html.am-v2 #dash-root .am-tbl-box:has(#labor-table){border:0;border-top:1px solid var(--v2-line);border-radius:0}  /* bargaining groups are cards here, not a table */
   html.am-v2 #dash-root .am-fold-btn{margin-top:12px}
+  html.am-v2 #dash-root table.am-board{min-width:0}
+  html.am-v2 #dash-root .am-board th:first-child{width:8.5rem}
+  html.am-v2 #dash-root #bd-cols{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}
+  html.am-v2 #dash-root #bd-cols .am-chip{flex:none}
 }
 </style>
 <script>
