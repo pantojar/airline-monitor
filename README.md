@@ -31,7 +31,7 @@ A calmer design can be switched on without changing what anyone else sees. It ha
 
 - **Turn it on** in a browser by opening the site with `?look=new` (e.g. `https://pantojar.github.io/airline-monitor/?look=new`), or click **Preview the new design** in the footer. That browser remembers the choice. On an iPhone, the home-screen app keeps its own setting, so use the footer link inside the app.
 - **Turn it off** with `?look=classic` or **Back to the classic design** in the footer.
-- **Undo it entirely:** the git tag `pre-redesign` marks the site as it was before. Or delete the `DESIGN SWITCH` block in `<head>` and the `NEW DESIGN` block at the end of `index.html`. Nothing else depends on them.
+- **Undo it entirely:** the branch `pre-redesign` holds the site exactly as it was before (restore `index.html` from it). Or delete the `DESIGN SWITCH` block in `<head>` and the `NEW DESIGN` block at the end of `index.html`. Nothing else depends on them.
 - **Make it the default:** in the `DESIGN SWITCH` block, treat "no choice yet" as `new`.
 
 The typefaces (Libre Franklin, Source Sans 3, Source Code Pro; SIL Open Font License) are served from `vendor/fonts/`, so the new design doesn't depend on Google Fonts and works offline in the app.
