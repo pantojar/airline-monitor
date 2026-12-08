@@ -25,6 +25,17 @@ If a carrier or feed fails to download, the previous data is kept and the failur
 
 To run it on demand, open the **Actions** tab, choose **Refresh data**, then **Run workflow**. Tick *Also refresh DOT Form 41 data now* to pull DOT data outside the weekly cycle (BTS publishes quarterly financials about 75 days after quarter end).
 
+## New design (preview)
+
+A calmer design can be switched on without changing what anyone else sees. It has a white header, underlined tabs, white cards, new typefaces, column presets on the carrier comparison, pinned Ticker and Carrier columns, definitions folded away, five small charts across, and tinted status badges.
+
+- **Turn it on** in a browser by opening the site with `?look=new` (e.g. `https://pantojar.github.io/airline-monitor/?look=new`), or click **Preview the new design** in the footer. That browser remembers the choice. On an iPhone, the home-screen app keeps its own setting, so use the footer link inside the app.
+- **Turn it off** with `?look=classic` or **Back to the classic design** in the footer.
+- **Undo it entirely:** the git tag `pre-redesign` marks the site as it was before. Or delete the `DESIGN SWITCH` block in `<head>` and the `NEW DESIGN` block at the end of `index.html`. Nothing else depends on them.
+- **Make it the default:** in the `DESIGN SWITCH` block, treat "no choice yet" as `new`.
+
+The typefaces (Libre Franklin, Source Sans 3, Source Code Pro; SIL Open Font License) are served from `vendor/fonts/`, so the new design doesn't depend on Google Fonts and works offline in the app.
+
 ## On a phone, and as an app
 
 On screens under 700px wide the page switches to a phone layout: a **Menu** button in place of the tab row, two small charts across instead of one, card intros shortened to two lines (tap **More**), definitions folded away, bargaining groups as cards, and bigger buttons. All of it lives in the block marked `PHONE LAYOUT AND APP` at the end of `index.html`; the desktop layout doesn't use any of it.

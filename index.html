@@ -31,6 +31,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- DESIGN SWITCH. Opening the site with ?look=new turns on the new design in that browser; ?look=classic turns it off.
+     The choice is remembered, and the ?look= part is then dropped from the address so shared links don't carry it.
+     The new design itself is the NEW DESIGN block at the end of this file. To drop it entirely, delete that block and this one. -->
+<script>
+(function () {
+  var m = /[?&]look=(new|classic)(?=&|$)/.exec(location.search), look = m ? m[1] : null;
+  try { if (look) localStorage.setItem('am-look', look); else look = localStorage.getItem('am-look'); } catch (e) {}
+  if (look === 'new') {
+    document.documentElement.classList.add('am-v2');
+    var tc = document.querySelector('meta[name=theme-color]');
+    if (tc) tc.content = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '#031427' : '#ffffff';
+  }
+  if (m) try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])look=(new|classic)(&|$)/, function (_, a, b, c) { return c ? a : ''; }) + location.hash); } catch (e) {}
+})();
+</script>
 <style>
 :root{
  /* Airfield signage: yellow-on-black says "you are here", black-on-yellow says "you can go here".
@@ -65,7 +80,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="vendor/d3.min.js"></script>
 <script>
 window.dash = (function () {
-  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null };
+  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null, pcols: 'overview' };
   var params = Object.assign({}, DEFAULTS, paramsFromLink()), calcs = {}, order = [], res = null, fns = [];
   var DATA = null, state = 'loading';
   function compute() {
@@ -4506,6 +4521,271 @@ dash.calc('dotpeer', {
       prompt.prompt(); prompt.userChoice.then(function () { dismiss(box); });
     });
   });
+})();
+</script>
+
+<!-- ===================== NEW DESIGN =====================
+     The calmer look: white header and underlined tabs, white cards on a pale background, Libre Franklin headings,
+     Source Sans 3 text and Source Code Pro tickers (served from vendor/fonts), column presets and pinned columns
+     on the comparison tables, definitions folded away on every screen size, five small charts across, and
+     tinted status badges. Every rule below starts with html.am-v2, so it does nothing unless the design switch
+     at the top of the file is on (?look=new). The one exception is the small switch link added to the footer.
+     To make the new design permanent: have the switch default to "new". To remove it: delete this block and the
+     DESIGN SWITCH block in <head> (the pcols default in DEFAULTS and vendor/fonts can stay or go). -->
+<style>
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/libre-franklin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:700 900;font-display:swap;src:url(vendor/fonts/libre-franklin-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:500 600;font-display:swap;src:url(vendor/fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700 900;font-display:swap;src:url(vendor/fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Code Pro";font-style:normal;font-weight:400 500;font-display:swap;src:url(vendor/fonts/source-code-pro-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Code Pro";font-style:normal;font-weight:600 900;font-display:swap;src:url(vendor/fonts/source-code-pro-latin-600-normal.woff2) format("woff2")}
+
+html.am-v2{
+ /* palette (light) */
+ --v2-primary:#001656;--v2-on-primary:#ffffff;--v2-title:#001656;
+ --v2-bg:#f8f9ff;--v2-card:#ffffff;--v2-low:#eff4ff;--v2-low2:#e5eeff;
+ --v2-fg:#0b1c30;--v2-muted:#444651;--v2-line:#c5c5d3;--v2-hair:#e1e1ef;
+ --v2-shadow:0 1px 3px rgba(11,28,48,.05);--v2-pinshadow:rgba(11,28,48,.14);
+ --v2-head-font:"Libre Franklin","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+ --v2-mono:"Source Code Pro",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ /* the site's own tokens, pointed at the new palette */
+ --font-anthropic-sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+ --color-bg:var(--v2-bg);--color-panel:var(--v2-card);--color-fg:var(--v2-fg);--color-fg-muted:var(--v2-muted);--color-border-line:var(--v2-hair);
+ --color-ok:#166534;--color-warn:#904d00;--color-bad:#ba1a1a;
+ --cds-radius:12px;--cds-chart-grid:#e3e6f0;--cds-chart-axis:#a3a6b4;--cds-chart-reference:#757682;--cds-chart-muted:#c5c5d3;
+ --cds-surface-popover:#ffffff;--cds-border:var(--v2-line);--cds-text-secondary:var(--v2-muted);
+ --sign-navy:var(--v2-primary);--sign-on-navy:var(--v2-on-primary);--sign-light:var(--v2-low);--sign-hover:var(--v2-low2);--sign-on-light:var(--v2-primary);--rule:var(--v2-primary);
+}
+@media (prefers-color-scheme:dark){html.am-v2{
+ --v2-primary:#b7c4ff;--v2-on-primary:#0d2878;--v2-title:#d3e4fe;
+ --v2-bg:#031427;--v2-card:#0b1c30;--v2-low:#102034;--v2-low2:#1b2b3f;
+ --v2-fg:#d3e4fe;--v2-muted:#a9b4c8;--v2-line:#2f3f55;--v2-hair:#22324a;
+ --v2-shadow:none;--v2-pinshadow:rgba(0,0,0,.45);
+ --color-ok:#6fd49a;--color-warn:#ffb77d;--color-bad:#ffb4ab;
+ --cds-chart-grid:#22324a;--cds-chart-axis:#4a5a70;--cds-chart-reference:#8f9aae;--cds-chart-muted:#3a4a60;
+ --cds-surface-popover:#1b2b3f;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);
+}}
+
+html.am-v2 #dash-root .am{font-size:15px}
+html.am-v2 #dash-root :focus-visible{outline-color:var(--v2-primary)}
+
+/* header: a white band with the logo, the name and the update time; Copy link at the right */
+html.am-v2 #dash-root .am-head{position:relative;padding:22px 0 8px;background:var(--v2-card);box-shadow:0 0 0 100vmax var(--v2-card);clip-path:inset(0 -100vmax)}
+html.am-v2 #dash-root .am-titlerow{gap:14px}
+html.am-v2 #dash-root .am-logo{width:52px;height:52px}
+html.am-v2 #dash-root .am-head h1,html.am-v2 #dash-root .am-home:hover h1{background:none;box-shadow:none;border-radius:0;padding:0;color:var(--v2-title);font-family:var(--v2-head-font);font-weight:700;font-size:27px;line-height:1.15;letter-spacing:-.4px}
+html.am-v2 #dash-root .am-home:hover h1{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+html.am-v2 #dash-root .am-asof{margin:2px 0 0 66px;font-size:13px}
+html.am-v2 #dash-root .am-copylink{margin-left:66px;text-decoration:none;font-weight:600;color:var(--v2-primary)}
+html.am-v2 #dash-root .am-copylink::before,html.am-v2 #dash-root .am-csv::before{content:'';flex:none;display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:currentColor;
+  -webkit-mask:var(--v2-ico) center/contain no-repeat;mask:var(--v2-ico) center/contain no-repeat;
+  --v2-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.6 9.4a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.9.9'/%3E%3Cpath d='M9.4 6.6a3 3 0 0 0-4.2 0L2.9 8.9a3 3 0 0 0 4.2 4.2l.9-.9'/%3E%3C/svg%3E")}
+html.am-v2 #dash-root .am-csv::before{opacity:.75;--v2-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2v8M4.6 7 8 10.4 11.4 7M2.6 13.6h10.8'/%3E%3C/svg%3E")}
+html.am-v2 #dash-root .am-pngrow .am-csv::before{--v2-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Crect x='5.2' y='5.2' width='8.6' height='8.6' rx='1.6'/%3E%3Cpath d='M10.8 5.2V3.6a1.4 1.4 0 0 0-1.4-1.4H3.6a1.4 1.4 0 0 0-1.4 1.4v5.8a1.4 1.4 0 0 0 1.4 1.4h1.6'/%3E%3C/svg%3E")}
+@media (min-width:701px){
+  html.am-v2 #dash-root .am-copylink{position:absolute;right:0;top:32px;margin:0;display:inline-flex;align-items:center;padding:7px 12px 6px;border:1px solid var(--v2-line);border-radius:8px;background:var(--v2-card);color:var(--v2-fg);font-size:13px}
+  html.am-v2 #dash-root .am-copylink:hover{background:var(--v2-low)}
+  html.am-v2 #dash-root .am-copylink::before{color:var(--v2-muted)}
+  html.am-v2 #dash-root .am-titlerow{padding-right:12rem}
+}
+
+/* tabs: plain labels, the current one underlined */
+html.am-v2 #dash-root .am-tabs{gap:26px;margin:0 -16px 26px;padding:6px 16px 0;background:var(--v2-card);box-shadow:0 0 0 100vmax var(--v2-card);clip-path:inset(0 -100vmax);
+  border-bottom:1px solid var(--v2-line);border-image:linear-gradient(var(--v2-line),var(--v2-line)) 1 / 0 0 1px 0 / 0 100vmax}
+html.am-v2 #dash-root .am-tab,html.am-v2 #dash-root .am-tab:hover,html.am-v2 #dash-root .am-tab[aria-selected=true]{background:none;box-shadow:none;border-radius:0;font-family:var(--font-anthropic-sans);font-weight:600;font-size:15px;line-height:1.2;
+  padding:12px 0 10px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .12s ease-out,border-color .12s ease-out}
+html.am-v2 #dash-root .am-tab{color:var(--v2-muted)}
+html.am-v2 #dash-root .am-tab:hover{color:var(--v2-fg);border-bottom-color:var(--v2-line)}
+html.am-v2 #dash-root .am-tab[aria-selected=true]{color:var(--v2-primary);border-bottom-color:var(--v2-primary)}
+
+/* controls: rounded chips; groups of exclusive choices become one segmented control */
+html.am-v2 #dash-root .am-chip{border-radius:8px;border-color:var(--v2-line);background:var(--v2-card);color:var(--v2-fg);font-weight:600;font-size:13px;padding:6px 13px 5px}
+html.am-v2 #dash-root .am-chip:hover{background:var(--v2-low);border-color:var(--v2-line)}
+html.am-v2 #dash-root .am-chip[aria-pressed=true]{background:var(--v2-primary);color:var(--v2-on-primary);border-color:var(--v2-primary)}
+html.am-v2 #dash-root #h2h-chips .am-chip,html.am-v2 #dash-root #mk-sel .am-chip{font-family:var(--v2-mono);font-size:12.5px}
+html.am-v2 #dash-root :is(#basis-chips,#cbasis-chips,#dbasis-chips,#rel-view,#rel-per,#rel-metric,#mk-span,#mk-mode,#cpi-idx,#cpi-span,#tsa-range,#fuel-range,#nmb-scope,#pcol-chips){
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px;border:1px solid var(--v2-line);border-radius:8px;background:var(--v2-low);vertical-align:middle}
+html.am-v2 #dash-root :is(#basis-chips,#cbasis-chips,#dbasis-chips,#rel-view,#rel-per,#rel-metric,#mk-span,#mk-mode,#cpi-idx,#cpi-span,#tsa-range,#fuel-range,#nmb-scope,#pcol-chips) .am-chip{
+  margin:0;border:0;border-radius:5px;background:none;color:var(--v2-muted);padding:5px 11px 4px}
+html.am-v2 #dash-root :is(#basis-chips,#cbasis-chips,#dbasis-chips,#rel-view,#rel-per,#rel-metric,#mk-span,#mk-mode,#cpi-idx,#cpi-span,#tsa-range,#fuel-range,#nmb-scope,#pcol-chips) .am-chip:hover{color:var(--v2-fg);background:var(--v2-card)}
+html.am-v2 #dash-root :is(#basis-chips,#cbasis-chips,#dbasis-chips,#rel-view,#rel-per,#rel-metric,#mk-span,#mk-mode,#cpi-idx,#cpi-span,#tsa-range,#fuel-range,#nmb-scope,#pcol-chips) .am-chip[aria-pressed=true]{background:var(--v2-primary);color:var(--v2-on-primary)}
+html.am-v2 #dash-root .am-sel{border-radius:8px;border-color:var(--v2-line);background:var(--v2-card)}
+html.am-v2 #dash-root .am-chk{color:var(--v2-muted)}
+html.am-v2 #dash-root .am-csv{display:inline-flex;align-items:center;border-radius:8px;border-color:var(--v2-line);background:var(--v2-card);color:var(--v2-fg);font-size:13px;font-weight:600;padding:6px 12px 5px}
+html.am-v2 #dash-root .am-csv:hover{background:var(--v2-low);border-color:var(--v2-line)}
+html.am-v2 #dash-root .am-csvrow{margin:0 0 10px}
+html.am-v2 #dash-root .am-printbtn{background:var(--v2-primary);color:var(--v2-on-primary);border-color:var(--v2-primary)}
+html.am-v2 #dash-root .am-link{color:var(--v2-primary);font-weight:600}
+
+/* cards */
+html.am-v2 #dash-root .am-stack,html.am-v2 #dash-root .am-grid2{gap:24px}
+html.am-v2 #dash-root .am-card{border-color:var(--v2-line);border-radius:12px;box-shadow:var(--v2-shadow)}
+html.am-v2 #dash-root .am-card h2{font-family:var(--v2-head-font);font-weight:700;font-size:18.5px;line-height:1.3;letter-spacing:-.15px}
+html.am-v2 #dash-root :is(.fbc-h3,.am-disc h3){font-family:var(--v2-head-font);font-weight:700}
+html.am-v2 #dash-root .am-note{color:var(--v2-muted);font-size:13.5px}
+html.am-v2 #dash-root .am-stamp{background:var(--v2-low);color:var(--v2-primary);border-radius:4px;font-family:var(--font-anthropic-sans);font-size:12.5px;font-weight:600;letter-spacing:0;padding:2px 9px 2px;vertical-align:2px}
+@media (min-width:701px){html.am-v2 #dash-root .am-card{padding:24px 26px 22px}}
+
+/* tables: a rounded box, a tinted header row, hairline rows, tickers in a fixed-width face */
+html.am-v2 #dash-root .am-tbl-box{border:1px solid var(--v2-line);border-radius:8px}
+html.am-v2 #dash-root table.am-t{font-size:13.5px}
+html.am-v2 #dash-root .am-t th,html.am-v2 #dash-root .am-t thead th:first-child{background:var(--v2-low);color:var(--v2-fg);font-weight:600;font-size:13px;padding:10px 12px 8px;border-bottom:1px solid var(--v2-line)}
+html.am-v2 #dash-root .am-t th button{border-bottom:0}
+html.am-v2 #dash-root .am-t th button:hover{color:var(--v2-primary)}
+html.am-v2 #dash-root .am-t th[aria-sort]:not([aria-sort=none]),html.am-v2 #dash-root .am-t th[aria-sort]:not([aria-sort=none]) button{color:var(--v2-primary)}
+html.am-v2 #dash-root .am-t th[aria-sort] button{border-bottom:0}
+html.am-v2 #dash-root .am-t td{padding:9px 12px 8px;border-bottom:1px solid var(--v2-hair)}
+html.am-v2 #dash-root .am-t tbody tr:last-child td{border-bottom:0}
+html.am-v2 #dash-root .am-t tbody tr:hover td{background:var(--v2-low)}
+html.am-v2 #dash-root .am-t th:first-child,html.am-v2 #dash-root .am-t td:first-child{box-shadow:none}
+html.am-v2 #dash-root .am-tbl-box.am-scrolled .am-t :is(th,td):first-child{box-shadow:6px 0 8px -6px var(--v2-pinshadow)}
+html.am-v2 #dash-root :is(#peer-table,#mk-table,#car-table) tbody td:first-child,html.am-v2 #dash-root #mk-table tbody td:first-child a{font-family:var(--v2-mono);font-weight:600;font-size:13px;color:var(--v2-primary)}
+html.am-v2 #dash-root #rat-table tr.am-rgrp td{background:var(--v2-low);color:var(--v2-primary);border-bottom:1px solid var(--v2-line);font-size:12px;font-weight:700;letter-spacing:.06em;padding-top:8px;padding-bottom:6px}
+html.am-v2 #dash-root #fbc-table tr.tot td{border-top:1px solid var(--v2-line)}
+/* Ticker and Carrier both stay put while the comparison tables scroll sideways (wide screens; phones hide Carrier) */
+@media (min-width:701px){
+  html.am-v2 #dash-root :is(#peer-table,#mk-table) :is(th,td):nth-child(2){position:sticky;left:var(--am-pin2,4.2rem);z-index:2;background:var(--v2-card)}
+  html.am-v2 #dash-root :is(#peer-table,#mk-table) thead th:nth-child(2){z-index:4;background:var(--v2-low)}
+  html.am-v2 #dash-root :is(#peer-table,#mk-table) tbody tr:hover td:nth-child(2){background:var(--v2-low)}
+  html.am-v2 #dash-root .am-tbl-box.am-scrolled :is(#peer-table,#mk-table) :is(th,td):first-child{box-shadow:none}
+  html.am-v2 #dash-root .am-tbl-box.am-scrolled :is(#peer-table,#mk-table) :is(th,td):nth-child(2){box-shadow:6px 0 8px -6px var(--v2-pinshadow)}
+}
+
+/* headline figures: tinted boxes */
+html.am-v2 #dash-root .am-tiles{gap:12px;border-top:0}
+html.am-v2 #dash-root .am-tile{background:var(--v2-low);border:0;border-radius:8px;padding:14px 16px 4px}
+html.am-v2 #dash-root .am-tile .k{color:var(--v2-muted)}
+html.am-v2 #dash-root .am-tile .v{font-family:var(--v2-head-font);font-weight:700;font-size:26px;letter-spacing:-.4px}
+
+/* small multiples: five across on a wide screen, three on a narrow one */
+@media (min-width:1100px){html.am-v2 #dash-root .am-multi{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px}}
+@media (min-width:701px) and (max-width:1099px){html.am-v2 #dash-root .am-multi{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}}
+html.am-v2 #dash-root .am-sm-t b{font-family:var(--v2-head-font);font-weight:600;font-size:13px}
+html.am-v2 #dash-root .am-sw{border-radius:3px}
+html.am-v2 #dash-root .am-tip{border-radius:8px}
+
+/* status badges: tinted, in the status colour; unconfirmed signals keep their dashed outline */
+html.am-v2 #dash-root .am-pill{border:0;border-radius:4px;background:color-mix(in srgb,currentColor 14%,transparent);padding:3px 8px 2px;font-weight:700}
+/* pale status colours get a darker shade for their text, so the label stays readable on its tint */
+html.am-v2 #dash-root .am-pill[style*="chart-muted"]{color:var(--v2-muted) !important}
+html.am-v2 #dash-root .am-pill[style*="--c1)"]{color:color-mix(in srgb,var(--c1) 80%,var(--v2-fg)) !important}
+html.am-v2 #dash-root .am-pill[style*="--c2)"]{color:color-mix(in srgb,var(--c2) 70%,var(--v2-fg)) !important}
+html.am-v2 #dash-root .am-pill[style*="--c4)"]{color:color-mix(in srgb,var(--c4) 80%,var(--v2-fg)) !important}
+html.am-v2 #dash-root .am-pill[style*="--c5)"]{color:color-mix(in srgb,var(--c5) 62%,var(--v2-fg)) !important}
+html.am-v2 #dash-root .am-pill[style*="--c6)"]{color:color-mix(in srgb,var(--c6) 80%,var(--v2-fg)) !important}
+html.am-v2 #dash-root .am-pill.am-pill-u{border:1px dashed currentColor;background:none;padding:2px 7px 1px;font-weight:600;opacity:1}
+
+/* news */
+html.am-v2 #dash-root .am-item h3{font-family:var(--v2-head-font);font-weight:700;font-size:16.5px;letter-spacing:-.1px}
+html.am-v2 #dash-root .am-kind{background:var(--v2-low);color:var(--v2-muted);border-radius:4px;padding:2px 8px 1px}
+html.am-v2 #dash-root .am-co{background:var(--v2-low);color:var(--v2-primary);font-family:var(--v2-mono);font-weight:600}
+html.am-v2 #dash-root .am-quote{border-left-color:var(--v2-line)}
+
+/* definitions and numbered notes: folded behind a button on every screen size */
+html.am-v2 #dash-root .am-fold-btn{display:flex;align-items:center;gap:8px;width:100%;margin-top:16px;padding:12px 0 0;background:none;color:var(--v2-primary);border:0;border-top:1px solid var(--v2-hair);border-radius:0;
+  font-family:var(--font-anthropic-sans);font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+html.am-v2 #dash-root .am-fold-btn::before{content:'';width:0;height:0;border-style:solid;border-width:5px 0 5px 7px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+html.am-v2 #dash-root .am-fold-btn[aria-expanded=true]::before{transform:rotate(90deg)}
+html.am-v2 #dash-root .am-foot.am-fold:not(.am-open){display:none}
+html.am-v2 #dash-root .am-foot.am-fold.am-open{margin-top:10px;padding:14px 18px 10px;background:var(--v2-low);border-radius:8px;max-width:none}
+html.am-v2 #dash-root ol.am-foot.am-fold.am-open{padding-left:2.4rem}
+@media (min-width:1000px){html.am-v2 #dash-root .am-defs.am-fold.am-open{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}}
+
+/* footer */
+html.am-v2 #dash-root .am-credit{border-top-color:var(--v2-line)}
+#dash-root .am-lookswitch{display:inline-block;margin-top:6px}
+
+/* phones */
+@media (max-width:700px){
+  html.am-v2 #dash-root .am-head{padding:14px 0 6px}
+  html.am-v2 #dash-root .am-titlerow{gap:10px}
+  html.am-v2 #dash-root .am-logo{width:40px;height:40px}
+  html.am-v2 #dash-root .am-head h1,html.am-v2 #dash-root .am-home:hover h1{font-size:20px;padding:0;white-space:nowrap}
+  html.am-v2 #dash-root .am-asof{margin:4px 0 0 50px;font-size:12.5px}
+  html.am-v2 #dash-root .am-copylink{margin-left:50px}
+  html.am-v2 #dash-root .am-mnav{margin:0 -16px 18px;padding:8px 16px;background:var(--v2-card);border-bottom:1px solid var(--v2-line)}
+  html.am-v2 #dash-root .am-mnav-cur{background:none;box-shadow:none;padding:10px 0 8px;color:var(--v2-title);font-family:var(--v2-head-font);font-weight:700;font-size:18px;letter-spacing:-.2px}
+  html.am-v2 #dash-root .am-mnav-btn{background:var(--v2-card);color:var(--v2-fg);border:1px solid var(--v2-line);border-radius:8px;font-weight:600}
+  html.am-v2 #dash-root .am-mnav-btn:active,html.am-v2 #dash-root .am-mitem:active{background:var(--v2-low)}
+  html.am-v2 #dash-root .am-mmenu{background:var(--v2-card);border-bottom-color:var(--v2-line)}
+  html.am-v2 #dash-root .am-mitem{background:var(--v2-low);color:var(--v2-fg);border-radius:8px;font-weight:600;box-shadow:none}
+  html.am-v2 #dash-root .am-mitem[aria-current=page]{background:var(--v2-primary);color:var(--v2-on-primary);box-shadow:none}
+  html.am-v2 #dash-root .am-mscrim:not([hidden]){background:rgba(3,20,39,.32)}
+  html.am-v2 #dash-root .am-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:8px}
+  html.am-v2 #dash-root .am-tile .v{font-size:22px}
+  html.am-v2 #dash-root .am-tbl-box{border-radius:6px}
+  html.am-v2 #dash-root .am-tbl-box:has(#labor-table){border:0;border-top:1px solid var(--v2-line);border-radius:0}  /* bargaining groups are cards here, not a table */
+  html.am-v2 #dash-root .am-fold-btn{margin-top:12px}
+}
+</style>
+<script>
+(function () {
+  var root = document.querySelector('#dash-root .am');
+  if (!root) return;
+  var v2 = document.documentElement.classList.contains('am-v2');
+
+  // a quiet link in the footer to switch designs (reloads the page with ?look=)
+  var credit = root.querySelector('.am-credit');
+  if (credit) {
+    var a = document.createElement('a'); a.className = 'am-lookswitch'; a.href = '?look=' + (v2 ? 'classic' : 'new');
+    a.textContent = v2 ? 'Back to the classic design' : 'Preview the new design';
+    a.addEventListener('click', function (e) { e.preventDefault(); location.href = location.pathname + '?look=' + (v2 ? 'classic' : 'new') + location.hash; });
+    credit.append(document.createElement('br'), a);
+  }
+  if (!v2 || !window.dash) return;
+
+  // ---------- column presets for the 21-column carrier comparison ----------
+  var PRESETS = [
+    ['overview', 'Overview', ['rev', 'ni', 'opm', 'lease_net_debt', 'labor', 'lopex', 'ret', 'rl']],
+    ['debt', 'Debt & liquidity', ['debt', 'net_debt', 'lease_net_debt', 'leverage', 'due12', 'cover', 'liquidity', 'capex']],
+    ['labor', 'Labor & shareholders', ['labor', 'lopex', 'lyoy', 'ret', 'rl', 'capex', 'loy', 'fleet_age']],
+    ['all', 'All columns', null],
+  ];
+  var KEEP = ['ticker', 'carrier', 'latest'];  // columns are matched on data-base (the field without its period suffix) or data-field
+  var peer = document.getElementById('peer-table');
+  if (peer) {
+    var card = peer.closest('.am-card'), box = peer.closest('.am-tbl-box');
+    var bar = document.createElement('div'); bar.className = 'am-bar am-pcolbar';
+    var chips = document.createElement('span'); chips.id = 'pcol-chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Columns to show');
+    PRESETS.forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'am-chip'; b.dataset.pcols = p[0]; b.textContent = p[1];
+      b.addEventListener('click', function () { dash.setParams({ pcols: p[0] }); });
+      chips.append(b);
+    });
+    var sp = document.createElement('span'); sp.className = 'sp';
+    bar.append(chips, sp);
+    var csv = card.querySelector('.am-csvrow'); if (csv) bar.append(csv);
+    (card.querySelector('.am-note') || box).after(bar);
+    var css = document.createElement('style'); document.head.append(css);
+    var applyCols = function () {
+      var key = dash.params().pcols, preset = PRESETS.filter(function (p) { return p[0] === key; })[0] || PRESETS[0];
+      chips.querySelectorAll('.am-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pcols === preset[0])); });
+      var rules = [];
+      if (preset[2]) peer.querySelectorAll('thead th').forEach(function (th, i) {
+        var f = th.dataset.base || th.dataset.field; if (KEEP.indexOf(f) < 0 && preset[2].indexOf(f) < 0) rules.push('html.am-v2 #dash-root #peer-table tr > :nth-child(' + (i + 1) + ')');
+      });
+      css.textContent = rules.length ? rules.join(',') + '{display:none}' : '';
+      pin();
+    };
+    dash.onData(applyCols);
+  }
+
+  // ---------- pinned columns: Carrier sits just right of Ticker; a shadow shows once the table scrolls ----------
+  function pin() {
+    ['peer-table', 'mk-table'].forEach(function (id) {
+      var t = document.getElementById(id), th = t && t.querySelector('thead th');
+      if (th && th.offsetWidth) t.style.setProperty('--am-pin2', th.getBoundingClientRect().width + 'px');
+    });
+  }
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(pin);
+    ['peer-table', 'mk-table'].forEach(function (id) { var th = document.querySelector('#' + id + ' thead th'); if (th) ro.observe(th); });
+  }
+  root.querySelectorAll('.am-tbl-box').forEach(function (b) {
+    b.addEventListener('scroll', function () { b.classList.toggle('am-scrolled', b.scrollLeft > 2); }, { passive: true });
+  });
+  dash.onData(function () { setTimeout(pin, 0); });
 })();
 </script>
 </body>
