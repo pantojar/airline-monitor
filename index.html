@@ -80,7 +80,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="vendor/d3.min.js"></script>
 <script>
 window.dash = (function () {
-  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null, pcols: 'overview' };
+  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lgroup: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null, pcols: 'overview' };
   var params = Object.assign({}, DEFAULTS, paramsFromLink()), calcs = {}, order = [], res = null, fns = [];
   var DATA = null, state = 'loading';
   function compute() {
@@ -537,13 +537,13 @@ window.dash = (function () {
 
     <div class="am-card" id="exec-card">
       <h2>CEO pay and the median employee</h2>
-      <p class="am-note" id="exec-note">From each company's latest proxy statement. CEO total is the Summary Compensation Table figure used for the SEC-required pay ratio. Compensation actually paid adds the change in value of the CEO's stock awards during the year, so it rises and falls with the share price. Median employee pay is the company's own figure for its middle-paid employee.</p>
+      <p class="am-note" id="exec-note">From each company's latest proxy statement. CEO total is the Summary Compensation Table figure used for the SEC-required pay ratio. Compensation actually paid adds the change in value of the CEO's stock awards during the year, so it rises and falls with the share price. Median employee pay is the company's own figure for its middle-paid employee. Click a header to sort.</p>
       <div class="am-tbl-box">
         <table class="am-t" id="exec-table" data-source="exec_pay" data-row-key="ticker,fy">
           <thead><tr>
-            <th class="l" data-field="ticker">Company</th><th class="l am-hn" data-field="ceo">CEO</th><th class="l" data-field="fy">Year</th>
-            <th data-field="ceo_total">CEO total pay</th><th data-field="cap">Comp. actually paid</th>
-            <th data-field="median">Median employee</th><th data-field="ratio">Pay ratio</th><th class="am-hn" data-field="ceo_chg">CEO pay vs prior year</th>
+            <th class="l" data-field="ticker"><button data-esort="name">Company</button></th><th class="l am-hn" data-field="ceo"><button data-esort="ceo">CEO</button></th><th class="l" data-field="fy"><button data-esort="fy">Year</button></th>
+            <th data-field="ceo_total"><button data-esort="ceo_total">CEO total pay</button></th><th data-field="cap"><button data-esort="cap">Comp. actually paid</button></th>
+            <th data-field="median"><button data-esort="median">Median employee</button></th><th data-field="ratio"><button data-esort="ratio">Pay ratio</button></th><th class="am-hn" data-field="ceo_chg"><button data-esort="chg">CEO pay vs prior year</button></th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -987,28 +987,43 @@ window.dash = (function () {
 
     <div class="am-bar">
       <select class="am-sel" id="lcarrier" aria-label="Carrier" data-source="labor_groups"></select>
+      <select class="am-sel" id="lgroup" aria-label="Employee group" data-source="labor_groups"></select>
       <label class="am-chk"><input type="checkbox" id="lopen"> Past amendable date or active news only</label>
     </div>
 
     <div class="am-card" id="lchg-card">
       <h2>Recent changes</h2>
-      <p class="am-note">Confirmed status changes in the last 30 days, newest first, then new unconfirmed signals. Follows the carrier filter above.</p>
+      <p class="am-note">Confirmed status changes in the last 30 days, newest first, then new unconfirmed signals. Follows the filters above.</p>
       <ul class="am-chg" id="lchg-list" data-source="labor_groups"></ul>
       <h3 class="fbc-h3">Unconfirmed signals</h3>
       <p class="am-note" style="margin-top:0">Union posts and headlines from the last 30 days that may mean a change, with the tracker’s guess. A status only changes once one is confirmed by hand.</p>
       <ul class="am-chg" id="lsig-list" data-source="labor_groups"></ul>
     </div>
 
+    <div class="am-card" id="ltable-card">
+      <h2>All represented groups</h2>
+      <p class="am-note">Open contracts first, oldest amendable date at the top. Click a column header to sort by it (click again to reverse, a third time to return to this order). Click a status to open its source. Last updated is when the current status took effect. Follows the filters above.</p>
+      <div class="am-tbl-box">
+        <table class="am-t" id="labor-table" data-source="labor_groups" data-row-key="ticker,unit,group">
+          <thead><tr>
+            <th class="l" data-field="carrier"><button data-lsort="carrier">Carrier</button></th><th class="l" data-field="group"><button data-lsort="group">Group</button></th><th class="l am-hn" data-field="union"><button data-lsort="union">Union</button></th>
+            <th data-field="employees"><button data-lsort="employees">Employees</button></th><th class="l" data-field="amendable_text"><button data-lsort="amendable">Amendable</button></th><th class="l" data-field="status"><button data-lsort="status">Status</button></th><th data-field="status_changed"><button data-lsort="changed">Last updated</button></th><th class="l w" data-field="news"><button data-lsort="source">Latest source</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="am-card" id="cal-card">
       <h2>Contract calendar</h2>
-      <p class="am-note">Each dot is a represented group at its amendable date, sized by headcount and colored by status. The line marks today. Groups to its left are open for negotiation.</p>
+      <p class="am-note">Each dot is a represented group at its amendable date, sized by headcount and colored by status. The line marks today. Groups to its left are open for negotiation. Follows the filters above.</p>
       <div class="am-legend" id="cal-legend"></div>
       <div class="am-wrap am-chart" id="cal-chart" data-source="labor_groups"></div>
     </div>
 
     <div class="am-card" id="nmb-card">
       <h2>National Mediation Board</h2>
-      <p class="am-note">Mediation and representation milestones from the NMB itself: new mediation cases, mediator assignments, ratifications and closed cases, representation applications, ballots and elections (weekly activity reports, last six months), and the Board's decisions (determinations, this fiscal year and last). Follows the carrier filter above. Entries are matched to carriers by name; open the report or decision to confirm.</p>
+      <p class="am-note">Mediation and representation milestones from the NMB itself: new mediation cases, mediator assignments, ratifications and closed cases, representation applications, ballots and elections (weekly activity reports, last six months), and the Board's decisions (determinations, this fiscal year and last). Follows the carrier filter above (the NMB doesn't sort its entries by employee group). Entries are matched to carriers by name; open the report or decision to confirm.</p>
       <div class="am-bar"><span id="nmb-scope">
         <button class="am-chip" data-scope="dash" aria-pressed="true">Carriers on this dashboard</button>
         <button class="am-chip" data-scope="air" aria-pressed="false">All airlines</button>
@@ -1029,21 +1044,6 @@ window.dash = (function () {
         </table>
       </div>
     </div>
-
-    <div class="am-card" id="ltable-card">
-      <h2>All represented groups</h2>
-      <p class="am-note">Open contracts first, oldest amendable date at the top. Click a column header to sort by it (click again to reverse, a third time to return to this order). Click a status to open its source. Last updated is when the current status took effect.</p>
-      <div class="am-tbl-box">
-        <table class="am-t" id="labor-table" data-source="labor_groups" data-row-key="ticker,unit,group">
-          <thead><tr>
-            <th class="l" data-field="carrier"><button data-lsort="carrier">Carrier</button></th><th class="l" data-field="group"><button data-lsort="group">Group</button></th><th class="l am-hn" data-field="union"><button data-lsort="union">Union</button></th>
-            <th data-field="employees"><button data-lsort="employees">Employees</button></th><th class="l" data-field="amendable_text"><button data-lsort="amendable">Amendable</button></th><th class="l" data-field="status"><button data-lsort="status">Status</button></th><th data-field="status_changed"><button data-lsort="changed">Last updated</button></th><th class="l w" data-field="news"><button data-lsort="source">Latest source</button></th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-
 
   </section>
 
@@ -2889,6 +2889,8 @@ dash.calc('dotpeer', {
   // ---------- bargaining ----------
   const lsel = document.getElementById('lcarrier');
   lsel.addEventListener('change', () => dash.setParams({ lcarrier: lsel.value }));
+  const lgsel = document.getElementById('lgroup');
+  lgsel.addEventListener('change', () => dash.setParams({ lgroup: lgsel.value }));
   const lopen = document.getElementById('lopen');
   lopen.addEventListener('change', () => dash.setParams({ lopen: lopen.checked }));
   const LCAT = {
@@ -2899,6 +2901,22 @@ dash.calc('dotpeer', {
     'Amendable within a year': ['Amendable within a year', 'var(--c5)'], 'Contract in effect': ['Contract in effect', 'var(--cds-chart-muted)'],
   };
   const lcat = (st) => LCAT[st] || ['Other', 'var(--cds-chart-muted)'];
+  // employee groups for the Bargaining filter: the tracker's craft where it has one, otherwise read from the group's name
+  const LGROUPS = ['Pilots', 'Flight attendants', 'Mechanics & related', 'Fleet & ramp service', 'Passenger service & clerical', 'Dispatch & flight planning', 'Stores & materials', 'Instructors & simulators', 'Other'];
+  const LCRAFT = { pilots: 'Pilots', 'flight attendants': 'Flight attendants', mechanics: 'Mechanics & related', 'fleet service': 'Fleet & ramp service', 'passenger service': 'Passenger service & clerical', dispatchers: 'Dispatch & flight planning' };
+  const lgrp = (r) => {
+    const g = String(r.group || '');
+    if (/instructor|simulator|ground school/i.test(g)) return 'Instructors & simulators';
+    if (LCRAFT[r.craft]) return LCRAFT[r.craft];
+    if (/stock|storekeep|material/i.test(g)) return 'Stores & materials';
+    if (/maintenance|technical operations|mechanic|technician/i.test(g)) return 'Mechanics & related';
+    if (/dispatch|load plan|meteorolog/i.test(g)) return 'Dispatch & flight planning';
+    if (/pilot/i.test(g)) return 'Pilots';
+    if (/flight attendant|inflight/i.test(g)) return 'Flight attendants';
+    return 'Other';
+  };
+  const lpick = (P) => (r) => ((P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier) && ((P.lgroup || 'All') === 'All' || lgrp(r) === P.lgroup);
+  const lwho = (P) => [(P.lcarrier || 'All') !== 'All' ? P.lcarrier : '', (P.lgroup || 'All') !== 'All' ? P.lgroup.toLowerCase() : ''].filter(Boolean).join(', ');
   // table sorting: null = default order (open contracts first, oldest amendable date first)
   let lSortCol = null, lSortDir = 1;
   const LSTATUS = Object.keys(LCAT);
@@ -3163,6 +3181,14 @@ dash.calc('dotpeer', {
     const view = ticker === 'SKYW' || ticker === 'RJET' ? 'op' : 'mkt';
     return relStats(R, view, R.months.slice(-12), new Set([code])).get(code) || null;
   }
+
+  // ---------- CEO pay table: sort by any column (pay ratio, highest first, until a header is clicked) ----------
+  const exSort = { col: 'ratio', dir: -1 };
+  root.querySelectorAll('#exec-table th button[data-esort]').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.esort, first = ['name', 'ceo'].includes(c) ? 1 : -1;
+    if (exSort.col !== c) { exSort.col = c; exSort.dir = first; } else exSort.dir = -exSort.dir;
+    dash.setParams({});
+  }));
 
   // ---------- equity markets ----------
   const BENCH = new Set(['SPY', 'JETS']);
@@ -3477,10 +3503,14 @@ dash.calc('dotpeer', {
       lopen.checked = P.lopen === true;
       const recent = (r) => r.status_date && (Date.now() - new Date(r.status_date.length === 7 ? r.status_date + '-15' : r.status_date)) < 365 * 864e5;
       const active = (r) => r.open || (r.status_source !== '10-K' && recent(r) && r.status !== 'Ratified');
-      let rows = all.filter((r) => (P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier);
+      // employee-group choices, with how many groups each covers at the chosen carrier
+      const gcount = d3.rollup(all.filter((r) => (P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier), (v) => v.length, lgrp), gcur = P.lgroup || 'All';
+      lgsel.replaceChildren(new Option('All employee groups', 'All'), ...LGROUPS.filter((g) => gcount.get(g) || g === gcur).map((g) => new Option(g + ' (' + (gcount.get(g) || 0) + ')', g)));
+      lgsel.value = gcur;
+      let rows = all.filter(lpick(P));
       if (P.lopen) rows = rows.filter(active);
-      // tiles (respect the carrier filter, not the open-only toggle)
-      const base = all.filter((r) => (P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier);
+      // tiles (respect the carrier and group filters, not the open-only toggle)
+      const base = all.filter(lpick(P));
       const tbl = base.filter((r) => !r.prose);
       const op = tbl.filter((r) => r.open && r.status !== 'Ratified');
       document.getElementById('lt-groups').textContent = d3.format(',')(tbl.length);
@@ -3598,8 +3628,10 @@ dash.calc('dotpeer', {
       if (ex.status === 'ok') {
         const names = new Map((car.status === 'ok' ? car.data : []).map((c) => [c.ticker, c.carrier]));
         const latest = d3.rollups(ex.data.filter((r) => !bad(r.ratio)), (v) => v.sort((a, b) => b.fy - a.fy), (r) => r.ticker)
-          .map(([t, v]) => { const cur = v[0], prev = v.find((x) => x.fy === cur.fy - 1); return Object.assign({}, cur, { prev, name: names.get(t) || t, code: t }); })
+          .map(([t, v]) => { const cur = v[0], prev = v.find((x) => x.fy === cur.fy - 1); return Object.assign({}, cur, { prev, name: names.get(t) || t, code: t, chg: prev && prev.ceo_total ? cur.ceo_total / prev.ceo_total - 1 : null }); })
           .sort((a, b) => b.ratio - a.ratio);
+        const exRows = sortRows(latest, exSort, (r, c) => { const v = r[c]; return typeof v === 'string' ? v : bad(v) ? null : +v; });
+        sortHeads('#exec-table th button[data-esort]', 'esort', exSort);
         const foot = latest.filter((r) => r.note || (r.source && !/verified/.test(r.source)));
         const fi = new Map(foot.map((r, i) => [r.ticker, i + 1]));
         document.getElementById('exec-foot').replaceChildren(...foot.map((r, i) => {
@@ -3608,12 +3640,12 @@ dash.calc('dotpeer', {
         }));
         const fmtD = (v) => (bad(v) ? '—' : (v < 0 ? '−$' : '$') + d3.format(',.0f')(Math.abs(v)));
         const fmtMM = (v) => (bad(v) ? '—' : (v < 0 ? '−$' : '$') + d3.format(',.1f')(Math.abs(v) / 1e6) + 'M');
-        document.querySelector('#exec-table tbody').replaceChildren(...latest.map((r) => {
+        document.querySelector('#exec-table tbody').replaceChildren(...exRows.map((r) => {
           const tr = document.createElement('tr'); tr.dataset.key = r.ticker + ',' + r.fy;
           const n = td(r.name, 'l');
           if (fi.has(r.ticker)) { const f = document.createElement('sup'); f.textContent = ' ' + fi.get(r.ticker); f.style.color = 'var(--color-fg-muted)'; n.append(f); }
           if (r.url) { n.title = 'Proxy filed ' + r.filed; }
-          const chg = r.prev && r.prev.ceo_total ? r.ceo_total / r.prev.ceo_total - 1 : null;
+          const chg = r.chg;
           tr.append(n, td(r.ceo || '—', 'l am-hn'), td(String(r.fy), 'l'), td(fmtMM(r.ceo_total)), td(fmtMM(r.cap), r.cap < 0 ? 'am-neg' : ''),
             td(fmtD(r.median)), td(d3.format(',.0f')(r.ratio) + ' : 1'), td(sgn(chg), 'am-hn'));
           return tr;
@@ -3966,11 +3998,11 @@ dash.calc('dotpeer', {
     const lg = dash.data('labor_groups'), lc = P.lcarrier || 'All';
     if (lg.status === 'ok') {
       const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-      const rows = lg.data.filter((r) => (lc === 'All' || r.carrier === lc) && r.status_changed && r.status_changed.slice(0, 10) >= cut)
+      const rows = lg.data.filter((r) => lpick(P)(r) && r.status_changed && r.status_changed.slice(0, 10) >= cut)
         .sort((a, b) => (a.status_changed < b.status_changed ? 1 : -1));
       const sl = document.getElementById('lsig-list');
-      const sig = lg.data.filter((r) => (lc === 'All' || r.carrier === lc) && r.signal && r.signal.date.slice(0, 10) >= cut).sort((a, b) => (a.signal.date < b.signal.date ? 1 : -1));
-      if (!sig.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No new signals in the last 30 days' + (lc === 'All' ? '.' : ' for ' + lc + '.'); sl.replaceChildren(li); }
+      const sig = lg.data.filter((r) => lpick(P)(r) && r.signal && r.signal.date.slice(0, 10) >= cut).sort((a, b) => (a.signal.date < b.signal.date ? 1 : -1));
+      if (!sig.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No new signals in the last 30 days' + (lwho(P) ? ' for ' + lwho(P) + '.' : '.'); sl.replaceChildren(li); }
       else sl.replaceChildren(...sig.map((r) => {
         const li = document.createElement('li');
         const dt = document.createElement('span'); dt.className = 'am-chg-d'; dt.textContent = d3.utcFormat('%b %-d')(new Date(r.signal.date.slice(0, 10) + 'T12:00:00Z'));
@@ -3982,7 +4014,7 @@ dash.calc('dotpeer', {
         li.append(dt, who, now); return li;
       }));
       const ul = document.getElementById('lchg-list');
-      if (!rows.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No status changes in the last 30 days' + (lc === 'All' ? '.' : ' for ' + lc + '.'); ul.replaceChildren(li); }
+      if (!rows.length) { const li = document.createElement('li'); li.className = 'am-empty-li'; li.textContent = 'No status changes in the last 30 days' + (lwho(P) ? ' for ' + lwho(P) + '.' : '.'); ul.replaceChildren(li); }
       else ul.replaceChildren(...rows.map((r) => {
         const li = document.createElement('li');
         const dt = document.createElement('span'); dt.className = 'am-chg-d'; dt.textContent = d3.utcFormat('%b %-d')(new Date(r.status_changed.slice(0, 10) + 'T12:00:00Z'));
