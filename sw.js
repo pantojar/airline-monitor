@@ -1,9 +1,9 @@
 // Service worker for the Airline Industry Monitor app.
 // It lets the page open fast and work with no signal. It never stops fresh data from loading:
 //  - the page itself and data/*.json: try the network first, fall back to the last saved copy when offline;
-//  - d3, logos, icons and fonts: use the saved copy, and refresh it in the background.
+//  - d3, logos, icons and fonts (vendor/fonts): use the saved copy, and refresh it in the background.
 // Bump VERSION when this file's caching rules change; old saved copies are then cleared.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = 'am-shell-' + VERSION;
 const DATA = 'am-data-' + VERSION;
 const PRECACHE = [
@@ -15,6 +15,12 @@ const PRECACHE = [
   'img/app-icon-192.png',
   'img/app-icon-512.png',
   'favicon.png',
+  'vendor/fonts/libre-franklin-latin-600-normal.woff2',
+  'vendor/fonts/libre-franklin-latin-700-normal.woff2',
+  'vendor/fonts/source-sans-3-latin-400-normal.woff2',
+  'vendor/fonts/source-sans-3-latin-600-normal.woff2',
+  'vendor/fonts/source-sans-3-latin-700-normal.woff2',
+  'vendor/fonts/source-code-pro-latin-600-normal.woff2',
 ];
 
 self.addEventListener('install', (e) => {

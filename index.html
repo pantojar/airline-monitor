@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="am-v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,8 @@
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 <link rel="apple-touch-icon" href="img/app-icon-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#080082">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#031427" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Airline Monitor">
@@ -28,24 +29,6 @@
 <meta name="author" content="Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org)">
 <!-- Airline Industry Monitor. Designed, built and maintained by Rich Pantoja, Director, TWU Economic Analysis and Research (rpantoja@twu.org), Transport Workers Union of America, 2026. -->
 <script data-goatcounter="https://pantojar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
-<!-- DESIGN SWITCH. Opening the site with ?look=new turns on the new design in that browser; ?look=classic turns it off.
-     The choice is remembered, and the ?look= part is then dropped from the address so shared links don't carry it.
-     The new design itself is the NEW DESIGN block at the end of this file. To drop it entirely, delete that block and this one. -->
-<script>
-(function () {
-  var m = /[?&]look=(new|classic)(?=&|$)/.exec(location.search), look = m ? m[1] : null;
-  try { if (look) localStorage.setItem('am-look', look); else look = localStorage.getItem('am-look'); } catch (e) {}
-  if (look === 'new') {
-    document.documentElement.classList.add('am-v2');
-    var tc = document.querySelector('meta[name=theme-color]');
-    if (tc) tc.content = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '#031427' : '#ffffff';
-  }
-  if (m) try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])look=(new|classic)(&|$)/, function (_, a, b, c) { return c ? a : ''; }) + location.hash); } catch (e) {}
-})();
-</script>
 <style>
 :root{
  /* Airfield signage: yellow-on-black says "you are here", black-on-yellow says "you can go here".
@@ -236,7 +219,7 @@ window.dash = (function () {
   body.am-printing-brief #dash-root .am > *:not(#brief){display:none !important}
   body.am-printing-brief #dash-root #brief{display:block;font-family:var(--font-anthropic-sans);color:#000;font-size:10.5pt;line-height:1.4}
   /* anything else: the tab on screen, without the controls */
-  body:not(.am-printing-brief) #dash-root :is(.am-tabs,.am-mnav,.am-mscrim,.am-bar,.am-csvrow,.am-csv,#brief-btn,.am-install,.am-more,.am-fold-btn,.am-swipe,.am-showall,.am-copylink,.am-lookswitch){display:none !important}
+  body:not(.am-printing-brief) #dash-root :is(.am-tabs,.am-mnav,.am-mscrim,.am-bar,.am-csvrow,.am-csv,#brief-btn,.am-install,.am-more,.am-fold-btn,.am-swipe,.am-showall,.am-copylink){display:none !important}
   body:not(.am-printing-brief) #dash-root .am-foot.am-fold{display:block !important}
   body:not(.am-printing-brief) #dash-root .am-note.am-clamp{display:block !important;-webkit-line-clamp:none !important;overflow:visible !important}
   body:not(.am-printing-brief) #dash-root .am-tbl-box{max-height:none !important;overflow:visible !important}
@@ -244,19 +227,19 @@ window.dash = (function () {
   body:not(.am-printing-brief) #dash-root .am-card,#dash-root .am-tile{break-inside:avoid-page}
   body:not(.am-printing-brief) #dash-root .am-t tr{break-inside:avoid}
 }
-#dash-root #brief h1{font-size:20pt;font-weight:800;margin:0;color:#080082}
-#dash-root #brief .b-head{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #080082}
+#dash-root #brief h1{font-size:20pt;font-weight:800;margin:0;color:#001656}
+#dash-root #brief .b-head{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #001656}
 #dash-root #brief .b-htxt{flex:1;min-width:0}
 #dash-root #brief .b-logo{flex:none;width:0.7in;height:0.7in;border-radius:22%}
 #dash-root #brief .b-sub{color:#444;font-size:9pt;margin:4px 0 0}
-#dash-root #brief h2{font-size:12pt;font-weight:800;margin:16px 0 6px;color:#080082;break-after:avoid}
+#dash-root #brief h2{font-size:12pt;font-weight:800;margin:16px 0 6px;color:#001656;break-after:avoid}
 #dash-root #brief table{border-collapse:collapse;width:100%;font-size:9.5pt;break-inside:auto}
 #dash-root #brief th,#dash-root #brief td{padding:4px 6px 3px;border-bottom:1px solid #ccd;text-align:right;vertical-align:top}
-#dash-root #brief th{font-weight:800;border-bottom:1.5px solid #080082}
+#dash-root #brief th{font-weight:800;border-bottom:1.5px solid #001656}
 #dash-root #brief .l{text-align:left}
 #dash-root #brief tr{break-inside:avoid}
 #dash-root #brief .b-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#dash-root #brief .b-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #080082;margin-bottom:4px}
+#dash-root #brief .b-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #001656;margin-bottom:4px}
 #dash-root #brief .b-key{padding:6px 8px 6px 0;border-bottom:1px solid #ccd}
 #dash-root #brief .b-key .k{font-size:8.5pt;color:#444;font-weight:600}
 #dash-root #brief .b-key .v{font-size:16pt;font-weight:800;line-height:1.15}
@@ -2004,7 +1987,7 @@ dash.calc('dotpeer', {
     const ttmAt = (f, q) => { const s = ttmSeries(f).find((x) => x.q === q); return s ? s.v : null; };
     const prevYearQ = (q) => (q ? Number(q.slice(0, 4)) - 1 + q.slice(4) : null);
     const chg = (a, b) => (a === null || b === null || !b ? null : a / Math.abs(b) - 1);
-    const BLUE = '#1f5fbf', ORANGE = '#d9761a', GREY = '#b9c0c8', NAVY = '#080082', RED = '#b00020', GREEN = '#1a7f4b';
+    const BLUE = '#1f5fbf', ORANGE = '#d9761a', GREY = '#b9c0c8', NAVY = '#001656', RED = '#b00020', GREEN = '#1a7f4b';
     const svgBox = (H) => d3.select(box).append('svg').attr('viewBox', `0 0 640 ${H}`).attr('width', '100%');
     const axisY = (svg, y, ml, W, f, zero) => y.ticks(4).forEach((tk) => {
       svg.append('line').attr('x1', ml).attr('x2', W - 4).attr('y1', y(tk)).attr('y2', y(tk)).attr('stroke', zero !== undefined && tk === zero ? '#555' : '#ddd');
@@ -4566,14 +4549,12 @@ dash.calc('dotpeer', {
 })();
 </script>
 
-<!-- ===================== NEW DESIGN =====================
-     The calmer look: white header and underlined tabs, white cards on a pale background, Libre Franklin headings,
-     Source Sans 3 text and Source Code Pro tickers (served from vendor/fonts), column presets and pinned columns
-     on the comparison tables, definitions folded away on every screen size, five small charts across, and
-     tinted status badges. Every rule below starts with html.am-v2, so it does nothing unless the design switch
-     at the top of the file is on (?look=new). The one exception is the small switch link added to the footer.
-     To make the new design permanent: have the switch default to "new". To remove it: delete this block and the
-     DESIGN SWITCH block in <head> (the pcols default in DEFAULTS and vendor/fonts can stay or go). -->
+<!-- ===================== DESIGN =====================
+     The site's look (adopted Dec 2026): white header and underlined tabs, white cards on a pale background,
+     Libre Franklin headings, Source Sans 3 text and Source Code Pro tickers (served from vendor/fonts), column presets
+     and pinned columns on the comparison tables, definitions folded away, five small charts across, tinted status badges.
+     It is a layer over the original styles near the top of the file: every rule here starts with html.am-v2, and the
+     <html> tag carries that class. The original navy-and-gold design is kept on the classic-look-backup branch. -->
 <style>
 @font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/libre-franklin-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Libre Franklin";font-style:normal;font-weight:700 900;font-display:swap;src:url(vendor/fonts/libre-franklin-latin-700-normal.woff2) format("woff2")}
@@ -4736,7 +4717,6 @@ html.am-v2 #dash-root ol.am-foot.am-fold.am-open{padding-left:2.4rem}
 
 /* footer */
 html.am-v2 #dash-root .am-credit{border-top-color:var(--v2-line)}
-#dash-root .am-lookswitch{display:inline-block;margin-top:6px}
 
 /* printing a tab: the same density as the classic design, so wide tables still fit the page, and no screen shading */
 @media print{
@@ -4774,17 +4754,7 @@ html.am-v2 #dash-root .am-credit{border-top-color:var(--v2-line)}
 (function () {
   var root = document.querySelector('#dash-root .am');
   if (!root) return;
-  var v2 = document.documentElement.classList.contains('am-v2');
-
-  // a quiet link in the footer to switch designs (reloads the page with ?look=)
-  var credit = root.querySelector('.am-credit');
-  if (credit) {
-    var a = document.createElement('a'); a.className = 'am-lookswitch'; a.href = '?look=' + (v2 ? 'classic' : 'new');
-    a.textContent = v2 ? 'Back to the classic design' : 'Preview the new design';
-    a.addEventListener('click', function (e) { e.preventDefault(); location.href = location.pathname + '?look=' + (v2 ? 'classic' : 'new') + location.hash; });
-    credit.append(document.createElement('br'), a);
-  }
-  if (!v2 || !window.dash) return;
+  if (!window.dash) return;
 
   // ---------- column presets for the 21-column carrier comparison ----------
   var PRESETS = [

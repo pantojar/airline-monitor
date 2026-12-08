@@ -25,16 +25,24 @@ If a carrier or feed fails to download, the previous data is kept and the failur
 
 To run it on demand, open the **Actions** tab, choose **Refresh data**, then **Run workflow**. Tick *Also refresh DOT Form 41 data now* to pull DOT data outside the weekly cycle (BTS publishes quarterly financials about 75 days after quarter end).
 
-## New design (preview)
+## Design
 
-A calmer design can be switched on without changing what anyone else sees. It has a white header, underlined tabs, white cards, new typefaces, column presets on the carrier comparison, pinned Ticker and Carrier columns, definitions folded away, five small charts across, and tinted status badges.
+The site's look (adopted December 2026) has a white header, underlined tabs and white cards, with Libre Franklin headings, Source Sans 3 text and Source Code Pro tickers. Other features:
 
-- **Turn it on** in a browser by opening the site with `?look=new` (e.g. `https://pantojar.github.io/airline-monitor/?look=new`), or click **Preview the new design** in the footer. That browser remembers the choice. On an iPhone, the home-screen app keeps its own setting, so use the footer link inside the app.
-- **Turn it off** with `?look=classic` or **Back to the classic design** in the footer.
-- **Undo it entirely:** the branch `pre-redesign` holds the site exactly as it was before (restore `index.html` from it). Or delete the `DESIGN SWITCH` block in `<head>` and the `NEW DESIGN` block at the end of `index.html`. Nothing else depends on them.
-- **Make it the default:** in the `DESIGN SWITCH` block, treat "no choice yet" as `new`.
+- Column presets on the carrier comparison
+- Pinned Ticker and Carrier columns
+- Definitions folded behind a button
+- Five small charts across
+- Tinted status badges
 
-The typefaces (Libre Franklin, Source Sans 3, Source Code Pro; SIL Open Font License) are served from `vendor/fonts/`, so the new design doesn't depend on Google Fonts and works offline in the app.
+It lives in the block marked `DESIGN` near the end of `index.html`, as a layer over the original styles near the top. Every rule in it starts with `html.am-v2`, and the `<html>` tag carries that class.
+
+The typefaces (SIL Open Font License) are served from `vendor/fonts/`, so the site doesn't depend on Google Fonts and the app has them offline.
+
+**Backups of the earlier look:**
+
+- `classic-look-backup` (branch): the site as of December 8, 2026 with both designs and a switch (`?look=classic` / `?look=new`). Everything added that day is included: sortable CEO pay table and the Bargaining employee-group filter.
+- `pre-redesign` (branch): the site exactly as it was before the redesign began.
 
 ## On a phone, and as an app
 
