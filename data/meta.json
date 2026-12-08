@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-08T03:13:40Z",
+  "at": "2026-12-08T07:01:46Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,9 +320,9 @@
    }
   }
  },
- "generated": "2026-12-08T03:15:56Z",
+ "generated": "2026-12-08T07:02:54Z",
  "news": {
-  "at": "2026-12-08T03:14:23Z",
+  "at": "2026-12-08T07:02:34Z",
   "items": 106,
   "errors": [
    "Envoy Air news: unavailable",
@@ -344,7 +344,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-08T03:14:24Z",
+  "at": "2026-12-08T07:02:34Z",
   "latest": "2026-12-01",
   "rows": 1226,
   "diesel_close": "2026-12-04",
@@ -613,12 +613,12 @@
   "reviews_applied": "2026-12-03T20:34:14Z"
  },
  "cpi": {
-  "at": "2026-12-08T03:14:24Z",
+  "at": "2026-12-08T07:02:35Z",
   "cpiw": "2026-10",
   "cpiu": "2026-10"
  },
  "revsplit": {
-  "at": "2026-12-08T03:13:41Z",
+  "at": "2026-12-08T07:01:47Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -655,13 +655,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-08T03:15:56Z",
+  "at": "2026-12-08T07:02:54Z",
   "checked": "2026-12-08",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {
-   "2026-10": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-03T12:35:58Z",
@@ -675,7 +673,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-08T03:14:25+00:00",
+  "at": "2026-12-08T07:02:36+00:00",
   "ok": true,
   "days": 1071,
   "latest": "2026-12-06",
@@ -683,7 +681,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-08T03:14:44+00:00",
+  "at": "2026-12-08T07:02:54+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,
