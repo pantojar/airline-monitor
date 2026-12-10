@@ -367,8 +367,8 @@
    "ticker": "UAL",
    "unit": "United Ground Express, Inc.",
    "group": "Passenger Service",
-   "ratified": null,
-   "note": "Not found"
+   "ratified": "2017-03",
+   "note": "Ratified March 2017 (from Rich); amendable March 2025"
   },
   {
    "ticker": "ALGT",
@@ -638,8 +638,8 @@
    "ticker": "ALK",
    "unit": "Horizon",
    "group": "Dispatchers",
-   "ratified": null,
-   "note": "Not found (last found: 2014 four-year contract)"
+   "ratified": "2021-01",
+   "note": "Ratified January 2021 (from Rich); amendable January 29, 2026"
   },
   {
    "ticker": "JBLU",
@@ -661,7 +661,7 @@
    "unit": null,
    "group": "Pilot instructors",
    "ratified": null,
-   "note": "Not found"
+   "note": "First contract in negotiations"
   },
   {
    "ticker": "AAL",
@@ -676,7 +676,7 @@
    "unit": "PSA",
    "group": "Flight Crew Training Instructors",
    "ratified": null,
-   "note": "Not found"
+   "note": "First contract in negotiations"
   },
   {
    "ticker": "LUV",

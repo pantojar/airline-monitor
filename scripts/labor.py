@@ -623,6 +623,11 @@ def apply_overrides(groups, manual, today):
                 if row.get("status_source") == "10-K":
                     soon = not row["open"] and amend[:7] <= (today + dt.timedelta(days=365)).isoformat()[:7]
                     row["status"] = "Past amendable date" if row["open"] else ("Amendable within a year" if soon else "Contract in effect")
+            elif m.get("amendable_text"):
+                # no date: e.g. a group the 10-K lists that is still bargaining for a first contract
+                row["amendable_text"] = m["amendable_text"]
+                if m.get("first_contract"):
+                    row["open"] = True
             if m.get("status") and (row.get("status_source") != "10-Q" or (m.get("status_date") or "") >= (row.get("status_date") or "")[:len(m.get("status_date") or "")]):
                 row["status"], row["status_source"], row["status_date"] = m["status"], "manual", m.get("status_date")
                 row["filing_quote"] = m.get("status_note")
