@@ -4491,10 +4491,10 @@
    "carrier": "Sun Country Airlines",
    "craft": "fleet service",
    "open": false,
-   "status": "Contract in effect",
-   "status_source": "10-K",
-   "status_date": null,
-   "filing_quote": null,
+   "status": "Ratified",
+   "status_source": "manual",
+   "status_date": "2025-11-10",
+   "filing_quote": "Sun Country Teamsters Ratify First Contract",
    "manual": true,
    "union_events": [
     {
@@ -4509,7 +4509,14 @@
    ],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-10"
+   "status_changed": "2025-11-10",
+   "news": {
+    "title": "Sun Country Teamsters Ratify First Contract",
+    "url": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/",
+    "source": "Teamsters Airline Division",
+    "date": "2025-11-10"
+   },
+   "manual_note": null
   }
  ]
 }
