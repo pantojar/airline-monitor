@@ -629,8 +629,8 @@
    "ticker": "ALK",
    "unit": "Hawaiian",
    "group": "Dispatchers",
-   "ratified": null,
-   "note": "Five-year contract ratified in 2022; exact date not found",
+   "ratified": "2022-04-22",
+   "note": "Contract term April 22, 2022 to April 21, 2027 (from Rich); the start of the term is used as the ratification date",
    "source": "https://news.alaskaair.com/releases/hawaiian-airlines-dispatchers-ratify-5-year-contract/"
   },
   {
@@ -666,8 +666,8 @@
    "ticker": "AAL",
    "unit": "PSA",
    "group": "Dispatchers",
-   "ratified": null,
-   "note": "2.5-year extension (Charlotte move); date not found",
+   "ratified": "2025-04",
+   "note": "Extension ratified April 2025 (from Rich)",
    "source": "https://www.twu.org/psa-flight-dispatchers-win-big-raises/"
   },
   {
@@ -736,8 +736,8 @@
    "ticker": "AAL",
    "unit": "Mainline",
    "group": "Flight Simulator Engineers",
-   "ratified": null,
-   "note": "Amendable Jan 2031 suggests a new deal around Jan 2026; date not found"
+   "ratified": "2026-01",
+   "note": "Ratified January 2026 (from Rich)"
   },
   {
    "ticker": "AAL",

@@ -2313,7 +2313,8 @@
    "status_changed": null,
    "union_full": "TWU-IAM Association",
    "manual_note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year.",
-   "ratified_note": "Amendable Jan 2031 suggests a new deal around Jan 2026; date not found"
+   "ratified": "2026-01",
+   "ratified_note": "Ratified January 2026 (from Rich)"
   },
   {
    "unit": "Mainline",
@@ -3141,7 +3142,8 @@
    "signal": null,
    "status_changed": "2026-01-01",
    "manual_note": "Amendable date April 1, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
-   "ratified_note": "2.5-year extension (Charlotte move); date not found",
+   "ratified": "2025-04",
+   "ratified_note": "Extension ratified April 2025 (from Rich)",
    "ratified_source": "https://www.twu.org/psa-flight-dispatchers-win-big-raises/"
   },
   {
@@ -3802,7 +3804,8 @@
    "signals": [],
    "signal": null,
    "status_changed": "2026-04-21",
-   "ratified_note": "Five-year contract ratified in 2022; exact date not found",
+   "ratified": "2022-04-22",
+   "ratified_note": "Contract term April 22, 2022 to April 21, 2027 (from Rich); the start of the term is used as the ratification date",
    "ratified_source": "https://news.alaskaair.com/releases/hawaiian-airlines-dispatchers-ratify-5-year-contract/"
   },
   {
