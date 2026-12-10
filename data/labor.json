@@ -2712,9 +2712,9 @@
    "group": "Dispatchers",
    "union": "IBT",
    "employees": 40,
-   "amendable_text": "2029",
-   "amendable": "2029",
-   "precision": "year",
+   "amendable_text": "September 1, 2029",
+   "amendable": "2029-09-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "AAL",
    "group_raw": "Dispatchers",
@@ -2727,7 +2727,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "manual_note": "Amendable date September 1, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year."
   },
   {
    "unit": "PSA",

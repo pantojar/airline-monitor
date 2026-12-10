@@ -553,5 +553,14 @@
   "amendable": "2027-06-26",
   "amendable_text": "June 26, 2027",
   "note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Piedmont",
+  "group": "Dispatchers",
+  "override": true,
+  "amendable": "2029-09-01",
+  "amendable_text": "September 1, 2029",
+  "note": "Amendable date September 1, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year."
  }
 ]
