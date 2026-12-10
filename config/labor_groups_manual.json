@@ -218,7 +218,10 @@
   "source_title": "AFA PSA Flight Attendants Are Seeing Red",
   "source_name": "AFA-CWA",
   "confirmed": "2026-12-03",
-  "unit": "PSA"
+  "unit": "PSA",
+  "amendable": "2023-07-15",
+  "amendable_text": "July 15, 2023",
+  "note": "Amendable date July 15, 2023 (entered by Rich, Dec 2026); the 10-K gives only the year."
  },
  {
   "ticker": "UAL",
@@ -244,7 +247,10 @@
   "source_title": "American pilots question CEO as contract talks begin",
   "source_name": "InsideFlyer",
   "confirmed": "2026-12-03",
-  "unit": "Mainline"
+  "unit": "Mainline",
+  "amendable": "2027-08-01",
+  "amendable_text": "August 1, 2027",
+  "note": "Amendable date August 1, 2027 (APA contract summary, Dec 2026); the 10-K gives only the year."
  },
  {
   "ticker": "UAL",
@@ -349,5 +355,203 @@
   "source_name": "Teamsters Airline Division",
   "confirmed": "2026-12-03",
   "unit": "Sun Country"
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Piedmont",
+  "group": "Flight Attendants",
+  "override": true,
+  "amendable": "2026-03-02",
+  "amendable_text": "March 2, 2026",
+  "note": "Amendable date March 2, 2026 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Flight Attendants",
+  "override": true,
+  "amendable": "2026-03-31",
+  "amendable_text": "March 31, 2026",
+  "note": "Amendable date March 31, 2026 (agreement cover (afaeagle.com), Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Pilots",
+  "override": true,
+  "amendable": "2029-07",
+  "amendable_text": "July 2029",
+  "note": "Amendable date July 2029 (Envoy (envoyair.com), Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "PSA",
+  "group": "Pilots",
+  "override": true,
+  "amendable": "2030-04-01",
+  "amendable_text": "April 1, 2030",
+  "note": "Amendable date April 1, 2030 (ALPA, Nov 4, 2026 extension (alpa.org); the 10-K still shows the old 2028 date, Dec 2026)."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Piedmont",
+  "group": "Pilots",
+  "override": true,
+  "amendable": "2029-07",
+  "amendable_text": "July 2029",
+  "note": "Amendable date July 2029 (ALPA, 2022 extension, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Flight Attendants",
+  "override": true,
+  "amendable": "2029-09-11",
+  "amendable_text": "September 11, 2029",
+  "note": "Amendable date September 11, 2029 (contract Section 40 (apfa.org), Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Passenger Service",
+  "override": true,
+  "amendable": "2026-02-15",
+  "amendable_text": "February 15, 2026",
+  "note": "Amendable date February 15, 2026 (agreement cover (cwalocals.org), Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Passenger Service",
+  "override": true,
+  "amendable": "2029-01-08",
+  "amendable_text": "January 8, 2029",
+  "note": "Amendable date January 8, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "PSA",
+  "group": "Mechanics and Related",
+  "override": true,
+  "amendable": "2027-09-06",
+  "amendable_text": "September 6, 2027",
+  "note": "Amendable date September 6, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Piedmont",
+  "group": "Mechanics and Related",
+  "override": true,
+  "amendable": "2026-10",
+  "amendable_text": "October 2026",
+  "note": "Amendable date October 2026 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Piedmont",
+  "group": "Stock Clerks",
+  "override": true,
+  "amendable": "2026-10",
+  "amendable_text": "October 2026",
+  "note": "Amendable date October 2026 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Flight Crew Training Instructors",
+  "override": true,
+  "amendable": "2031-01",
+  "amendable_text": "January 2031",
+  "note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Dispatchers",
+  "override": true,
+  "amendable": "2025-10",
+  "amendable_text": "October 2025",
+  "note": "Amendable date October 2025 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Fleet Service",
+  "override": true,
+  "amendable": "2026-10-01",
+  "amendable_text": "October 1, 2026",
+  "note": "Amendable date October 1, 2026 (TWU (twu.org), Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Mechanics and Related",
+  "override": true,
+  "amendable": "2027-05-12",
+  "amendable_text": "May 12, 2027",
+  "note": "Amendable date May 12, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "PSA",
+  "group": "Dispatchers",
+  "override": true,
+  "amendable": "2027-04-01",
+  "amendable_text": "April 1, 2027",
+  "note": "Amendable date April 1, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Fleet Service",
+  "override": true,
+  "amendable": "2027-06-26",
+  "amendable_text": "June 26, 2027",
+  "note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Flight Simulator Engineers",
+  "override": true,
+  "amendable": "2031-01",
+  "amendable_text": "January 2031",
+  "note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Maintenance Control Technicians",
+  "override": true,
+  "amendable": "2027-06-26",
+  "amendable_text": "June 26, 2027",
+  "note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Maintenance Training Instructors",
+  "override": true,
+  "amendable": "2027-06-26",
+  "amendable_text": "June 26, 2027",
+  "note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Mechanics and Related",
+  "override": true,
+  "amendable": "2027-06-26",
+  "amendable_text": "June 26, 2027",
+  "note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Mainline",
+  "group": "Stock Clerks",
+  "override": true,
+  "amendable": "2027-06-26",
+  "amendable_text": "June 26, 2027",
+  "note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year."
  }
 ]
