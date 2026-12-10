@@ -971,7 +971,7 @@ window.dash = (function () {
     <div class="am-bar">
       <select class="am-sel" id="lcarrier" aria-label="Carrier" data-source="labor_groups"></select>
       <select class="am-sel" id="lgroup" aria-label="Employee group" data-source="labor_groups"></select>
-      <select class="am-sel" id="lunion" aria-label="Union" data-source="labor_groups"></select>
+      <select class="am-sel" id="lunion" aria-label="Union" title="TWU and IAM include TWU-IAM groups; CWA and IBT include CWA-IBT" data-source="labor_groups"></select>
       <label class="am-chk"><input type="checkbox" id="lopen"> Past amendable date or active news only</label>
     </div>
 
@@ -2906,7 +2906,9 @@ dash.calc('dotpeer', {
   // each filter on its own, so a dropdown's counts can follow the other two filters
   const lfc = (P) => (r) => (P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier;
   const lfg = (P) => (r) => (P.lgroup || 'All') === 'All' || lgrp(r) === P.lgroup;
-  const lfu = (P) => (r) => (P.lunion || 'All') === 'All' || (r.union || '') === P.lunion;
+  // a joint union counts under each of its parts: TWU and IAM include TWU-IAM; CWA and IBT include CWA-IBT
+  const umatch = (r, u) => !!r.union && (r.union === u || r.union.split('-').includes(u));
+  const lfu = (P) => (r) => (P.lunion || 'All') === 'All' || umatch(r, P.lunion);
   const lpick = (P) => (r) => lfc(P)(r) && lfg(P)(r) && lfu(P)(r);
   const lfiltered = (P) => ['lcarrier', 'lgroup', 'lunion'].some((k) => (P[k] || 'All') !== 'All');
   const lwho = (P) => [(P.lcarrier || 'All') !== 'All' ? P.lcarrier : '', (P.lgroup || 'All') !== 'All' ? P.lgroup.toLowerCase() : '', (P.lunion || 'All') !== 'All' ? P.lunion : ''].filter(Boolean).join(', ');
@@ -3641,8 +3643,9 @@ dash.calc('dotpeer', {
       const gcount = d3.rollup(all.filter((r) => lfc(P)(r) && lfu(P)(r)), (v) => v.length, lgrp), gcur = P.lgroup || 'All';
       lgsel.replaceChildren(new Option('All employee groups', 'All'), ...LGROUPS.filter((g) => gcount.get(g) || g === gcur).map((g) => new Option(g + ' (' + (gcount.get(g) || 0) + ')', g)));
       lgsel.value = gcur;
-      const ucount = d3.rollup(all.filter((r) => r.union && lfc(P)(r) && lfg(P)(r)), (v) => v.length, (r) => r.union), ucur = P.lunion || 'All';
+      const ucur = P.lunion || 'All', upool = all.filter((r) => lfc(P)(r) && lfg(P)(r));
       const unions = [...new Set([...all.map((r) => r.union).filter(Boolean), ...(ucur !== 'All' ? [ucur] : [])])].sort((a, b) => a.localeCompare(b));
+      const ucount = new Map(unions.map((u) => [u, upool.filter((r) => umatch(r, u)).length]));
       lusel.replaceChildren(new Option('All unions', 'All'), ...unions.filter((u) => ucount.get(u) || u === ucur).map((u) => new Option(u + ' (' + (ucount.get(u) || 0) + ')', u)));
       lusel.value = ucur;
       let rows = all.filter(lpick(P));
