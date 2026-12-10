@@ -1558,9 +1558,9 @@
    "group": "Storekeepers",
    "union": "IAM",
    "employees": 1448,
-   "amendable_text": "2031",
-   "amendable": "2031",
-   "precision": "year",
+   "amendable_text": "July 1, 2031",
+   "amendable": "2031-07-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Storekeepers",
@@ -1578,7 +1578,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
+   "manual_note": "Amendable date July 1, 2031 (entered by Rich, Dec 2026): 2026-2031 agreement ratified Aug 19, 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1677,9 +1677,9 @@
    "group": "Fleet Tech Instructors",
    "union": "IAM",
    "employees": 162,
-   "amendable_text": "2031",
-   "amendable": "2031",
-   "precision": "year",
+   "amendable_text": "July 1, 2031",
+   "amendable": "2031-07-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Fleet Tech Instructors",
@@ -1697,7 +1697,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
+   "manual_note": "Amendable date July 1, 2031 (entered by Rich, Dec 2026): 2026-2031 agreement ratified Aug 19, 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1877,9 +1877,9 @@
    "group": "Maintenance Instructors",
    "union": "IAM",
    "employees": 53,
-   "amendable_text": "2031",
-   "amendable": "2031",
-   "precision": "year",
+   "amendable_text": "July 1, 2031",
+   "amendable": "2031-07-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Maintenance Instructors",
@@ -1897,7 +1897,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
+   "manual_note": "Amendable date July 1, 2031 (entered by Rich, Dec 2026): 2026-2031 agreement ratified Aug 19, 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1973,9 +1973,9 @@
    "group": "Security Officers",
    "union": "IAM",
    "employees": 50,
-   "amendable_text": "2031",
-   "amendable": "2031",
-   "precision": "year",
+   "amendable_text": "July 1, 2031",
+   "amendable": "2031-07-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Security Officers",
@@ -1993,7 +1993,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
+   "manual_note": "Amendable date July 1, 2031 (entered by Rich, Dec 2026): 2026-2031 agreement ratified Aug 19, 2026.",
    "union_events": [
     {
      "status": "Ratified",
