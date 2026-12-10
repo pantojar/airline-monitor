@@ -63,7 +63,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script src="vendor/d3.min.js"></script>
 <script>
 window.dash = (function () {
-  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lgroup: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null, pcols: 'overview' };
+  var DEFAULTS = { group: 'All', basis: 'lq', dbasis: 'ttm', inactive: false, carrier: 'DAL', tag: 'All', dgroup: 'All', dmetric: 'comp_fte', dcode: null, fuelcode: '', fuelrange: '2y', lcarrier: 'All', lgroup: 'All', lunion: 'All', lopen: false, cpiidx: 'cpiw', cpispan: '12m', cpifrom: null, cpito: null, h2h: 'DAL,UAL', lcasmreg: false, relview: 'mkt', relper: 'ttm', relmetric: 'ontime', relsel: 'DL,UA,AA,WN,AS', mkfrom: 'ytd', mksel: 'DAL,UAL,AAL,LUV,SPY,JETS', mkmode: 'tsr', mkone: 'DAL', fbcarea: null, fbcad: 2, fbcch: 2, fbcrate: '', fbchrs: '2080', fbcearn: 1, fbchc: '', tsarange: '1y', nmbscope: 'dash', rwwage: '30.00', rwfrom: null, pcols: 'overview' };
   var params = Object.assign({}, DEFAULTS, paramsFromLink()), calcs = {}, order = [], res = null, fns = [];
   var DATA = null, state = 'loading';
   function compute() {
@@ -971,6 +971,7 @@ window.dash = (function () {
     <div class="am-bar">
       <select class="am-sel" id="lcarrier" aria-label="Carrier" data-source="labor_groups"></select>
       <select class="am-sel" id="lgroup" aria-label="Employee group" data-source="labor_groups"></select>
+      <select class="am-sel" id="lunion" aria-label="Union" data-source="labor_groups"></select>
       <label class="am-chk"><input type="checkbox" id="lopen"> Past amendable date or active news only</label>
     </div>
 
@@ -2876,6 +2877,8 @@ dash.calc('dotpeer', {
   lsel.addEventListener('change', () => dash.setParams({ lcarrier: lsel.value }));
   const lgsel = document.getElementById('lgroup');
   lgsel.addEventListener('change', () => dash.setParams({ lgroup: lgsel.value }));
+  const lusel = document.getElementById('lunion');
+  lusel.addEventListener('change', () => dash.setParams({ lunion: lusel.value }));
   const lopen = document.getElementById('lopen');
   lopen.addEventListener('change', () => dash.setParams({ lopen: lopen.checked }));
   const LCAT = {
@@ -2900,8 +2903,13 @@ dash.calc('dotpeer', {
     if (/flight attendant|inflight/i.test(g)) return 'Flight attendants';
     return 'Other';
   };
-  const lpick = (P) => (r) => ((P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier) && ((P.lgroup || 'All') === 'All' || lgrp(r) === P.lgroup);
-  const lwho = (P) => [(P.lcarrier || 'All') !== 'All' ? P.lcarrier : '', (P.lgroup || 'All') !== 'All' ? P.lgroup.toLowerCase() : ''].filter(Boolean).join(', ');
+  // each filter on its own, so a dropdown's counts can follow the other two filters
+  const lfc = (P) => (r) => (P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier;
+  const lfg = (P) => (r) => (P.lgroup || 'All') === 'All' || lgrp(r) === P.lgroup;
+  const lfu = (P) => (r) => (P.lunion || 'All') === 'All' || (r.union || '') === P.lunion;
+  const lpick = (P) => (r) => lfc(P)(r) && lfg(P)(r) && lfu(P)(r);
+  const lfiltered = (P) => ['lcarrier', 'lgroup', 'lunion'].some((k) => (P[k] || 'All') !== 'All');
+  const lwho = (P) => [(P.lcarrier || 'All') !== 'All' ? P.lcarrier : '', (P.lgroup || 'All') !== 'All' ? P.lgroup.toLowerCase() : '', (P.lunion || 'All') !== 'All' ? P.lunion : ''].filter(Boolean).join(', ');
   // table sorting: null = default order (open contracts first, oldest amendable date first)
   let lSortCol = null, lSortDir = 1;
   const LSTATUS = Object.keys(LCAT);
@@ -3088,13 +3096,13 @@ dash.calc('dotpeer', {
     });
   }
   function contractCard(rows, P) {
-    const box = document.getElementById('cal-chart'), filtered = (P.lcarrier || 'All') !== 'All' || (P.lgroup || 'All') !== 'All';
+    const box = document.getElementById('cal-chart'), filtered = lfiltered(P);
     clearSvg(box); box.querySelectorAll(':scope > .am-board-box, :scope > .am-swipe').forEach((n) => n.remove());
     const card = document.getElementById('cal-card'), png = card.querySelector('.am-pngrow');
     const und = document.getElementById('cal-undated');
     if (!filtered) {
       document.getElementById('cal-h').textContent = 'Contract status board';
-      document.getElementById('cal-note').textContent = 'Every represented group, by carrier and employee group: its confirmed status and when its contract became or becomes amendable. Click a group to see it, with its sources, in the table above. Pick a carrier or employee group above to see a timeline instead.';
+      document.getElementById('cal-note').textContent = 'Every represented group, by carrier and employee group: its confirmed status and when its contract became or becomes amendable. Click a group to see it, with its sources, in the table above. Pick a carrier, employee group or union above to see a timeline instead.';
       document.getElementById('cal-legend').replaceChildren();
       if (png) png.hidden = true; und.hidden = true;
       board(box, rows);
@@ -3102,7 +3110,7 @@ dash.calc('dotpeer', {
     }
     document.getElementById('bd-cols').hidden = true;
     if (png) png.hidden = false;
-    const what = [(P.lgroup || 'All') !== 'All' ? P.lgroup : '', (P.lcarrier || 'All') !== 'All' ? P.lcarrier : ''].filter(Boolean).join(', ');
+    const what = [(P.lgroup || 'All') !== 'All' ? P.lgroup : '', (P.lunion || 'All') !== 'All' ? P.lunion : '', (P.lcarrier || 'All') !== 'All' ? P.lcarrier : ''].filter(Boolean).join(', ');
     document.getElementById('cal-h').textContent = 'Contract timeline: ' + what;
     document.getElementById('cal-note').textContent = 'One row per represented group. A bar runs from the amendable date to today for a contract that is open; a dot marks an upcoming amendable date, or a ratification. Hover for details; click a row to see it in the table above. Clear the filters to return to the status board.';
     const present = [...new Set(rows.map((r) => lcat(r.status)[0]))];
@@ -3629,10 +3637,14 @@ dash.calc('dotpeer', {
       lopen.checked = P.lopen === true;
       const recent = (r) => r.status_date && (Date.now() - new Date(r.status_date.length === 7 ? r.status_date + '-15' : r.status_date)) < 365 * 864e5;
       const active = (r) => r.open || (r.status_source !== '10-K' && recent(r) && r.status !== 'Ratified');
-      // employee-group choices, with how many groups each covers at the chosen carrier
-      const gcount = d3.rollup(all.filter((r) => (P.lcarrier || 'All') === 'All' || r.carrier === P.lcarrier), (v) => v.length, lgrp), gcur = P.lgroup || 'All';
+      // employee-group and union choices, each with how many groups it covers under the other filters
+      const gcount = d3.rollup(all.filter((r) => lfc(P)(r) && lfu(P)(r)), (v) => v.length, lgrp), gcur = P.lgroup || 'All';
       lgsel.replaceChildren(new Option('All employee groups', 'All'), ...LGROUPS.filter((g) => gcount.get(g) || g === gcur).map((g) => new Option(g + ' (' + (gcount.get(g) || 0) + ')', g)));
       lgsel.value = gcur;
+      const ucount = d3.rollup(all.filter((r) => r.union && lfc(P)(r) && lfg(P)(r)), (v) => v.length, (r) => r.union), ucur = P.lunion || 'All';
+      const unions = [...new Set([...all.map((r) => r.union).filter(Boolean), ...(ucur !== 'All' ? [ucur] : [])])].sort((a, b) => a.localeCompare(b));
+      lusel.replaceChildren(new Option('All unions', 'All'), ...unions.filter((u) => ucount.get(u) || u === ucur).map((u) => new Option(u + ' (' + (ucount.get(u) || 0) + ')', u)));
+      lusel.value = ucur;
       let rows = all.filter(lpick(P));
       if (P.lopen) rows = rows.filter(active);
       // tiles (respect the carrier and group filters, not the open-only toggle)
@@ -3683,7 +3695,8 @@ dash.calc('dotpeer', {
         else if (r.status_source === '10-Q' && r.filing_quote) src.textContent = '“' + r.filing_quote.slice(0, 220) + (r.filing_quote.length > 220 ? '…' : '') + '”';
         else if (r.footnote) src.textContent = r.footnote;
         if (r.open && r.status !== 'Ratified') tr.style.fontWeight = 'var(--cds-font-weight-medium)';
-        tr.append(td(r.carrier, 'l'), td(r.group, 'l wg'), td(r.union || '—', 'l am-hn wu'), td(r.employees ? d3.format(',')(r.employees) : '—'), td(amText(r), 'l'), st, td(r.status_changed ? dfmt(r.status_changed) : '—'), src);
+        const tu = td(r.union || '—', 'l am-hn wu'); if (r.union_full) tu.title = r.union_full;
+        tr.append(td(r.carrier, 'l'), td(r.group, 'l wg'), tu, td(r.employees ? d3.format(',')(r.employees) : '—'), td(amText(r), 'l'), st, td(r.status_changed ? dfmt(r.status_changed) : '—'), src);
         return tr;
       }));
     }

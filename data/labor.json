@@ -1195,7 +1195,7 @@
   {
    "unit": "United Airlines, Inc.",
    "group": "Flight Attendants",
-   "union": "Association of Flight Attendants (\"AFA\")",
+   "union": "AFA",
    "employees": 28220,
    "amendable_text": "August 2021",
    "amendable": "2021-08",
@@ -1280,12 +1280,13 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-05-12"
+   "status_changed": "2026-05-12",
+   "union_full": "Association of Flight Attendants (\"AFA\")"
   },
   {
    "unit": "United Airlines, Inc.",
    "group": "Fleet Service",
-   "union": "International Association of Machinists and Aerospace Workers (the \"IAM\")",
+   "union": "IAM",
    "employees": 16789,
    "amendable_text": "May 2025",
    "amendable": "2025-05",
@@ -1376,12 +1377,13 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26"
+   "status_changed": "2026-06-26",
+   "union_full": "International Association of Machinists and Aerospace Workers (the \"IAM\")"
   },
   {
    "unit": "United Airlines, Inc.",
    "group": "Pilots",
-   "union": "Air Line Pilots Association (\"ALPA\")",
+   "union": "ALPA",
    "employees": 17126,
    "amendable_text": "October 2027",
    "amendable": "2027-10",
@@ -1398,7 +1400,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01"
+   "status_changed": "2026-10-01",
+   "union_full": "Air Line Pilots Association (\"ALPA\")"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1499,7 +1502,7 @@
   {
    "unit": "United Airlines, Inc.",
    "group": "Technicians",
-   "union": "International Brotherhood of Teamsters (the \"IBT\")",
+   "union": "IBT",
    "employees": 10599,
    "amendable_text": "December 2024",
    "amendable": "2024-12",
@@ -1545,7 +1548,8 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-09-24"
+   "status_changed": "2026-09-24",
+   "union_full": "International Brotherhood of Teamsters (the \"IBT\")"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1646,7 +1650,7 @@
   {
    "unit": "United Airlines, Inc.",
    "group": "Dispatchers",
-   "union": "Professional Airline Flight Control Association",
+   "union": "PAFCA",
    "employees": 554,
    "amendable_text": "December 2024",
    "amendable": "2024-12",
@@ -1663,7 +1667,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2024-12-01"
+   "status_changed": "2024-12-01",
+   "union_full": "Professional Airline Flight Control Association"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -2064,7 +2069,7 @@
   {
    "unit": "Mainline",
    "group": "Pilots",
-   "union": "Allied Pilots Association (APA)",
+   "union": "APA",
    "employees": 14970,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2100,12 +2105,13 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-09-17"
+   "status_changed": "2026-09-17",
+   "union_full": "Allied Pilots Association (APA)"
   },
   {
    "unit": "Mainline",
    "group": "Flight Attendants",
-   "union": "Association of Professional Flight Attendants (APFA)",
+   "union": "APFA",
    "employees": 26400,
    "amendable_text": "2029",
    "amendable": "2029",
@@ -2122,12 +2128,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Association of Professional Flight Attendants (APFA)"
   },
   {
    "unit": "Mainline",
    "group": "Passenger Service",
-   "union": "Airline Customer Service Employee Association – Communications Workers of America and International Brotherhood of Teamsters (CWA-IBT)",
+   "union": "CWA-IBT",
    "employees": 13030,
    "amendable_text": "2029",
    "amendable": "2029",
@@ -2144,12 +2151,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Airline Customer Service Employee Association – Communications Workers of America and International Brotherhood of Teamsters (CWA-IBT)"
   },
   {
    "unit": "Mainline",
    "group": "Mechanics and Related",
-   "union": "Transport Workers Union and International Association of Machinists & Aerospace Workers (TWU-IAM Association)",
+   "union": "TWU-IAM",
    "employees": 13040,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2166,12 +2174,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "Transport Workers Union and International Association of Machinists & Aerospace Workers (TWU-IAM Association)"
   },
   {
    "unit": "Mainline",
    "group": "Fleet Service",
-   "union": "TWU-IAM Association",
+   "union": "TWU-IAM",
    "employees": 19460,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2188,12 +2197,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "TWU-IAM Association"
   },
   {
    "unit": "Mainline",
    "group": "Stock Clerks",
-   "union": "TWU-IAM Association",
+   "union": "TWU-IAM",
    "employees": 2090,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2210,12 +2220,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "TWU-IAM Association"
   },
   {
    "unit": "Mainline",
    "group": "Flight Simulator Engineers",
-   "union": "TWU-IAM Association",
+   "union": "TWU-IAM",
    "employees": 150,
    "amendable_text": "2030",
    "amendable": "2030",
@@ -2232,12 +2243,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "TWU-IAM Association"
   },
   {
    "unit": "Mainline",
    "group": "Maintenance Control Technicians",
-   "union": "TWU-IAM Association",
+   "union": "TWU-IAM",
    "employees": 190,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2254,12 +2266,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "TWU-IAM Association"
   },
   {
    "unit": "Mainline",
    "group": "Maintenance Training Instructors",
-   "union": "TWU-IAM Association",
+   "union": "TWU-IAM",
    "employees": 100,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2276,12 +2289,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "TWU-IAM Association"
   },
   {
    "unit": "Mainline",
    "group": "Dispatchers",
-   "union": "Professional Airline Flight Control Association (PAFCA)",
+   "union": "PAFCA",
    "employees": 570,
    "amendable_text": "October 2031",
    "amendable": "2031-10",
@@ -2327,12 +2341,13 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-27"
+   "status_changed": "2026-10-27",
+   "union_full": "Professional Airline Flight Control Association (PAFCA)"
   },
   {
    "unit": "Mainline",
    "group": "Flight Crew Training Instructors",
-   "union": "Transport Workers Union (TWU)",
+   "union": "TWU",
    "employees": 350,
    "amendable_text": "2031",
    "amendable": "2031",
@@ -2349,12 +2364,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Transport Workers Union (TWU)"
   },
   {
    "unit": "Envoy",
    "group": "Pilots",
-   "union": "Air Line Pilots Associations (ALPA)",
+   "union": "ALPA",
    "employees": 2330,
    "amendable_text": "2029",
    "amendable": "2029",
@@ -2371,12 +2387,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Air Line Pilots Associations (ALPA)"
   },
   {
    "unit": "Envoy",
    "group": "Flight Attendants",
-   "union": "Association of Flight Attendants-CWA (AFA)",
+   "union": "AFA",
    "employees": 2350,
    "amendable_text": "2026",
    "amendable": "2026",
@@ -2393,7 +2410,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-01-01"
+   "status_changed": "2025-01-01",
+   "union_full": "Association of Flight Attendants-CWA (AFA)"
   },
   {
    "unit": "Envoy",
@@ -2530,7 +2548,7 @@
   {
    "unit": "Envoy",
    "group": "Passenger Service",
-   "union": "Communications Workers of America (CWA)",
+   "union": "CWA",
    "employees": 7730,
    "amendable_text": "2026",
    "amendable": "2026",
@@ -2547,7 +2565,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-01-01"
+   "status_changed": "2025-01-01",
+   "union_full": "Communications Workers of America (CWA)"
   },
   {
    "unit": "Piedmont",
@@ -2596,7 +2615,7 @@
   {
    "unit": "Piedmont",
    "group": "Mechanics and Related",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": 540,
    "amendable_text": "2026",
    "amendable": "2026",
@@ -2613,7 +2632,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-01-01"
+   "status_changed": "2025-01-01",
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "unit": "Piedmont",
@@ -2811,7 +2831,7 @@
   {
    "unit": "PSA",
    "group": "Mechanics and Related",
-   "union": "International Association of Machinists & Aerospace Workers (IAM)",
+   "union": "IAM",
    "employees": 780,
    "amendable_text": "2027",
    "amendable": "2027",
@@ -2828,7 +2848,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "International Association of Machinists & Aerospace Workers (IAM)"
   },
   {
    "unit": "PSA",
@@ -2973,7 +2994,7 @@
   {
    "unit": null,
    "group": "Pilots",
-   "union": "Southwest Airlines Pilots' Association (“SWAPA”)",
+   "union": "SWAPA",
    "employees": 10321,
    "amendable_text": "Amendable January 2029",
    "amendable": "2029-01",
@@ -2990,12 +3011,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Southwest Airlines Pilots' Association (“SWAPA”)"
   },
   {
    "unit": null,
    "group": "Flight Attendants",
-   "union": "Transportation Workers of America, AFL-CIO, Local 556 (“TWU 556”)",
+   "union": "TWU",
    "employees": 21197,
    "amendable_text": "Amendable May 2028",
    "amendable": "2028-05",
@@ -3012,12 +3034,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-03"
+   "status_changed": "2026-12-03",
+   "union_full": "Transportation Workers of America, AFL-CIO, Local 556 (“TWU 556”)"
   },
   {
    "unit": null,
    "group": "Material Specialists (formerly known as Stock Clerks)",
-   "union": "International Brotherhood of Teamsters, Local 19 (“IBT 19”)",
+   "union": "IBT",
    "employees": 474,
    "amendable_text": "Amendable October 2026",
    "amendable": "2026-10",
@@ -3034,12 +3057,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01"
+   "status_changed": "2026-10-01",
+   "union_full": "International Brotherhood of Teamsters, Local 19 (“IBT 19”)"
   },
   {
    "unit": null,
    "group": "Ramp, Operations, Provisioning, Freight Agents",
-   "union": "Transport Workers Union Local 555 (“TWU 555”)",
+   "union": "TWU",
    "employees": 17565,
    "amendable_text": "Amendable March 2029",
    "amendable": "2029-03",
@@ -3056,12 +3080,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Transport Workers Union Local 555 (“TWU 555”)"
   },
   {
    "unit": null,
    "group": "Flight Simulator Technicians",
-   "union": "IBT 19",
+   "union": "IBT",
    "employees": 53,
    "amendable_text": "Amendable September 2028",
    "amendable": "2028-09",
@@ -3078,12 +3103,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "IBT 19"
   },
   {
    "unit": null,
    "group": "Flight Crew Training Instructors",
-   "union": "Transportation Workers of America, AFL-CIO, Local 557 (“TWU 557”)",
+   "union": "TWU",
    "employees": 205,
    "amendable_text": "Amendable January 2027",
    "amendable": "2027-01",
@@ -3100,12 +3126,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "Transportation Workers of America, AFL-CIO, Local 557 (“TWU 557”)"
   },
   {
    "unit": null,
    "group": "Dispatchers",
-   "union": "Transportation Workers of America, AFL-CIO, Local 550 (“TWU 550”)",
+   "union": "TWU",
    "employees": 508,
    "amendable_text": "Amendable June 2027",
    "amendable": "2027-06",
@@ -3122,7 +3149,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-06-01"
+   "status_changed": "2026-06-01",
+   "union_full": "Transportation Workers of America, AFL-CIO, Local 550 (“TWU 550”)"
   },
   {
    "unit": null,
@@ -3168,7 +3196,7 @@
   {
    "unit": null,
    "group": "Mechanics & Related Employees",
-   "union": "Aircraft Mechanics Fraternal Association (“AMFA”)",
+   "union": "AMFA",
    "employees": 2999,
    "amendable_text": "Amendable August 2027",
    "amendable": "2027-08",
@@ -3241,7 +3269,8 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-11-20"
+   "status_changed": "2026-11-20",
+   "union_full": "Aircraft Mechanics Fraternal Association (“AMFA”)"
   },
   {
    "unit": null,
@@ -3268,7 +3297,7 @@
   {
    "unit": null,
    "group": "Customer Service Agents, Customer Representatives, and Source of Support Representatives",
-   "union": "International Association of Machinists and Aerospace Workers, AFL-CIO (“IAM 142”)",
+   "union": "IAM",
    "employees": 6798,
    "amendable_text": "Amendable December 2027",
    "amendable": "2027-12",
@@ -3285,12 +3314,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-01"
+   "status_changed": "2026-12-01",
+   "union_full": "International Association of Machinists and Aerospace Workers, AFL-CIO (“IAM 142”)"
   },
   {
    "unit": null,
    "group": "Meteorologists",
-   "union": "TWU 550",
+   "union": "TWU",
    "employees": 15,
    "amendable_text": "Amendable May 2028",
    "amendable": "2028-05",
@@ -3307,12 +3337,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "TWU 550"
   },
   {
    "unit": "Alaska",
    "group": "Pilots",
-   "union": "Air Line Pilots Association, International (ALPA)",
+   "union": "ALPA",
    "employees": 3360,
    "amendable_text": "Amendable 3/2/2027",
    "amendable": "2027-03-02",
@@ -3329,12 +3360,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-02"
+   "status_changed": "2026-03-02",
+   "union_full": "Air Line Pilots Association, International (ALPA)"
   },
   {
    "unit": "Alaska",
    "group": "Flight attendants",
-   "union": "Association of Flight Attendants (AFA)",
+   "union": "AFA",
    "employees": 7164,
    "amendable_text": "Amendable 2/28/2028",
    "amendable": "2028-02-28",
@@ -3351,12 +3383,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-02"
+   "status_changed": "2026-12-02",
+   "union_full": "Association of Flight Attendants (AFA)"
   },
   {
    "unit": "Alaska",
    "group": "Ramp service and stock clerks",
-   "union": "International Association of Machinists and Aerospace Workers (IAM)",
+   "union": "IAM",
    "employees": 911,
    "amendable_text": "Amendable 9/27/2026",
    "amendable": "2026-09-27",
@@ -3373,7 +3406,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-09-27"
+   "status_changed": "2026-09-27",
+   "union_full": "International Association of Machinists and Aerospace Workers (IAM)"
   },
   {
    "unit": "Alaska",
@@ -3400,7 +3434,7 @@
   {
    "unit": "Alaska",
    "group": "Technicians and related",
-   "union": "Aircraft Mechanics Fraternal Association (AMFA)",
+   "union": "AMFA",
    "employees": 1046,
    "amendable_text": "Amendable 10/17/2028",
    "amendable": "2028-10-17",
@@ -3417,12 +3451,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Aircraft Mechanics Fraternal Association (AMFA)"
   },
   {
    "unit": "Alaska",
    "group": "Dispatchers",
-   "union": "Transport Workers Union of America (TWU)",
+   "union": "TWU",
    "employees": 114,
    "amendable_text": "Amendable 3/24/2027",
    "amendable": "2027-03-24",
@@ -3439,7 +3474,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-24"
+   "status_changed": "2026-03-24",
+   "union_full": "Transport Workers Union of America (TWU)"
   },
   {
    "unit": "Hawaiian",
@@ -3554,7 +3590,7 @@
   {
    "unit": "Horizon",
    "group": "Pilots",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": 662,
    "amendable_text": "Amendable 12/31/2024",
    "amendable": "2024-12-31",
@@ -3619,7 +3655,8 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-11-06"
+   "status_changed": "2026-11-06",
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "unit": "Horizon",
@@ -3787,7 +3824,7 @@
   {
    "unit": null,
    "group": "Pilots",
-   "union": "Air Line Pilots Association (ALPA)",
+   "union": "ALPA",
    "employees": 4251,
    "amendable_text": "February 1, 2025",
    "amendable": "2025-02-01",
@@ -3804,12 +3841,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-02-01"
+   "status_changed": "2025-02-01",
+   "union_full": "Air Line Pilots Association (ALPA)"
   },
   {
    "unit": null,
    "group": "Pilot instructors",
-   "union": "Transport Workers Union (TWU)",
+   "union": "TWU",
    "employees": 24,
    "amendable_text": "N/A",
    "amendable": null,
@@ -3826,12 +3864,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Transport Workers Union (TWU)"
   },
   {
    "unit": null,
    "group": "Inflight",
-   "union": "Transport Workers Union (TWU)",
+   "union": "TWU",
    "employees": 5369,
    "amendable_text": "December 13, 2026",
    "amendable": "2026-12-13",
@@ -3848,12 +3887,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12-13"
+   "status_changed": "2025-12-13",
+   "union_full": "Transport Workers Union (TWU)"
   },
   {
    "unit": null,
    "group": "Pilots",
-   "union": "Air Line Pilots Association (“ALPA”)",
+   "union": "ALPA",
    "employees": null,
    "amendable_text": "January 2024",
    "amendable": "2024-01",
@@ -3871,12 +3911,13 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-30"
+   "status_changed": "2026-10-30",
+   "union_full": "Air Line Pilots Association (“ALPA”)"
   },
   {
    "unit": null,
    "group": "Flight Attendants",
-   "union": "Association of Flight Attendants (“AFA-CWA”)",
+   "union": "AFA",
    "employees": null,
    "amendable_text": "May 2024",
    "amendable": "2024-05",
@@ -3967,12 +4008,13 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-23"
+   "status_changed": "2026-10-23",
+   "union_full": "Association of Flight Attendants (“AFA-CWA”)"
   },
   {
    "unit": null,
    "group": "Aircraft Technicians",
-   "union": "International Brotherhood of Teamsters (“IBT”)",
+   "union": "IBT",
    "employees": null,
    "amendable_text": "May 2025",
    "amendable": "2025-05",
@@ -4012,7 +4054,8 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-09"
+   "status_changed": "2026-09",
+   "union_full": "International Brotherhood of Teamsters (“IBT”)"
   },
   {
    "unit": null,
@@ -4039,7 +4082,7 @@
   {
    "unit": null,
    "group": "Dispatchers",
-   "union": "Transport Workers Union (“TWU”)",
+   "union": "TWU",
    "employees": null,
    "amendable_text": "August 2028",
    "amendable": "2028-08",
@@ -4056,7 +4099,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Transport Workers Union (“TWU”)"
   },
   {
    "unit": null,
@@ -4106,7 +4150,7 @@
    "ticker": "ALGT",
    "unit": null,
    "group": "Pilots",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": null,
    "amendable_text": null,
    "amendable": "2028-07",
@@ -4181,13 +4225,14 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-08"
+   "status_changed": "2026-08",
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "ticker": "ALGT",
    "unit": null,
    "group": "Flight attendants",
-   "union": "Transport Workers Union (TWU)",
+   "union": "TWU",
    "employees": null,
    "amendable_text": null,
    "amendable": "2029-04-15",
@@ -4204,13 +4249,14 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Transport Workers Union (TWU)"
   },
   {
    "ticker": "ALGT",
    "unit": null,
    "group": "Mechanics",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": null,
    "amendable_text": null,
    "amendable": "2028-10-31",
@@ -4227,13 +4273,14 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "ticker": "ALGT",
    "unit": null,
    "group": "Dispatchers",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": null,
    "amendable_text": null,
    "amendable": "2026-05",
@@ -4250,7 +4297,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-05-01"
+   "status_changed": "2026-05-01",
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "ticker": "SKYW",
@@ -4300,7 +4348,7 @@
    "ticker": "RJET",
    "unit": null,
    "group": "Flight attendants",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": null,
    "amendable_text": null,
    "amendable": "2027-01",
@@ -4327,7 +4375,8 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "ticker": "RJET",
@@ -4356,7 +4405,7 @@
    "unit": null,
    "group": "Dispatchers",
    "group_raw": "Dispatchers",
-   "union": "Transport Workers Union (TWU)",
+   "union": "TWU",
    "employees": null,
    "amendable_text": "First contract",
    "amendable": null,
@@ -4379,14 +4428,15 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-02-26"
+   "status_changed": "2026-02-26",
+   "union_full": "Transport Workers Union (TWU)"
   },
   {
    "ticker": "ALGT",
    "unit": "Sun Country",
    "group": "Pilots",
    "group_raw": "Pilots",
-   "union": "Air Line Pilots Association (ALPA)",
+   "union": "ALPA",
    "employees": 682,
    "amendable_text": "December 2025",
    "amendable": "2025-12",
@@ -4403,14 +4453,15 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12-01"
+   "status_changed": "2025-12-01",
+   "union_full": "Air Line Pilots Association (ALPA)"
   },
   {
    "ticker": "ALGT",
    "unit": "Sun Country",
    "group": "Flight Attendants",
    "group_raw": "Flight Attendants",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": 753,
    "amendable_text": "February 2030",
    "amendable": "2030-02",
@@ -4427,14 +4478,15 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   },
   {
    "ticker": "ALGT",
    "unit": "Sun Country",
    "group": "Dispatchers",
    "group_raw": "Dispatchers",
-   "union": "Transport Workers Union (TWU)",
+   "union": "TWU",
    "employees": 36,
    "amendable_text": "February 2030",
    "amendable": "2030-02",
@@ -4451,14 +4503,15 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null
+   "status_changed": null,
+   "union_full": "Transport Workers Union (TWU)"
   },
   {
    "ticker": "ALGT",
    "unit": "Sun Country",
    "group": "Technicians and Related",
    "group_raw": "Technicians and Related",
-   "union": "Aircraft Mechanics Fraternal Association (AMFA)",
+   "union": "AMFA",
    "employees": 202,
    "amendable_text": "Not stated",
    "amendable": null,
@@ -4475,14 +4528,15 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12"
+   "status_changed": "2025-12",
+   "union_full": "Aircraft Mechanics Fraternal Association (AMFA)"
   },
   {
    "ticker": "ALGT",
    "unit": "Sun Country",
    "group": "Fleet Service (below the wing)",
    "group_raw": "Fleet Service (below the wing)",
-   "union": "International Brotherhood of Teamsters (IBT)",
+   "union": "IBT",
    "employees": 505,
    "amendable_text": "November 2028",
    "amendable": "2028-11",
@@ -4516,7 +4570,8 @@
     "source": "Teamsters Airline Division",
     "date": "2025-11-10"
    },
-   "manual_note": null
+   "manual_note": null,
+   "union_full": "International Brotherhood of Teamsters (IBT)"
   }
  ]
 }

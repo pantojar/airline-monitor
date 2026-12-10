@@ -509,6 +509,8 @@ def update_labor(root, meta, ua, carriers, force=False):
     for row in groups:
         if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):
             row["open"] = False
+    # short, standard union names for display and the Union filter (matching above used the full names)
+    shorten_unions(groups, root)
     stamp_status_changes(groups, prev.get("groups", []))
     out = {"generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
            "companies": companies, "groups": groups}
@@ -516,6 +518,48 @@ def update_labor(root, meta, ua, carriers, force=False):
         json.dump(out, f, indent=1, ensure_ascii=False)
     meta["labor"] = {"at": out["generated"], "groups": len(groups), "errors": errors, "union_sites": ureport}
     return True
+
+
+def _fold(name):
+    """Compare union names ignoring curly vs straight quotes and spacing."""
+    return re.sub(r"\s+", " ", str(name or "").translate(str.maketrans("“”‘’–—", "\"\"''--"))).strip()
+
+
+def load_union_names(root):
+    try:
+        names = json.load(open(os.path.join(root, "config", "union_names.json"), encoding="utf-8")).get("names", {})
+    except (FileNotFoundError, json.JSONDecodeError):
+        names = {}
+    return {_fold(k): v for k, v in names.items()}
+
+
+def short_union(name, names):
+    """The short union name shown on the site (config/union_names.json), e.g. "International Brotherhood of
+    Teamsters, Local 19 ("IBT 19")" -> "IBT". A name not listed: the abbreviation in its parentheses, or the
+    name itself if it is already short, without "the", quotes, local numbers or a trailing "Association"."""
+    f = _fold(name)
+    if not f:
+        return ""
+    if f in names:
+        return names[f]
+    m = re.search(r"\(\s*(?:the\s+)?\"?([^()\"]+?)\"?\s*\)\s*$", f, re.I)
+    s = m.group(1) if m else f
+    if not m and (len(s) > 24 or re.search(r"\b[a-z]{3,}\b", s)):
+        return f  # a long name with no abbreviation: leave it for config/union_names.json
+    s = re.sub(r"\s+Association$", "", s.strip())
+    s = re.sub(r"\s+(?:Local\s+)?\d+$", "", s)
+    s = re.sub(r"^AFA-CWA$", "AFA", s)
+    return s
+
+
+def shorten_unions(groups, root):
+    names = load_union_names(root)
+    for row in groups:
+        full = row.get("union_full") or row.get("union") or ""
+        short = short_union(full, names)
+        row["union"] = short
+        if full and full != short:
+            row["union_full"] = full
 
 
 def override_matches(row, m):
@@ -574,6 +618,7 @@ def apply_reviews(root, meta):
     before = json.dumps(data["groups"], sort_keys=True)
     prev = json.loads(before)
     apply_overrides(data["groups"], manual, dt.date.today())
+    shorten_unions(data["groups"], root)
     done = load_reviews(root)
     for row in data["groups"]:
         if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):
