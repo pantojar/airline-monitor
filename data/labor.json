@@ -1385,9 +1385,9 @@
    "group": "Pilots",
    "union": "ALPA",
    "employees": 17126,
-   "amendable_text": "October 2027",
-   "amendable": "2027-10",
-   "precision": "month",
+   "amendable_text": "September 30, 2027",
+   "amendable": "2027-09-30",
+   "precision": "day",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Pilots",
@@ -1401,7 +1401,8 @@
    "signals": [],
    "signal": null,
    "status_changed": "2026-10-01",
-   "union_full": "Air Line Pilots Association (\"ALPA\")"
+   "union_full": "Air Line Pilots Association (\"ALPA\")",
+   "manual_note": "Amendable date September 30, 2027 (ALPA, Sept 29, 2023 ratification release; the 10-K says October 2027, Dec 2026)."
   },
   {
    "unit": "United Airlines, Inc.",
@@ -3019,9 +3020,9 @@
    "group": "Pilots",
    "union": "SWAPA",
    "employees": 10321,
-   "amendable_text": "Amendable January 2029",
-   "amendable": "2029-01",
-   "precision": "month",
+   "amendable_text": "January 1, 2029",
+   "amendable": "2029-01-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Pilots",
@@ -3035,7 +3036,8 @@
    "signals": [],
    "signal": null,
    "status_changed": null,
-   "union_full": "Southwest Airlines Pilots' Association (“SWAPA”)"
+   "union_full": "Southwest Airlines Pilots' Association (“SWAPA”)",
+   "manual_note": "Amendable date January 1, 2029 (SWAPA Fast Facts; the 10-K says January 2029, Dec 2026)."
   },
   {
    "unit": null,

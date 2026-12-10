@@ -562,5 +562,23 @@
   "amendable": "2029-09-01",
   "amendable_text": "September 1, 2029",
   "note": "Amendable date September 1, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year."
+ },
+ {
+  "ticker": "UAL",
+  "unit": "United Airlines, Inc.",
+  "group": "Pilots",
+  "override": true,
+  "amendable": "2027-09-30",
+  "amendable_text": "September 30, 2027",
+  "note": "Amendable date September 30, 2027 (ALPA, Sept 29, 2023 ratification release; the 10-K says October 2027, Dec 2026)."
+ },
+ {
+  "ticker": "LUV",
+  "unit": null,
+  "group": "Pilots",
+  "override": true,
+  "amendable": "2029-01-01",
+  "amendable_text": "January 1, 2029",
+  "note": "Amendable date January 1, 2029 (SWAPA Fast Facts; the 10-K says January 2029, Dec 2026)."
  }
 ]
