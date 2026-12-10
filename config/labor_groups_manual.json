@@ -719,5 +719,14 @@
     "source_title": "NMB certification, Republic Airways Mechanics and Related Employees (R-7676)",
     "source_name": "NMB",
     "note": "Newly organized; about 696 employees at Republic per the NMB (plus Mesa's mechanics in the merger)."
+  },
+  {
+    "ticker": "LUV",
+    "group": "Material Specialists (formerly known as Stock Clerks)",
+    "override": true,
+    "status": "Tentative agreement",
+    "status_date": "2026-12-09",
+    "status_note": "Teamsters reached a tentative agreement with Southwest on a three-year contract extension: 3% raises each January 1 from 2027 through 2029, longevity top-out moved from 23 to 19 completed years, no work rule changes. If ratified, amendable January 1, 2030. Voting instructions to follow.",
+    "note": "Teamsters Airline Division letter to members, December 9, 2026 (shared by Rich). The amendable date stays at the current contract's October 2026 until the extension is ratified."
   }
 ]
