@@ -1,0 +1,34 @@
+name: Search 10-Ks
+
+# Manual research helper: pulls every 10-K for one company and saves the sentences about
+# contract ratifications and agreements as a downloadable file (no site data changes).
+on:
+  workflow_dispatch:
+    inputs:
+      cik:
+        description: "SEC CIK number (American Airlines Group = 6201)"
+        default: "6201"
+      ticker:
+        description: "Label for the output file"
+        default: "AAL"
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Search 10-Ks
+        env:
+          SEC_CONTACT: ${{ vars.SEC_CONTACT }}
+        run: python scripts/tools/ratification_search.py "${{ inputs.cik }}" "${{ inputs.ticker }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ratification-${{ inputs.ticker }}
+          path: out/
