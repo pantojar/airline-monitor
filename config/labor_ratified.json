@@ -622,9 +622,8 @@
    "ticker": "ULCC",
    "unit": null,
    "group": "Dispatchers",
-   "ratified": null,
-   "note": "Last found Dec 8, 2016; the 2028 amendable date suggests a newer contract",
-   "source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/"
+   "ratified": "2023-08",
+   "note": "Ratified August 2023 (from Rich); five-year term to August 2028"
   },
   {
    "ticker": "ALK",
