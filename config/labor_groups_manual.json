@@ -630,9 +630,9 @@
     "ticker": "ULCC",
     "group": "Aircraft Technicians",
     "override": true,
-    "amendable": "2031",
-    "amendable_text": "2031",
-    "note": "Amendable date 2031: five-year agreement ratified Sept 16, 2026 (Teamsters). Checked Dec 2026."
+    "amendable": "2031-09",
+    "amendable_text": "September 2031",
+    "note": "Amendable date September 2031 (entered by Rich, Dec 2026): five-year agreement ratified Sept 16, 2026 (Teamsters)."
   },
   {
     "ticker": "LUV",

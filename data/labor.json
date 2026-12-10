@@ -4049,9 +4049,9 @@
    "group": "Aircraft Technicians",
    "union": "IBT",
    "employees": null,
-   "amendable_text": "2031",
-   "amendable": "2031",
-   "precision": "year",
+   "amendable_text": "September 2031",
+   "amendable": "2031-09",
+   "precision": "month",
    "footnote": "Our collective bargaining agreements with our aircraft technicians, represented by IBT, were still amendable as of December 31, 2025. Pursuant to the RLA, the parties continue to be bound by the existing agreements as negotiations continue.",
    "ticker": "ULCC",
    "group_raw": "Aircraft Technicians",
@@ -4089,7 +4089,7 @@
    "signal": null,
    "status_changed": "2026-09",
    "union_full": "International Brotherhood of Teamsters (“IBT”)",
-   "manual_note": "Amendable date 2031: five-year agreement ratified Sept 16, 2026 (Teamsters). Checked Dec 2026."
+   "manual_note": "Amendable date September 2031 (entered by Rich, Dec 2026): five-year agreement ratified Sept 16, 2026 (Teamsters)."
   },
   {
    "unit": null,
