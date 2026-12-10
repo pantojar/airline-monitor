@@ -2430,9 +2430,9 @@
    "group": "Ground School Instructors",
    "union": "TWU",
    "employees": 10,
-   "amendable_text": "2027",
-   "amendable": "2027",
-   "precision": "year",
+   "amendable_text": "July 26, 2027",
+   "amendable": "2027-07-26",
+   "precision": "day",
    "footnote": null,
    "ticker": "AAL",
    "group_raw": "Ground School Instructors",
@@ -2445,7 +2445,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "manual_note": "Amendable date July 26, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year."
   },
   {
    "unit": "Envoy",
@@ -2475,9 +2476,9 @@
    "group": "Stock Clerks",
    "union": "TWU",
    "employees": 140,
-   "amendable_text": "2027",
-   "amendable": "2027",
-   "precision": "year",
+   "amendable_text": "May 12, 2027",
+   "amendable": "2027-05-12",
+   "precision": "day",
    "footnote": null,
    "ticker": "AAL",
    "group_raw": "Stock Clerks",
@@ -2490,7 +2491,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01"
+   "status_changed": "2026-01-01",
+   "manual_note": "Amendable date May 12, 2027: covered by the Mechanics and Related agreement (entered by Rich, Dec 2026); the 10-K gives only the year."
   },
   {
    "unit": "Envoy",
