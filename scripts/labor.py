@@ -533,6 +533,10 @@ def load_union_names(root):
     return {_fold(k): v for k, v in names.items()}
 
 
+# names that always mean one union, whatever else the 10-K adds around them
+UNION_RULES = [(r"Professional Airline Flight Control Association", "PAFCA")]
+
+
 def short_union(name, names):
     """The short union name shown on the site (config/union_names.json), e.g. "International Brotherhood of
     Teamsters, Local 19 ("IBT 19")" -> "IBT". A name not listed: the abbreviation in its parentheses, or the
@@ -542,6 +546,9 @@ def short_union(name, names):
         return ""
     if f in names:
         return names[f]
+    for pat, short in UNION_RULES:  # unions whose 10-K names carry no abbreviation
+        if re.search(pat, f, re.I):
+            return short
     m = re.search(r"\(\s*(?:the\s+)?\"?([^()\"]+?)\"?\s*\)\s*$", f, re.I)
     s = m.group(1) if m else f
     if not m and (len(s) > 24 or re.search(r"\b[a-z]{3,}\b", s)):
