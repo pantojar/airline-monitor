@@ -3098,12 +3098,12 @@ dash.calc('dotpeer', {
     const lo0 = d3.min(list, (r) => start(r) || end(r)), hi0 = d3.max(list, end);
     const lo = d3.utcYear.floor(new Date(Math.max(+lo0, now - 12 * yr)));
     const hi = d3.utcYear.ceil(new Date(Math.min(Math.max(+hi0, +now + yr), +now + 7 * yr)));
-    const x = d3.scaleUtc([lo, hi], [lw + 6, W - 10]);
+    const x = d3.scaleUtc([lo, hi], [lw + (stacked ? 12 : 6), W - 10]);
     const cx = (d) => x(new Date(Math.max(+lo, Math.min(+hi, +d))));
     const ticks = x.ticks(d3.utcYear.every(1)), step = ticks.length > 1 ? Math.ceil(36 / (x(ticks[1]) - x(ticks[0]))) : 1;
     ticks.forEach((tk, i) => {
       svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', top - 4).attr('y2', H - 20).attr('stroke', 'var(--cds-chart-grid)');
-      if (i % step === 0) svg.append('text').attr('x', x(tk)).attr('y', H - 5).attr('text-anchor', x(tk) > W - 24 ? 'end' : 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(tk));
+      if (i % step === 0) svg.append('text').attr('x', x(tk)).attr('y', H - 5).attr('text-anchor', x(tk) > W - 24 ? 'end' : x(tk) < 24 ? 'start' : 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(tk));
     });
     const tp = tip(box), sc = () => box.clientWidth / W;
     const yrs = (a, b) => d3.format('.1f')((b - a) / yr) + ' yrs';
@@ -3129,11 +3129,21 @@ dash.calc('dotpeer', {
       } else g.append('circle').attr('cx', cx(e0)).attr('cy', ty).attr('r', 6).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--c2)').attr('stroke-width', 2.5);
       const left = Math.round((e0 - now) / mo);
       const note = (s0 ? bdMonth(r.ratified) + ' – ' : 'Not on file – ') + bdMonth(r.amendable) + (s0 ? ' · ' + yrs(s0, e0) : '') + (open ? ' · open ' + Math.round((now - e0) / mo) + ' mo' : '');
-      let nx = Math.max(cx(e0), open ? x(now) : 0) + 12, ny = ty + 4, anchor = 'start';
-      if (stacked) { nx = 0; ny = y0 + 46; }
-      else if (nx + textW(svg, note) > W - 4) { anchor = 'end'; nx = (s0 ? cx(s0) : cx(e0)) - 12; }
-      if (!stacked && anchor === 'end' && nx - textW(svg, note) < lw) { anchor = 'start'; nx = lw + 8; ny = ty - 10; }
-      g.append('text').attr('x', nx).attr('y', ny).attr('text-anchor', anchor).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(stacked ? fitText(svg, note, W - 4) : note);
+      const cap = (t, x0, anchor, y = ty + 4) => g.append('text').attr('x', x0).attr('y', y).attr('text-anchor', anchor).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(t);
+      if (stacked) cap(fitText(svg, note, W - 4), 0, 'start', y0 + 46);
+      else {
+        // ratification date to the left of the navy dot, amendable date (with the term) to the right of the orange one
+        const right = bdMonth(r.amendable) + (s0 ? ' · ' + yrs(s0, e0) : '') + (open ? ' · open ' + Math.round((now - e0) / mo) + ' mo' : '');
+        const rw = textW(svg, right), rx = Math.max(cx(e0), open ? x(now) : 0) + 12;
+        let leftEnd = cx(e0) - 12; // room inside the bar, for a ratification date that can't sit left of its dot
+        if (rx + rw <= W - 4) cap(right, rx, 'start');
+        else { cap(right, cx(e0) - 12, 'end'); leftEnd -= rw + 10; }
+        if (s0) {
+          const lt = bdMonth(r.ratified), lw2 = textW(svg, lt);
+          if (cx(s0) - 12 - lw2 >= lw + 4) cap(lt, cx(s0) - 12, 'end');
+          else if (cx(s0) + 12 + lw2 < leftEnd - 6) cap(lt, cx(s0) + 12, 'start');
+        }
+      }
       const tipRows = [
         { name: 'Union', value: (r.union || '—').slice(0, 48) },
         { name: 'Last ratified', value: s0 ? bdMonth(r.ratified) + (r.ratified.length === 10 ? ' ' + +r.ratified.slice(8) : '') : 'Not on file' },
