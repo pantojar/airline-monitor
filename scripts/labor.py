@@ -419,6 +419,8 @@ def update_labor(root, meta, ua, carriers, force=False):
                        "amendable_text": "See 10-K text", "amendable": None, "precision": None, "footnote": None,
                        "carrier": carrier["name"], "craft": craft, "open": None, "status": "See 10-K text", "status_source": "10-K", "prose": True}
                 m = manual_rows.get(craft)
+                if m and m.get("exclude"):
+                    continue  # the prose names this craft, but it has no union contract (e.g. SkyWest's non-union pilots)
                 if m:
                     # hand-entered from the contracts themselves (config/labor_groups_manual.json)
                     amend = m.get("amendable") or ""

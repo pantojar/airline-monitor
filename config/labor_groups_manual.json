@@ -682,5 +682,41 @@
     "amendable": "2030-02-28",
     "amendable_text": "February 28, 2030",
     "note": "Amendable date February 28, 2030: TWU dispatcher contract comparison (TWU Economic Analysis & Research, June 2026). Checked Dec 2026."
+  },
+  {
+    "ticker": "SKYW",
+    "craft": "pilots",
+    "exclude": true,
+    "note": "SkyWest pilots are non-union (in-house SkyWest Airline Pilots Association); not a bargaining unit under the RLA. Entered by Rich, Dec 2026."
+  },
+  {
+    "ticker": "RJET",
+    "craft": "dispatchers",
+    "union": "Transport Workers Union (TWU)",
+    "amendable": "2027-10",
+    "note": "Five-year contract ratified Oct 2022, amendable Oct 2027 (TWU dispatcher contract comparison, Dec 2026)."
+  },
+  {
+    "ticker": "RJET",
+    "craft": "pilots",
+    "union": "International Brotherhood of Teamsters (IBT)",
+    "note": "Teamsters Local 357; new agreement ratified Oct 2022. Amendable date not on file."
+  },
+  {
+    "ticker": "RJET",
+    "craft": "mechanics",
+    "group": "Mechanics and Related",
+    "add": true,
+    "carrier": "Republic Airways",
+    "union": "International Brotherhood of Teamsters (IBT)",
+    "employees": 696,
+    "amendable_text": "First contract",
+    "status": "In negotiations",
+    "status_date": "2026-05-29",
+    "status_note": "The NMB certified the Teamsters as representative of Republic's Mechanics and Related Employees on May 29, 2026 (Case R-7676); first-contract talks presumed, not yet confirmed.",
+    "source_url": "https://nmb.gov/NMB_Application/wp-content/uploads/2026/05/Certification-R-7676.pdf",
+    "source_title": "NMB certification, Republic Airways Mechanics and Related Employees (R-7676)",
+    "source_name": "NMB",
+    "note": "Newly organized; about 696 employees at Republic per the NMB (plus Mesa's mechanics in the merger)."
   }
 ]
