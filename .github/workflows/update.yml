@@ -27,11 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -53,6 +53,10 @@ jobs:
             echo "No changes."
           else
             git commit -m "Data refresh $(date -u +%Y-%m-%d)"
-            git pull --rebase -X theirs origin main
-            git push
+            # main can move between the pull and the push (an edit pushed meanwhile): pull again and retry
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs origin main && git push && exit 0
+              sleep $((i * 10))
+            done
+            exit 1
           fi

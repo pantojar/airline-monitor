@@ -3142,9 +3142,9 @@ dash.calc('dotpeer', {
     const sw = (style) => { const i = document.createElement('i'); i.className = 'am-sw'; Object.assign(i.style, style); return i; };
     const leg = (i, t) => { const sp = document.createElement('span'); sp.append(i, document.createTextNode(t)); return sp; };
     document.getElementById('term-legend').replaceChildren(
-      leg(sw({ background: 'var(--c1)', borderRadius: '50%' }), 'Last ratification and amendable date'), leg(sw({ background: 'var(--c1)', opacity: 0.35 }), 'Contract term'),
+      leg(sw({ background: 'var(--color-ok)', borderRadius: '50%' }), 'Last ratified'), leg(sw({ background: 'var(--c1)', opacity: 0.35 }), 'Contract term'), leg(sw({ background: 'var(--sign-navy)', borderRadius: '50%' }), 'Amendable date'),
       leg(sw({ background: 'var(--color-warn)', opacity: 0.45, outline: '1px dashed var(--color-warn)' }), 'Past amendable date (open)'),
-      leg(sw({ background: 'transparent', border: '2px solid var(--c1)', borderRadius: '50%' }), 'Amendable date; last ratification not on file'));
+      leg(sw({ background: 'transparent', border: '2px solid var(--sign-navy)', borderRadius: '50%' }), 'Amendable date; last ratification not on file'));
     const list = rows.filter((r) => !r.prose && amDate(r));
     const undated = rows.filter((r) => !r.prose && !amDate(r));
     const und = document.getElementById('term-undated');
@@ -3197,8 +3197,8 @@ dash.calc('dotpeer', {
       if (s0) {
         // a light bar for the term, with a large, darker dot at each end
         g.append('rect').attr('x', cx(s0)).attr('y', ty - 5).attr('width', Math.max(2, cx(e0) - cx(s0))).attr('height', 10).attr('fill', 'var(--c1)').attr('fill-opacity', 0.35);
-        [s0, e0].forEach((d) => g.append('circle').attr('cx', cx(d)).attr('cy', ty).attr('r', 7).attr('fill', 'var(--c1)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5));
-      } else g.append('circle').attr('cx', cx(e0)).attr('cy', ty).attr('r', 6).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--c1)').attr('stroke-width', 2.5);
+        [[s0, 'var(--color-ok)'], [e0, 'var(--sign-navy)']].forEach(([d, c]) => g.append('circle').attr('cx', cx(d)).attr('cy', ty).attr('r', 7).attr('fill', c).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5));
+      } else g.append('circle').attr('cx', cx(e0)).attr('cy', ty).attr('r', 6).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--sign-navy)').attr('stroke-width', 2.5);
       const left = Math.round((e0 - now) / mo);
       const note = (s0 ? bdMonth(r.ratified) + ' – ' : 'Not on file – ') + bdMonth(r.amendable) + (s0 ? ' · ' + yrs(s0, e0) : '') + (open ? ' · open ' + Math.round((now - e0) / mo) + ' mo' : '');
       let nx = Math.max(cx(e0), open ? x(now) : 0) + 12, ny = ty + 4, anchor = 'start';
