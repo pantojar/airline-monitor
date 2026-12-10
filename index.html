@@ -988,6 +988,15 @@ window.dash = (function () {
       </div>
     </div>
 
+    <div class="am-card" id="term-card">
+      <h2 id="term-h">Contract terms</h2>
+      <p class="am-note" id="term-note">Each bar runs from a group's last ratification (a new contract or an extension) to its amendable date. A shaded, dashed bar continues to today for a contract past its amendable date. Pick an employee group to compare like with like; the choice also filters the board below and the table above, as does the employee group dropdown. Hover for the term and time left; click a row to see it in the table.</p>
+      <div class="am-bar" id="term-groups"></div>
+      <div class="am-legend" id="term-legend"></div>
+      <div class="am-wrap am-chart" id="term-chart" data-source="labor_groups"></div>
+      <p class="am-note" id="term-undated" hidden></p>
+    </div>
+
     <div class="am-card" id="cal-card">
       <h2 id="cal-h">Contract status board</h2>
       <p class="am-note" id="cal-note"></p>
@@ -995,15 +1004,6 @@ window.dash = (function () {
       <div class="am-legend" id="cal-legend"></div>
       <div class="am-wrap am-chart" id="cal-chart" data-source="labor_groups"></div>
       <p class="am-note" id="cal-undated" hidden></p>
-    </div>
-
-    <div class="am-card" id="term-card">
-      <h2 id="term-h">Contract terms</h2>
-      <p class="am-note" id="term-note">Each bar runs from a group's last ratification (a new contract or an extension) to its amendable date. A shaded, dashed bar continues to today for a contract past its amendable date. Pick an employee group to compare like with like; the choice also filters the table and board above, as does the employee group dropdown. Hover for the term and time left; click a row to see it in the table.</p>
-      <div class="am-bar" id="term-groups"></div>
-      <div class="am-legend" id="term-legend"></div>
-      <div class="am-wrap am-chart" id="term-chart" data-source="labor_groups"></div>
-      <p class="am-note" id="term-undated" hidden></p>
     </div>
 
     <div class="am-card" id="nmb-card">
@@ -3142,7 +3142,7 @@ dash.calc('dotpeer', {
     const sw = (style) => { const i = document.createElement('i'); i.className = 'am-sw'; Object.assign(i.style, style); return i; };
     const leg = (i, t) => { const sp = document.createElement('span'); sp.append(i, document.createTextNode(t)); return sp; };
     document.getElementById('term-legend').replaceChildren(
-      leg(sw({ background: 'var(--c1)' }), 'Contract term'),
+      leg(sw({ background: 'var(--c1)', borderRadius: '50%' }), 'Last ratification and amendable date'), leg(sw({ background: 'var(--c1)', opacity: 0.35 }), 'Contract term'),
       leg(sw({ background: 'var(--color-warn)', opacity: 0.45, outline: '1px dashed var(--color-warn)' }), 'Past amendable date (open)'),
       leg(sw({ background: 'transparent', border: '2px solid var(--c1)', borderRadius: '50%' }), 'Amendable date; last ratification not on file'));
     const list = rows.filter((r) => !r.prose && amDate(r));
@@ -3192,16 +3192,19 @@ dash.calc('dotpeer', {
       g.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', band).attr('fill', 'transparent');
       g.append('text').attr('x', stacked ? 0 : lw - 4).attr('y', stacked ? y0 + 13 : ty + 4).attr('text-anchor', stacked ? 'start' : 'end').attr('fill', 'var(--color-fg)')
         .style('font-size', 'var(--cds-font-size-caption)').style('font-weight', open ? 600 : 400).text(fitText(svg, label(r), stacked ? W - 4 : lw - 8));
-      if (s0) g.append('rect').attr('x', cx(s0)).attr('y', ty - 6).attr('width', Math.max(2, cx(e0) - cx(s0))).attr('height', 12).attr('rx', 2).attr('fill', 'var(--c1)');
-      else g.append('circle').attr('cx', cx(e0)).attr('cy', ty).attr('r', 5).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--c1)').attr('stroke-width', 2);
-      if (open) g.append('rect').attr('x', cx(e0)).attr('y', ty - 6).attr('width', Math.max(2, x(now) - cx(e0))).attr('height', 12).attr('fill', 'var(--color-warn)').attr('fill-opacity', 0.35)
+      if (open) g.append('rect').attr('x', cx(e0)).attr('y', ty - 5).attr('width', Math.max(2, x(now) - cx(e0))).attr('height', 10).attr('fill', 'var(--color-warn)').attr('fill-opacity', 0.3)
         .attr('stroke', 'var(--color-warn)').attr('stroke-dasharray', '3 2');
+      if (s0) {
+        // a light bar for the term, with a large, darker dot at each end
+        g.append('rect').attr('x', cx(s0)).attr('y', ty - 5).attr('width', Math.max(2, cx(e0) - cx(s0))).attr('height', 10).attr('fill', 'var(--c1)').attr('fill-opacity', 0.35);
+        [s0, e0].forEach((d) => g.append('circle').attr('cx', cx(d)).attr('cy', ty).attr('r', 7).attr('fill', 'var(--c1)').attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5));
+      } else g.append('circle').attr('cx', cx(e0)).attr('cy', ty).attr('r', 6).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--c1)').attr('stroke-width', 2.5);
       const left = Math.round((e0 - now) / mo);
       const note = (s0 ? bdMonth(r.ratified) + ' – ' : 'Not on file – ') + bdMonth(r.amendable) + (s0 ? ' · ' + yrs(s0, e0) : '') + (open ? ' · open ' + Math.round((now - e0) / mo) + ' mo' : '');
-      let nx = Math.max(cx(e0), open ? x(now) : 0) + 8, ny = ty + 4, anchor = 'start';
+      let nx = Math.max(cx(e0), open ? x(now) : 0) + 12, ny = ty + 4, anchor = 'start';
       if (stacked) { nx = 0; ny = y0 + 46; }
-      else if (nx + textW(svg, note) > W - 4) { anchor = 'end'; nx = (s0 ? cx(s0) : cx(e0)) - 8; }
-      if (!stacked && anchor === 'end' && nx - textW(svg, note) < lw) { anchor = 'start'; nx = lw + 8; ny = ty - 9; }
+      else if (nx + textW(svg, note) > W - 4) { anchor = 'end'; nx = (s0 ? cx(s0) : cx(e0)) - 12; }
+      if (!stacked && anchor === 'end' && nx - textW(svg, note) < lw) { anchor = 'start'; nx = lw + 8; ny = ty - 10; }
       g.append('text').attr('x', nx).attr('y', ny).attr('text-anchor', anchor).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(stacked ? fitText(svg, note, W - 4) : note);
       const tipRows = [
         { name: 'Union', value: (r.union || '—').slice(0, 48) },
