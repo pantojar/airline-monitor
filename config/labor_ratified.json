@@ -500,15 +500,15 @@
    "ticker": "UAL",
    "unit": "United Airlines, Inc.",
    "group": "Technical Operations Maintenance Controllers",
-   "ratified": null,
-   "note": "Not found"
+   "ratified": "2021-11-18",
+   "note": "Contract effective November 18, 2021 (from Rich); the effective date is used as the start of the term"
   },
   {
    "ticker": "UAL",
    "unit": "United Airlines, Inc.",
    "group": "Technical Operations Maintenance Planners",
-   "ratified": null,
-   "note": "Not found"
+   "ratified": "2023-05-22",
+   "note": "Contract effective May 22, 2023 (from Rich); the effective date is used as the start of the term"
   },
   {
    "ticker": "UAL",

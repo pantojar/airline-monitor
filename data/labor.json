@@ -1821,7 +1821,8 @@
    "signals": [],
    "signal": null,
    "status_changed": null,
-   "ratified_note": "Not found"
+   "ratified": "2023-05-22",
+   "ratified_note": "Contract effective May 22, 2023 (from Rich); the effective date is used as the start of the term"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1844,7 +1845,8 @@
    "signals": [],
    "signal": null,
    "status_changed": "2026-11-01",
-   "ratified_note": "Not found"
+   "ratified": "2021-11-18",
+   "ratified_note": "Contract effective November 18, 2021 (from Rich); the effective date is used as the start of the term"
   },
   {
    "unit": "United Airlines, Inc.",
