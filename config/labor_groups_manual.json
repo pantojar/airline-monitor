@@ -700,7 +700,8 @@
     "ticker": "RJET",
     "craft": "pilots",
     "union": "International Brotherhood of Teamsters (IBT)",
-    "note": "Teamsters Local 357; new agreement ratified Oct 2022. Amendable date not on file."
+    "note": "Teamsters Local 357; new agreement ratified Oct 2022, amendable Oct 2027 (entered by Rich, Dec 2026).",
+    "amendable": "2027-10"
   },
   {
     "ticker": "RJET",
