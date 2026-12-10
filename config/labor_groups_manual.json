@@ -167,7 +167,10 @@
     "source_url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
     "source_title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
     "source_name": "AMFA",
-    "confirmed": "2026-12-03"
+    "confirmed": "2026-12-03",
+    "amendable": "2027-08-16",
+    "amendable_text": "August 16, 2027",
+    "note": "Amendable date August 16, 2027: Southwest release, Jul 2023. Checked Dec 2026."
   },
   {
     "ticker": "LUV",
@@ -179,7 +182,10 @@
     "source_url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
     "source_title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
     "source_name": "AMFA",
-    "confirmed": "2026-12-03"
+    "confirmed": "2026-12-03",
+    "amendable": "2027-07-31",
+    "amendable_text": "July 31, 2027",
+    "note": "Amendable date July 31, 2027: Southwest release, Oct 2022. Checked Dec 2026."
   },
   {
     "ticker": "AAL",
@@ -263,7 +269,10 @@
     "source_title": "Security Officer Employees Agreement 2026-2031 Ratified",
     "source_name": "IAM District 141",
     "confirmed": "2026-12-03",
-    "unit": "United Airlines, Inc."
+    "unit": "United Airlines, Inc.",
+    "amendable": "2031",
+    "amendable_text": "2031",
+    "note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026."
   },
   {
     "ticker": "UAL",
@@ -276,7 +285,10 @@
     "source_title": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
     "source_name": "IAM District 141",
     "confirmed": "2026-12-03",
-    "unit": "United Airlines, Inc."
+    "unit": "United Airlines, Inc.",
+    "amendable": "2031",
+    "amendable_text": "2031",
+    "note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026."
   },
   {
     "ticker": "UAL",
@@ -289,7 +301,10 @@
     "source_title": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
     "source_name": "IAM District 141",
     "confirmed": "2026-12-03",
-    "unit": "United Airlines, Inc."
+    "unit": "United Airlines, Inc.",
+    "amendable": "2031",
+    "amendable_text": "2031",
+    "note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026."
   },
   {
     "ticker": "UAL",
@@ -302,7 +317,10 @@
     "source_title": "Storekeeper Employees Agreement 2026-2031 Ratified",
     "source_name": "IAM District 141",
     "confirmed": "2026-12-03",
-    "unit": "United Airlines, Inc."
+    "unit": "United Airlines, Inc.",
+    "amendable": "2031",
+    "amendable_text": "2031",
+    "note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026."
   },
   {
     "ticker": "UAL",
@@ -598,5 +616,62 @@
     "amendable": "2027-05-12",
     "amendable_text": "May 12, 2027",
     "note": "Amendable date May 12, 2027: covered by the Mechanics and Related agreement (entered by Rich, Dec 2026); the 10-K gives only the year."
+  },
+  {
+    "ticker": "UAL",
+    "group": "Flight Attendants",
+    "override": true,
+    "amendable": "2031-05-31",
+    "amendable_text": "May 31, 2031",
+    "note": "Amendable date May 31, 2031: new five-year contract ratified May 12, 2026, effective May 31, 2026 (AFA). Checked Dec 2026.",
+    "unit": "United Airlines, Inc."
+  },
+  {
+    "ticker": "ULCC",
+    "group": "Aircraft Technicians",
+    "override": true,
+    "amendable": "2031",
+    "amendable_text": "2031",
+    "note": "Amendable date 2031: five-year agreement ratified Sept 16, 2026 (Teamsters). Checked Dec 2026."
+  },
+  {
+    "ticker": "LUV",
+    "group": "Dispatchers",
+    "override": true,
+    "amendable": "2027-06-01",
+    "amendable_text": "June 1, 2027",
+    "note": "Amendable date June 1, 2027: Southwest release, Feb 2023. Checked Dec 2026."
+  },
+  {
+    "ticker": "LUV",
+    "group": "Facilities Maintenance Technicians",
+    "override": true,
+    "amendable": "2027-11-16",
+    "amendable_text": "November 16, 2027",
+    "note": "Amendable date November 16, 2027: Southwest release, Feb 2023. Checked Dec 2026."
+  },
+  {
+    "ticker": "LUV",
+    "group": "Customer Service Agents, Customer Representatives, and Source of Support Representatives",
+    "override": true,
+    "amendable": "2027-12-15",
+    "amendable_text": "December 15, 2027",
+    "note": "Amendable date December 15, 2027: Southwest release, Dec 2022. Checked Dec 2026."
+  },
+  {
+    "ticker": "LUV",
+    "group": "Meteorologists",
+    "override": true,
+    "amendable": "2028-05-01",
+    "amendable_text": "May 1, 2028",
+    "note": "Amendable date May 1, 2028: Southwest release, May 2023. Checked Dec 2026."
+  },
+  {
+    "ticker": "LUV",
+    "group": "Ramp, Operations, Provisioning, Freight Agents",
+    "override": true,
+    "amendable": "2029-03-21",
+    "amendable_text": "March 21, 2029",
+    "note": "Amendable date March 21, 2029: Southwest release, Mar 2024. Checked Dec 2026."
   }
 ]

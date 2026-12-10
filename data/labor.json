@@ -1197,9 +1197,9 @@
    "group": "Flight Attendants",
    "union": "AFA",
    "employees": 28220,
-   "amendable_text": "August 2021",
-   "amendable": "2021-08",
-   "precision": "month",
+   "amendable_text": "May 31, 2031",
+   "amendable": "2031-05-31",
+   "precision": "day",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Flight Attendants",
@@ -1281,7 +1281,8 @@
    ],
    "signal": null,
    "status_changed": "2026-05-12",
-   "union_full": "Association of Flight Attendants (\"AFA\")"
+   "union_full": "Association of Flight Attendants (\"AFA\")",
+   "manual_note": "Amendable date May 31, 2031: new five-year contract ratified May 12, 2026, effective May 31, 2026 (AFA). Checked Dec 2026."
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1557,9 +1558,9 @@
    "group": "Storekeepers",
    "union": "IAM",
    "employees": 1448,
-   "amendable_text": "May 2025",
-   "amendable": "2025-05",
-   "precision": "month",
+   "amendable_text": "2031",
+   "amendable": "2031",
+   "precision": "year",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Storekeepers",
@@ -1577,7 +1578,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": null,
+   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1676,9 +1677,9 @@
    "group": "Fleet Tech Instructors",
    "union": "IAM",
    "employees": 162,
-   "amendable_text": "May 2025",
-   "amendable": "2025-05",
-   "precision": "month",
+   "amendable_text": "2031",
+   "amendable": "2031",
+   "precision": "year",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Fleet Tech Instructors",
@@ -1696,7 +1697,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": null,
+   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1876,9 +1877,9 @@
    "group": "Maintenance Instructors",
    "union": "IAM",
    "employees": 53,
-   "amendable_text": "May 2025",
-   "amendable": "2025-05",
-   "precision": "month",
+   "amendable_text": "2031",
+   "amendable": "2031",
+   "precision": "year",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Maintenance Instructors",
@@ -1896,7 +1897,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": null,
+   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1972,9 +1973,9 @@
    "group": "Security Officers",
    "union": "IAM",
    "employees": 50,
-   "amendable_text": "May 2025",
-   "amendable": "2025-05",
-   "precision": "month",
+   "amendable_text": "2031",
+   "amendable": "2031",
+   "precision": "year",
    "footnote": null,
    "ticker": "UAL",
    "group_raw": "Security Officers",
@@ -1992,7 +1993,7 @@
     "source": "IAM District 141",
     "date": "2026-08-19"
    },
-   "manual_note": null,
+   "manual_note": "Amendable date 2031: 2026-2031 agreement ratified Aug 19, 2026 (IAM District 141). Checked Dec 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -3092,9 +3093,9 @@
    "group": "Ramp, Operations, Provisioning, Freight Agents",
    "union": "TWU",
    "employees": 17565,
-   "amendable_text": "Amendable March 2029",
-   "amendable": "2029-03",
-   "precision": "month",
+   "amendable_text": "March 21, 2029",
+   "amendable": "2029-03-21",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Ramp, Operations, Provisioning, Freight Agents",
@@ -3108,7 +3109,8 @@
    "signals": [],
    "signal": null,
    "status_changed": null,
-   "union_full": "Transport Workers Union Local 555 (“TWU 555”)"
+   "union_full": "Transport Workers Union Local 555 (“TWU 555”)",
+   "manual_note": "Amendable date March 21, 2029: Southwest release, Mar 2024. Checked Dec 2026."
   },
   {
    "unit": null,
@@ -3161,9 +3163,9 @@
    "group": "Dispatchers",
    "union": "TWU",
    "employees": 508,
-   "amendable_text": "Amendable June 2027",
-   "amendable": "2027-06",
-   "precision": "month",
+   "amendable_text": "June 1, 2027",
+   "amendable": "2027-06-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Dispatchers",
@@ -3177,16 +3179,17 @@
    "signals": [],
    "signal": null,
    "status_changed": "2026-06-01",
-   "union_full": "Transportation Workers of America, AFL-CIO, Local 550 (“TWU 550”)"
+   "union_full": "Transportation Workers of America, AFL-CIO, Local 550 (“TWU 550”)",
+   "manual_note": "Amendable date June 1, 2027: Southwest release, Feb 2023. Checked Dec 2026."
   },
   {
    "unit": null,
    "group": "Aircraft Appearance Technicians",
    "union": "AMFA",
    "employees": 209,
-   "amendable_text": "Amendable July 2027",
-   "amendable": "2027-07",
-   "precision": "month",
+   "amendable_text": "July 31, 2027",
+   "amendable": "2027-07-31",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Aircraft Appearance Technicians",
@@ -3204,7 +3207,7 @@
     "source": "AMFA",
     "date": "2026-11-20"
    },
-   "manual_note": null,
+   "manual_note": "Amendable date July 31, 2027: Southwest release, Oct 2022. Checked Dec 2026.",
    "union_events": [
     {
      "status": "Tentative agreement",
@@ -3225,9 +3228,9 @@
    "group": "Mechanics & Related Employees",
    "union": "AMFA",
    "employees": 2999,
-   "amendable_text": "Amendable August 2027",
-   "amendable": "2027-08",
-   "precision": "month",
+   "amendable_text": "August 16, 2027",
+   "amendable": "2027-08-16",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Mechanics & Related Employees",
@@ -3245,7 +3248,7 @@
     "source": "AMFA",
     "date": "2026-11-20"
    },
-   "manual_note": null,
+   "manual_note": "Amendable date August 16, 2027: Southwest release, Jul 2023. Checked Dec 2026.",
    "union_events": [
     {
      "status": "Tentative agreement",
@@ -3304,9 +3307,9 @@
    "group": "Facilities Maintenance Technicians",
    "union": "AMFA",
    "employees": 45,
-   "amendable_text": "Amendable November 2027",
-   "amendable": "2027-11",
-   "precision": "month",
+   "amendable_text": "November 16, 2027",
+   "amendable": "2027-11-16",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Facilities Maintenance Technicians",
@@ -3319,16 +3322,17 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-11-01"
+   "status_changed": "2026-11-01",
+   "manual_note": "Amendable date November 16, 2027: Southwest release, Feb 2023. Checked Dec 2026."
   },
   {
    "unit": null,
    "group": "Customer Service Agents, Customer Representatives, and Source of Support Representatives",
    "union": "IAM",
    "employees": 6798,
-   "amendable_text": "Amendable December 2027",
-   "amendable": "2027-12",
-   "precision": "month",
+   "amendable_text": "December 15, 2027",
+   "amendable": "2027-12-15",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Customer Service Agents, Customer Representatives, and Source of Support Representatives",
@@ -3342,16 +3346,17 @@
    "signals": [],
    "signal": null,
    "status_changed": "2026-12-01",
-   "union_full": "International Association of Machinists and Aerospace Workers, AFL-CIO (“IAM 142”)"
+   "union_full": "International Association of Machinists and Aerospace Workers, AFL-CIO (“IAM 142”)",
+   "manual_note": "Amendable date December 15, 2027: Southwest release, Dec 2022. Checked Dec 2026."
   },
   {
    "unit": null,
    "group": "Meteorologists",
    "union": "TWU",
    "employees": 15,
-   "amendable_text": "Amendable May 2028",
-   "amendable": "2028-05",
-   "precision": "month",
+   "amendable_text": "May 1, 2028",
+   "amendable": "2028-05-01",
+   "precision": "day",
    "footnote": null,
    "ticker": "LUV",
    "group_raw": "Southwest Meteorologists",
@@ -3365,7 +3370,8 @@
    "signals": [],
    "signal": null,
    "status_changed": null,
-   "union_full": "TWU 550"
+   "union_full": "TWU 550",
+   "manual_note": "Amendable date May 1, 2028: Southwest release, May 2023. Checked Dec 2026."
   },
   {
    "unit": "Alaska",
@@ -4043,9 +4049,9 @@
    "group": "Aircraft Technicians",
    "union": "IBT",
    "employees": null,
-   "amendable_text": "May 2025",
-   "amendable": "2025-05",
-   "precision": "month",
+   "amendable_text": "2031",
+   "amendable": "2031",
+   "precision": "year",
    "footnote": "Our collective bargaining agreements with our aircraft technicians, represented by IBT, were still amendable as of December 31, 2025. Pursuant to the RLA, the parties continue to be bound by the existing agreements as negotiations continue.",
    "ticker": "ULCC",
    "group_raw": "Aircraft Technicians",
@@ -4082,7 +4088,8 @@
    ],
    "signal": null,
    "status_changed": "2026-09",
-   "union_full": "International Brotherhood of Teamsters (“IBT”)"
+   "union_full": "International Brotherhood of Teamsters (“IBT”)",
+   "manual_note": "Amendable date 2031: five-year agreement ratified Sept 16, 2026 (Teamsters). Checked Dec 2026."
   },
   {
    "unit": null,
