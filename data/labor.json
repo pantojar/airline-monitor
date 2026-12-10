@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T20:22:22Z",
+ "generated": "2026-12-10T01:03:44Z",
  "companies": {
   "DAL": {
    "ticker": "DAL",
@@ -1254,10 +1254,10 @@
     {
      "kind": "news",
      "status": "Ratified",
-     "date": "2026-05-13",
-     "title": "United Airlines' flight attendants ratify deal for 31% wage hike, boarding pay",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNOGcxamduZXpIVHZ3RGRvcmhHV3VGMFhxZWFzVUhkakZqSkoybFpsbmR6aDJ4VGJ1cXBTdG5uLTBvbGpBaE5KLWIxZS1YMzQ1N3ZOMXcxczFOakEyQkhBNHd5RGdDbW1xVU9YMTFqdVctTFhSdFJBSXdIXzAwa0ZkLXAwcmFjODBCSC0yRmo0YW5iakhGa19GTm5SRFRyWC0yS2pFOE5sa2hwSHV3U090X1RKZWZqVVBVLVlJeUMwbU85WFd2bTJ2SFVB?oc=5",
-     "source": "Reuters",
+     "date": "2026-12-05",
+     "title": "United Flight Attendants Ratify New Contract",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aTF91TXpsUUJTODdfcVFHT19jaG9sZzJhWnVaei1sOUxLSVo3SVJBUlM2Mm1LZXdHdGE4QThnNGFVTFI1VGdQWklwU2lnbmM5T1V0S3RSQWNjVXE5RVZjVTlMaWdhM2JrT1hhdC03TmRhQQ?oc=5",
+     "source": "Association of Flight Attendants-CWA",
      "quote": ""
     },
     {
@@ -1299,6 +1299,15 @@
    "status": "Contract rejected",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-06-26",
+   "filing_quote": "Ratification.Results.JUN2026",
+   "news": {
+    "title": "Ratification.Results.JUN2026",
+    "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
+    "source": "IAM District 141",
+    "date": "2026-06-26"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Contract rejected",
@@ -1355,19 +1364,19 @@
      "url": "https://iam141.org/wp-content/uploads/2025/12/UA-Negotiation-Update-23-December-2025.pdf",
      "source": "IAM District 141",
      "quote": "Passenger Service and Fleet Service Contract Update Negotiations continued to center on overtime, specifically the Company’s use of mandatory overtime.;"
+    },
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2025-11-11",
+     "title": "UA.Negotiations.Update",
+     "url": "https://iam141.org/wp-content/uploads/2025/11/UA.Negotiations.Update-2.pdf",
+     "source": "IAM District 141",
+     "quote": "This was our least productive session to date for Passenger Service and Fleet, as United’s negotiating team asserted they do not have to adhere to our current contract, let alone negotiate new language to hold United’s front-line management more accountable when declaring mandatory overtime.;"
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-06-26",
-   "filing_quote": "Ratification.Results.JUN2026",
-   "news": {
-    "title": "Ratification.Results.JUN2026",
-    "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
-    "source": "IAM District 141",
-    "date": "2026-06-26"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1408,6 +1417,15 @@
    "status": "Contract rejected",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-06-26",
+   "filing_quote": "Ratification.Results.JUN2026",
+   "news": {
+    "title": "Ratification.Results.JUN2026",
+    "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
+    "source": "IAM District 141",
+    "date": "2026-06-26"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Contract rejected",
@@ -1464,19 +1482,19 @@
      "url": "https://iam141.org/wp-content/uploads/2025/12/UA-Negotiation-Update-23-December-2025.pdf",
      "source": "IAM District 141",
      "quote": "Passenger Service and Fleet Service Contract Update Negotiations continued to center on overtime, specifically the Company’s use of mandatory overtime.;"
+    },
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2025-11-11",
+     "title": "UA.Negotiations.Update",
+     "url": "https://iam141.org/wp-content/uploads/2025/11/UA.Negotiations.Update-2.pdf",
+     "source": "IAM District 141",
+     "quote": "This was our least productive session to date for Passenger Service and Fleet, as United’s negotiating team asserted they do not have to adhere to our current contract, let alone negotiate new language to hold United’s front-line management more accountable when declaring mandatory overtime.;"
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-06-26",
-   "filing_quote": "Ratification.Results.JUN2026",
-   "news": {
-    "title": "Ratification.Results.JUN2026",
-    "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
-    "source": "IAM District 141",
-    "date": "2026-06-26"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1495,6 +1513,15 @@
    "status": "Contract rejected",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-09-24",
+   "filing_quote": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
+   "news": {
+    "title": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13cm9TU3hGLWRxaGhwVnpFN0hZcFU5RlRqb0k1OE53UFV4YkN3d1cyTjhaQURXSVB4bWVCM290bEVES0U1cjBCcG40c25CT0V4YjJlZXZjSGRwVmZ0UVRNNVRqcFJPbjNB?oc=5",
+    "source": "World Socialist Web Site",
+    "date": "2026-09-24"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Tentative agreement",
@@ -1518,16 +1545,7 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-09-24",
-   "status_date": "2026-09-24",
-   "filing_quote": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
-   "news": {
-    "title": "United Airlines maintenance technicians vote to reject Teamsters-backed contract",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13cm9TU3hGLWRxaGhwVnpFN0hZcFU5RlRqb0k1OE53UFV4YkN3d1cyTjhaQURXSVB4bWVCM290bEVES0U1cjBCcG40c25CT0V4YjJlZXZjSGRwVmZ0UVRNNVRqcFJPbjNB?oc=5",
-    "source": "World Socialist Web Site",
-    "date": "2026-09-24"
-   },
-   "manual_note": null
+   "status_changed": "2026-09-24"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1546,6 +1564,15 @@
    "status": "Ratified",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-08-19",
+   "filing_quote": "Storekeeper Employees Agreement 2026-2031 Ratified",
+   "news": {
+    "title": "Storekeeper Employees Agreement 2026-2031 Ratified",
+    "url": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf",
+    "source": "IAM District 141",
+    "date": "2026-08-19"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Ratified",
@@ -1602,19 +1629,19 @@
      "url": "https://www.goiam.org/news/apple-under-fire-congressional-labor-caucus-calls-for-nlrb-investigation-into-tech-giants-treatment-of-unionized-towson-workers/",
      "source": "IAM (international)",
      "quote": "“The Towson, Maryland location was the first Apple store in the country to unionize and secure a negotiated collective bargaining agreement with the company,” the letter to NLRB General Counsel Crystal Carey states .;"
+    },
+    {
+     "kind": "union",
+     "status": "Tentative agreement",
+     "date": "2026-05-26",
+     "title": "Storekeeper Employees Tentative Agreement 2026 All Markup",
+     "url": "https://iam141.org/wp-content/uploads/2026/05/Storekeeper-Employees-Tentative-Agreement-2026_All-Markup.pdf",
+     "source": "IAM District 141",
+     "quote": "Storekeeper Employees Tentative Agreement 2026 All Markup."
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-08-19",
-   "filing_quote": "Storekeeper Employees Agreement 2026-2031 Ratified",
-   "news": {
-    "title": "Storekeeper Employees Agreement 2026-2031 Ratified",
-    "url": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf",
-    "source": "IAM District 141",
-    "date": "2026-08-19"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1655,6 +1682,15 @@
    "status": "Ratified",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-08-19",
+   "filing_quote": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
+   "news": {
+    "title": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
+    "url": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf",
+    "source": "IAM District 141",
+    "date": "2026-08-19"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Ratified",
@@ -1711,19 +1747,19 @@
      "url": "https://iam141.org/wp-content/uploads/2026/05/Fleet-Technical-Instructors-and-Related-Employees-Tentative-Agreement-2026_All-Markup-2.pdf",
      "source": "IAM District 141",
      "quote": "Fleet Technical Instructors and Related Employees Tentative Agreement 2026 All Markup-2."
+    },
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2026-03-02",
+     "title": "UA Negotiation Update 03 March 2026",
+     "url": "https://iam141.org/wp-content/uploads/2026/03/UA-Negotiation-Update-03-March-2026.pdf",
+     "source": "IAM District 141",
+     "quote": "The Fleet Technical Instructors and Related (FTI & Related) Negotiating Committee made incremental progress on Article 4 issues.;"
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-08-19",
-   "filing_quote": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
-   "news": {
-    "title": "Fleet Technical Instructors and Related Employees Agreement 2026-2031 Ratified",
-    "url": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf",
-    "source": "IAM District 141",
-    "date": "2026-08-19"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1786,6 +1822,15 @@
    "status": "Contract rejected",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-06-26",
+   "filing_quote": "Ratification.Results.JUN2026",
+   "news": {
+    "title": "Ratification.Results.JUN2026",
+    "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
+    "source": "IAM District 141",
+    "date": "2026-06-26"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Contract rejected",
@@ -1818,16 +1863,7 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-06-26",
-   "filing_quote": "Ratification.Results.JUN2026",
-   "news": {
-    "title": "Ratification.Results.JUN2026",
-    "url": "https://iam141.org/wp-content/uploads/2026/06/Ratification.Results.JUN2026.pdf",
-    "source": "IAM District 141",
-    "date": "2026-06-26"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1846,6 +1882,15 @@
    "status": "Ratified",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-08-19",
+   "filing_quote": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
+   "news": {
+    "title": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
+    "url": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf",
+    "source": "IAM District 141",
+    "date": "2026-08-19"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Ratified",
@@ -1902,19 +1947,19 @@
      "url": "https://iam141.org/wp-content/uploads/2026/05/Maintenance-Instructor-Employees-Tentative-Agreement-2026_All-Markup.pdf",
      "source": "IAM District 141",
      "quote": "Maintenance Instructor Employees Tentative Agreement 2026 All Markup."
+    },
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2025-12-22",
+     "title": "UA Negotiation Update 23 December 2025",
+     "url": "https://iam141.org/wp-content/uploads/2025/12/UA-Negotiation-Update-23-December-2025.pdf",
+     "source": "IAM District 141",
+     "quote": "Maintenance Instructor Contract Update Negotiations focused on Articles One, Four, Eight, and Eleven.;"
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-08-19",
-   "filing_quote": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
-   "news": {
-    "title": "Maintenance Instructor Employees Agreement 2026-2031 Ratified",
-    "url": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf",
-    "source": "IAM District 141",
-    "date": "2026-08-19"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1933,6 +1978,15 @@
    "status": "Ratified",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
+   "status_date": "2026-08-19",
+   "filing_quote": "Security Officer Employees Agreement 2026-2031 Ratified",
+   "news": {
+    "title": "Security Officer Employees Agreement 2026-2031 Ratified",
+    "url": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf",
+    "source": "IAM District 141",
+    "date": "2026-08-19"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Ratified",
@@ -1983,16 +2037,7 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
-   "status_date": "2026-08-19",
-   "filing_quote": "Security Officer Employees Agreement 2026-2031 Ratified",
-   "news": {
-    "title": "Security Officer Employees Agreement 2026-2031 Ratified",
-    "url": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf",
-    "source": "IAM District 141",
-    "date": "2026-08-19"
-   },
-   "manual_note": null
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Ground Express, Inc.",
@@ -2033,10 +2078,6 @@
    "status": "In negotiations",
    "status_source": "manual",
    "tenk_filed": "2026-02-18",
-   "union_events": [],
-   "signals": [],
-   "signal": null,
-   "status_changed": "2026-09-17",
    "status_date": "2026-09-17",
    "filing_quote": "American pilots question CEO as contract talks begin",
    "news": {
@@ -2045,7 +2086,21 @@
     "source": "InsideFlyer",
     "date": "2026-09-17"
    },
-   "manual_note": null
+   "manual_note": null,
+   "union_events": [],
+   "signals": [
+    {
+     "kind": "news",
+     "status": "In negotiations",
+     "date": "2026-09-16",
+     "title": "Pilot union seeks new American Airlines CEO amid contract talks",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPT0ZsdnVmZ1IwODQyZF9ldTU4VGg1Y3liOTBwWUdfUzBDVUhFcnJzY1lMaE1vSnF0MTBBYjRPOUtLeGp3eWZqbHZ3UUpfTTJvQzFzNjQ5QWh5YnVUemFwWGtwcVBHLWJxcnJWOGJiQnlpeXZLTDJILTQ5aHFDck1hWDdrNFp5UFZUVEFQQ0xLMVduWUhONkFybG5kVmJyMDg?oc=5",
+     "source": "www.insideflyer.com",
+     "quote": ""
+    }
+   ],
+   "signal": null,
+   "status_changed": "2026-09-17"
   },
   {
    "unit": "Mainline",
@@ -2240,6 +2295,14 @@
    "status": "Ratified",
    "status_source": "manual",
    "tenk_filed": "2026-02-18",
+   "status_date": "2026-10-28",
+   "filing_quote": "American Dispatchers, Operations Specialists Approve New Contract",
+   "news": {
+    "title": "American Dispatchers, Operations Specialists Approve New Contract",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEZXUXBpZ1ZvOVVuRVNuVjJYUS1QeDJLRnI2X1U2RGsxNHlndHotVFVqWjBqdW9CUnFFc2NYMFRNdUFWQkR3M1hhWWV5Z3Njc2hKS29jRXk4MzlmUk5zaFdxX2NIWXJ6ZWgxaGNrVlhZS1hmQVF5S2lLVGRSOTZsMTRySGE3RENfQy10bFhrR3ljb3kyS1ZwVmdGU1NwRE9ZakxJ?oc=5",
+    "source": "AirlineGeeks.com",
+    "date": "2026-10-28"
+   },
    "manual_note": "New five-year agreement ratified October 2026; the 10-K still shows the old contract's 2025 amendable date.",
    "union_events": [
     {
@@ -2264,15 +2327,7 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-27",
-   "status_date": "2026-10-28",
-   "filing_quote": "American Dispatchers, Operations Specialists Approve New Contract",
-   "news": {
-    "title": "American Dispatchers, Operations Specialists Approve New Contract",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaEZXUXBpZ1ZvOVVuRVNuVjJYUS1QeDJLRnI2X1U2RGsxNHlndHotVFVqWjBqdW9CUnFFc2NYMFRNdUFWQkR3M1hhWWV5Z3Njc2hKS29jRXk4MzlmUk5zaFdxX2NIWXJ6ZWgxaGNrVlhZS1hmQVF5S2lLVGRSOTZsMTRySGE3RENfQy10bFhrR3ljb3kyS1ZwVmdGU1NwRE9ZakxJ?oc=5",
-    "source": "AirlineGeeks.com",
-    "date": "2026-10-28"
-   }
+   "status_changed": "2026-10-27"
   },
   {
    "unit": "Mainline",
@@ -2674,6 +2729,15 @@
    "status": "In negotiations",
    "status_source": "manual",
    "tenk_filed": "2026-02-18",
+   "status_date": "2026-10-16",
+   "filing_quote": "AFA PSA Flight Attendants Are Seeing Red",
+   "news": {
+    "title": "AFA PSA Flight Attendants Are Seeing Red",
+    "url": "https://afacwa.org/afa-psa-flight-attendants-are-seeing-red/",
+    "source": "AFA-CWA",
+    "date": "2026-10-16"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "In negotiations",
@@ -2730,19 +2794,19 @@
      "url": "https://afacwa.org/psa-tentative-agreement-2026/",
      "source": "AFA-CWA",
      "quote": "PSA Flight Attendants Reach Tentative Agreement."
+    },
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-01-09",
+     "title": "PSA Flight Attendants Picket Grand Opening of New PSA Airlines HQ",
+     "url": "https://afacwa.org/psa-flight-attendants-picket-grand-opening-of-new-psa-airlines-hq/",
+     "source": "AFA-CWA",
+     "quote": "PSA Flight Attendants Picket Grand Opening of New PSA Airlines HQ."
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-16",
-   "status_date": "2026-10-16",
-   "filing_quote": "AFA PSA Flight Attendants Are Seeing Red",
-   "news": {
-    "title": "AFA PSA Flight Attendants Are Seeing Red",
-    "url": "https://afacwa.org/afa-psa-flight-attendants-are-seeing-red/",
-    "source": "AFA-CWA",
-    "date": "2026-10-16"
-   },
-   "manual_note": null
+   "status_changed": "2026-10-16"
   },
   {
    "unit": "PSA",
@@ -2783,6 +2847,15 @@
    "status": "In negotiations",
    "status_source": "manual",
    "tenk_filed": "2026-02-18",
+   "status_date": "2026-11-05",
+   "filing_quote": "IAM/PSA Airlines Stores Negotiations Update",
+   "news": {
+    "title": "IAM/PSA Airlines Stores Negotiations Update",
+    "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-16/",
+    "source": "IAM District 142",
+    "date": "2026-11-05"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "In negotiations",
@@ -2839,19 +2912,19 @@
      "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-15/",
      "source": "IAM District 142",
      "quote": "IAM/PSA Airlines Stores Negotiations Update."
+    },
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2026-10-09",
+     "title": "193-OH IAM PSA Stores Negotiations Update",
+     "url": "https://atd142.org/wp-content/uploads/2026/10/193-OH_IAM-PSA-Stores-Negotiations-Update.pdf",
+     "source": "IAM District 142",
+     "quote": "193-OH IAM PSA Stores Negotiations Update."
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-09",
-   "status_date": "2026-11-05",
-   "filing_quote": "IAM/PSA Airlines Stores Negotiations Update",
-   "news": {
-    "title": "IAM/PSA Airlines Stores Negotiations Update",
-    "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-16/",
-    "source": "IAM District 142",
-    "date": "2026-11-05"
-   },
-   "manual_note": null
+   "status_changed": "2026-10-09"
   },
   {
    "unit": "PSA",
@@ -3068,6 +3141,15 @@
    "status": "Tentative agreement",
    "status_source": "manual",
    "tenk_filed": "2026-02-05",
+   "status_date": "2026-11-20",
+   "filing_quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
+   "news": {
+    "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
+    "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
+    "source": "AMFA",
+    "date": "2026-11-20"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Tentative agreement",
@@ -3081,16 +3163,7 @@
    ],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-11-20",
-   "status_date": "2026-11-20",
-   "filing_quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
-   "news": {
-    "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
-    "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
-    "source": "AMFA",
-    "date": "2026-11-20"
-   },
-   "manual_note": null
+   "status_changed": "2026-11-20"
   },
   {
    "unit": null,
@@ -3109,7 +3182,25 @@
    "status": "Tentative agreement",
    "status_source": "manual",
    "tenk_filed": "2026-02-05",
+   "status_date": "2026-11-20",
+   "filing_quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
+   "news": {
+    "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
+    "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
+    "source": "AMFA",
+    "date": "2026-11-20"
+   },
+   "manual_note": null,
    "union_events": [
+    {
+     "status": "Tentative agreement",
+     "date": "2026-12-03",
+     "source": "AMFA",
+     "kind": "union",
+     "title": "AMFA-SWA AMT and AAT Negotiations Update: Agreement in Principle (AIP)",
+     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1014073",
+     "quote": "AMFA-SWA AMT and AAT Negotiations Update: Agreement in Principle (AIP)."
+    },
     {
      "status": "Tentative agreement",
      "date": "2026-11-20",
@@ -3132,6 +3223,15 @@
    "signals": [
     {
      "kind": "union",
+     "status": "Tentative agreement",
+     "date": "2026-12-03",
+     "title": "AMFA-SWA AMT and AAT Negotiations Update: Agreement in Principle (AIP)",
+     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1014073",
+     "source": "AMFA",
+     "quote": "AMFA-SWA AMT and AAT Negotiations Update: Agreement in Principle (AIP)."
+    },
+    {
+     "kind": "union",
      "status": "In negotiations",
      "date": "2026-08-24",
      "title": "AMFA-SWA AMT Negotiations Update #1",
@@ -3141,16 +3241,7 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-11-20",
-   "status_date": "2026-11-20",
-   "filing_quote": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
-   "news": {
-    "title": "Joint Release: AMFA-SWA Contract Extension Agreement in Concept Reached",
-    "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1013618",
-    "source": "AMFA",
-    "date": "2026-11-20"
-   },
-   "manual_note": null
+   "status_changed": "2026-11-20"
   },
   {
    "unit": null,
@@ -3548,6 +3639,14 @@
    "status_source": "manual",
    "status_date": "2026-10-16",
    "tenk_filed": "2026-02-12",
+   "filing_quote": "Horizon AFA Flight Attendants Picket Across the System",
+   "news": {
+    "title": "Horizon AFA Flight Attendants Picket Across the System",
+    "url": "https://afacwa.org/horizon-afa-flight-attendants-picket-across-the-system/",
+    "source": "AFA-CWA",
+    "date": "2026-10-16"
+   },
+   "manual_note": null,
    "union_events": [
     {
      "status": "Picketing",
@@ -3604,18 +3703,19 @@
      "url": "https://afacwa.org/turn-out-for-horizon-and-frontier-flight-attendant-pickets/",
      "source": "AFA-CWA",
      "quote": "Turn Out for Horizon and Frontier Flight Attendant Pickets."
+    },
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-10-02",
+     "title": "Coming Up: Horizon AFA Picket",
+     "url": "https://afacwa.org/coming-up-horizon-afa-picket/",
+     "source": "AFA-CWA",
+     "quote": "Horizon AFA Flight Attendants are gearing up for their next picketing event – and this time, they’re bringing the action to every Horizon base."
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-02",
-   "filing_quote": "Horizon AFA Flight Attendants Picket Across the System",
-   "news": {
-    "title": "Horizon AFA Flight Attendants Picket Across the System",
-    "url": "https://afacwa.org/horizon-afa-flight-attendants-picket-across-the-system/",
-    "source": "AFA-CWA",
-    "date": "2026-10-16"
-   },
-   "manual_note": null
+   "status_changed": "2026-10-02"
   },
   {
    "unit": "Horizon",
@@ -3791,7 +3891,24 @@
    "status_source": "manual",
    "status_date": "2026-11-20",
    "tenk_filed": "2026-02-18",
+   "filing_quote": "Frontier Flight Attendants Picket ATL",
+   "news": {
+    "title": "Frontier Flight Attendants Picket ATL",
+    "url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
+    "source": "AFA-CWA",
+    "date": "2026-11-20"
+   },
+   "manual_note": null,
    "union_events": [
+    {
+     "status": "Picketing",
+     "date": "2026-12-04",
+     "source": "AFA-CWA",
+     "kind": "union",
+     "title": "Next Week: AFA Frontier Picket at MCO",
+     "url": "https://afacwa.org/next-week-afa-frontier-picket-at-mco/",
+     "quote": "After an amazing turnout at pickets at Frontier HQ, PHL, and ATL, Frontier Flight Attendants are setting their sights on MCO this Thursday, December 10, to coincide with Frontier’s inaugural flight to South America."
+    },
     {
      "status": "Picketing",
      "date": "2026-11-20",
@@ -3818,18 +3935,18 @@
      "title": "AFA Frontier Flight Attendants Say Claws Out, Contract Now",
      "url": "https://afacwa.org/afa-frontier-flight-attendants-say-claws-out-contract-now/",
      "quote": "AFA Frontier Flight Attendants picketed at PHL earlier this week to demand management stop the excuses and deliver the Contract they have earned NOW."
-    },
-    {
-     "status": "Picketing",
-     "date": "2026-10-23",
-     "source": "AFA-CWA",
-     "kind": "union",
-     "title": "3 Days Out: AFA Frontier Picket at PHL",
-     "url": "https://afacwa.org/3-days-out-afa-frontier-picket-at-phl/",
-     "quote": "Your support during the picket will show management that Frontier Flight Attendants won’t accept anything less than industry standards."
     }
    ],
    "signals": [
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-12-04",
+     "title": "Next Week: AFA Frontier Picket at MCO",
+     "url": "https://afacwa.org/next-week-afa-frontier-picket-at-mco/",
+     "source": "AFA-CWA",
+     "quote": "After an amazing turnout at pickets at Frontier HQ, PHL, and ATL, Frontier Flight Attendants are setting their sights on MCO this Thursday, December 10, to coincide with Frontier’s inaugural flight to South America."
+    },
     {
      "kind": "news",
      "status": "Picketing",
@@ -3850,15 +3967,7 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-23",
-   "filing_quote": "Frontier Flight Attendants Picket ATL",
-   "news": {
-    "title": "Frontier Flight Attendants Picket ATL",
-    "url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
-    "source": "AFA-CWA",
-    "date": "2026-11-20"
-   },
-   "manual_note": null
+   "status_changed": "2026-10-23"
   },
   {
    "unit": null,
@@ -4382,10 +4491,10 @@
    "carrier": "Sun Country Airlines",
    "craft": "fleet service",
    "open": false,
-   "status": "Ratified",
-   "status_source": "manual",
-   "status_date": "2025-11-10",
-   "filing_quote": "Sun Country Teamsters Ratify First Contract",
+   "status": "Contract in effect",
+   "status_source": "10-K",
+   "status_date": null,
+   "filing_quote": null,
    "manual": true,
    "union_events": [
     {
@@ -4400,14 +4509,7 @@
    ],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-11-10",
-   "news": {
-    "title": "Sun Country Teamsters Ratify First Contract",
-    "url": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/",
-    "source": "Teamsters Airline Division",
-    "date": "2025-11-10"
-   },
-   "manual_note": null
+   "status_changed": "2026-12-10"
   }
  ]
 }

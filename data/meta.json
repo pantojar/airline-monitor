@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-09T05:24:46Z",
+  "at": "2026-12-10T00:53:29Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,20 +320,34 @@
    }
   }
  },
- "generated": "2026-12-09T05:25:51Z",
+ "generated": "2026-12-10T01:12:20Z",
  "news": {
-  "at": "2026-12-09T05:25:29Z",
-  "items": 106,
+  "at": "2026-12-10T00:54:14Z",
+  "items": 102,
   "errors": [
    "Envoy Air news: unavailable",
-   "PSA Airlines news: unavailable",
-   "JetBlue newsroom: unavailable"
+   "PSA Airlines news: unavailable"
   ]
  },
  "dot": {
-  "at": "2026-12-03T19:32:13Z",
-  "ok": true,
-  "failed": [],
+  "at": "2026-12-10T01:11:19Z",
+  "ok": false,
+  "failed": [
+   "p12_2025",
+   "p12_2026",
+   "p6_2025",
+   "p6_2026",
+   "p1a_2025",
+   "p1a_2026",
+   "t1_2025",
+   "t1_2026",
+   "p10_2025",
+   "p52_2025",
+   "p52_2026",
+   "b43_2025",
+   "p12a_2025",
+   "p12a_2026"
+  ],
   "latest": {
    "financial": "2026-06",
    "traffic": "2026-06",
@@ -345,12 +359,10 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-09T05:25:29Z",
-  "latest": "2026-12-01",
-  "rows": 1226,
-  "diesel_close": "2026-12-07",
-  "estimated_through": "2026-12-07",
-  "spread": -0.225
+  "at": "2026-12-10T00:54:15Z",
+  "latest": "2026-12-08",
+  "rows": 1231,
+  "diesel_close": "2026-12-08"
  },
  "exec_pay": {
   "at": "2026-12-06T18:44:13Z",
@@ -358,7 +370,7 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-03T20:22:22Z",
+  "at": "2026-12-10T01:03:44Z",
   "groups": 102,
   "errors": [],
   "union_sites": [
@@ -376,7 +388,7 @@
     "groups": 14,
     "method": "wp-posts,wp-media",
     "items": 599,
-    "pdfs_read": 0
+    "pdfs_read": 1
    },
    {
     "name": "IAM (international)",
@@ -459,7 +471,7 @@
     "url": "https://www.twu.org",
     "groups": 29,
     "method": "wp-posts,wp-media",
-    "items": 106,
+    "items": 102,
     "pdfs_read": 0
    },
    {
@@ -485,8 +497,8 @@
     "url": "https://www.amfanational.org",
     "groups": 5,
     "method": "html list",
-    "items": 66,
-    "pdfs_read": 0
+    "items": 68,
+    "pdfs_read": 2
    },
    {
     "name": "CWA",
@@ -494,7 +506,7 @@
     "groups": 4,
     "method": "html list",
     "items": 20,
-    "pdfs_read": 1
+    "pdfs_read": 0
    },
    {
     "name": "American Airlines newsroom",
@@ -567,7 +579,7 @@
     "url": "https://news.alaskaair.com",
     "groups": 16,
     "method": "wp-posts",
-    "items": 188,
+    "items": 185,
     "pdfs_read": 0
    },
    {
@@ -599,7 +611,7 @@
     "url": "https://newsroom.allegiantair.com",
     "groups": 9,
     "method": "press releases",
-    "items": 47,
+    "items": 46,
     "pdfs_read": 0
    },
    {
@@ -610,16 +622,15 @@
     "items": 12,
     "pdfs_read": 0
    }
-  ],
-  "reviews_applied": "2026-12-03T20:34:14Z"
+  ]
  },
  "cpi": {
-  "at": "2026-12-09T05:25:30Z",
+  "at": "2026-12-10T00:54:15Z",
   "cpiw": "2026-10",
   "cpiu": "2026-10"
  },
  "revsplit": {
-  "at": "2026-12-09T05:24:50Z",
+  "at": "2026-12-10T00:53:30Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -656,11 +667,13 @@
   }
  },
  "reliability": {
-  "at": "2026-12-09T05:25:51Z",
-  "checked": "2026-12-09",
+  "at": "2026-12-10T01:12:20Z",
+  "checked": "2026-12-10",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {}
+  "fetched": {
+   "2026-10": "failed: RemoteDisconnected: Remote end closed connection without response"
+  }
  },
  "fbc": {
   "checked": "2026-12-03T12:35:58Z",
@@ -674,15 +687,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-09T05:25:31+00:00",
+  "at": "2026-12-10T01:03:44+00:00",
   "ok": true,
-  "days": 1072,
-  "latest": "2026-12-07",
-  "read_this_run": 341,
+  "days": 1073,
+  "latest": "2026-12-08",
+  "read_this_run": 342,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-09T05:25:51+00:00",
+  "at": "2026-12-10T01:04:09+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,
