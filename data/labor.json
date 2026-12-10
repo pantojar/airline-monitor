@@ -2527,7 +2527,8 @@
    "signal": null,
    "status_changed": "2026-01-01",
    "manual_note": "Amendable date July 26, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
-   "ratified_note": "Four-year TA reached July 29 (likely 2023); amendable July 26, 2027; ratification date not found",
+   "ratified": "2022-07-27",
+   "ratified_note": "Ratified July 27, 2022 (TWU); amendable July 26, 2027",
    "ratified_source": "https://www.twu.org/?p=9979"
   },
   {
