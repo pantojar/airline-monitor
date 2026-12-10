@@ -511,6 +511,7 @@ def update_labor(root, meta, ua, carriers, force=False):
             row["open"] = False
     # short, standard union names for display and the Union filter (matching above used the full names)
     shorten_unions(groups, root)
+    apply_ratified(groups, root)
     stamp_status_changes(groups, prev.get("groups", []))
     out = {"generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
            "companies": companies, "groups": groups}
@@ -567,6 +568,37 @@ def shorten_unions(groups, root):
         row["union"] = short
         if full and full != short:
             row["union_full"] = full
+
+
+def apply_ratified(groups, root):
+    """Last ratification date per group (config/labor_ratified.json, researched by hand) for the contract-term
+    chart. A confirmed "Ratified" status dated later than the researched date replaces it."""
+    try:
+        cfg = json.load(open(os.path.join(root, "config", "labor_ratified.json"), encoding="utf-8"))["groups"]
+    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+        cfg = []
+    for row in groups:
+        for k in ("ratified", "ratified_note", "ratified_source", "ratified_source_name"):
+            row.pop(k, None)
+        m = next((m for m in cfg if m["ticker"] == row["ticker"] and (m.get("unit") or None) == (row.get("unit") or None)
+                  and (m.get("group") or "").lower() == (row.get("group") or "").lower()), None)
+        if m:
+            if m.get("ratified"):
+                row["ratified"] = m["ratified"]
+            if m.get("note"):
+                row["ratified_note"] = m["note"]
+            if m.get("source"):
+                row["ratified_source"] = m["source"]
+            elif m.get("source_name"):
+                row["ratified_source_name"] = m["source_name"]
+        sd = row.get("status_date") or ""
+        if row.get("status") == "Ratified" and sd and sd[:7] > (row.get("ratified") or "")[:7]:
+            row["ratified"] = sd
+            row["ratified_note"] = "From the confirmed status"
+            row.pop("ratified_source_name", None)
+            row.pop("ratified_source", None)
+            if row.get("filing_url") and row.get("status_source") in ("10-K", "10-Q"):
+                row["ratified_source"] = row["filing_url"]
 
 
 def override_matches(row, m):
@@ -626,6 +658,7 @@ def apply_reviews(root, meta):
     prev = json.loads(before)
     apply_overrides(data["groups"], manual, dt.date.today())
     shorten_unions(data["groups"], root)
+    apply_ratified(data["groups"], root)
     done = load_reviews(root)
     for row in data["groups"]:
         if row.get("open") and row.get("status") == "Ratified" and (row.get("status_date") or "") >= (row.get("amendable") or "9999"):

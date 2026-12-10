@@ -673,5 +673,14 @@
     "amendable": "2029-03-21",
     "amendable_text": "March 21, 2029",
     "note": "Amendable date March 21, 2029: Southwest release, Mar 2024. Checked Dec 2026."
+  },
+  {
+    "ticker": "ALGT",
+    "unit": "Sun Country",
+    "group": "Dispatchers",
+    "override": true,
+    "amendable": "2030-02-28",
+    "amendable_text": "February 28, 2030",
+    "note": "Amendable date February 28, 2030: TWU dispatcher contract comparison (TWU Economic Analysis & Research, June 2026). Checked Dec 2026."
   }
 ]

@@ -1,0 +1,797 @@
+{
+ "_note": "Last ratification date per group, researched Dec 2026 (TWU Economic Analysis & Research). A later \"Ratified\" status on the site replaces it automatically. ratified is YYYY-MM-DD or YYYY-MM; null = not found.",
+ "groups": [
+  {
+   "ticker": "ALK",
+   "unit": "Alaska",
+   "group": "Flight attendants",
+   "ratified": "2025-02-28",
+   "note": "Three-year contract",
+   "source": "https://www.afacwa.org/alaska_flight_attendants_overwhelmingly_ratify_contract"
+  },
+  {
+   "ticker": "DAL",
+   "unit": "Endeavor",
+   "group": "Flight Attendants",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Flight Attendants",
+   "ratified": "2021-04",
+   "note": "Five-year contract; day not found (term starts Apr 1, 2021)",
+   "source": "https://www.envoyair.com/2021/05/07/envoy-flight-attendants-and-afa-ratify-afa-collective-bargaining-agreement/"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Flight Attendants",
+   "ratified": "2019-05-15",
+   "note": "Five-year contract",
+   "source": "https://ourcontract.org/news/2019/5/15/frontier-flight-attendants-ratify-new-contract"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Hawaiian",
+   "group": "Flight attendants",
+   "ratified": "2025-04-17",
+   "note": "Extension through Feb 2028",
+   "source": "https://www.afacwa.org/afa_hawaiian_flight_attendants_ratify_agreement"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Horizon",
+   "group": "Flight attendants",
+   "ratified": "2020-04-30",
+   "note": "Four-year contract",
+   "source": "https://www.afacwa.org/horizon_air_flight_attendants_ratify_contract"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "PSA",
+   "group": "Flight Attendants",
+   "ratified": "2019-07-15",
+   "note": "Four-year contract; Feb 2026 TA did not lead to a new contract per the site",
+   "source": "https://www.afacwa.org/afa_psa_airlines_flight_attendants_ratify_contract"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Piedmont",
+   "group": "Flight Attendants",
+   "ratified": "2022-03-02",
+   "note": "Four-year contract",
+   "source": "https://www.afacwa.org/ped_flight_attendants_ratify_contract"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Flight Attendants",
+   "ratified": "2026-05-12",
+   "note": "New five-year contract, effective May 31, 2026",
+   "source": "https://www.unitedafa.org/news/tentative-agreement-ratified"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Alaska",
+   "group": "Pilots",
+   "ratified": "2024-09-24",
+   "note": "Two-year extension (vote closed Tuesday)",
+   "source": "https://airlinegeeks.com/2024/09/25/alaska-pilots-secure-contract-extension-raises-amid-merger/"
+  },
+  {
+   "ticker": "DAL",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": "2023-03-01",
+   "note": null,
+   "source": "https://news.delta.com/delta-pilots-ratify-new-working-agreement"
+  },
+  {
+   "ticker": "DAL",
+   "unit": "Endeavor",
+   "group": "Pilots",
+   "ratified": "2022-11-18",
+   "note": "Approved by the ALPA Endeavor MEC, not a member vote",
+   "source": "https://edvonthefly.com/2022/11/14/endeavor-alpa-reach-tentative-agreement-for-leading-regional-industry-pilot-contract/"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Pilots",
+   "ratified": "2022-06",
+   "note": "Extension and pay agreement announced June 2022; day not found",
+   "source": "https://www.envoyair.com/category/news/page/12/"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": "2019-01-10",
+   "note": "Five-year contract",
+   "source": "https://www.alpa.org/news-and-events/news-room/2019-01-10-frontier-pilots-ratify-five-year-contract"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Hawaiian",
+   "group": "Pilots",
+   "ratified": "2023-02-10",
+   "note": "From a pilot contract chart; not checked against a union source"
+  },
+  {
+   "ticker": "JBLU",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": "2023-01-30",
+   "note": "From a pilot contract chart; not checked against a union source"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "PSA",
+   "group": "Pilots",
+   "ratified": "2026-11-04",
+   "note": "Extension approved by ALPA MEC, not a member vote",
+   "source": "https://www.alpa.org/press-room/2026/11/alpa-pilots-at-psa-airlines-secure-contract-extension-and-new-pay-scales-through-2030"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Piedmont",
+   "group": "Pilots",
+   "ratified": "2022-06",
+   "note": "Extension to July 2029 announced June 13, 2022; day not found",
+   "source": "https://alpa.org/news-and-events/news-room/2022-06-13-envoy-piedmont-pilots-industry-leading-agreements"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": "Sun Country",
+   "group": "Pilots",
+   "ratified": "2021-12-21",
+   "note": "Four-year contract",
+   "source": "https://alpa.org/news-and-events/news-room/2021-12-21-sun-country-pilots-ratify-tentative-agreement-contract"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Pilots",
+   "ratified": "2023-09-29",
+   "note": null,
+   "source": "https://alpa.org/news-and-events/news-room/2023-09-29-united-airlines-pilots-approve-new-contract"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Alaska",
+   "group": "Technicians and related",
+   "ratified": "2024-03-14",
+   "note": "Five-year contract; date from Alaska newsroom listing",
+   "source": "https://news.alaskaair.com/company/alaska-airlines-technicians-vote-yes-on-new-contract/"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Horizon",
+   "group": "Mechanics and related classifications",
+   "ratified": "2025-05-06",
+   "note": "Four-year contract",
+   "source": "https://finviz.com/news/48594/aircraft-technicians-at-horizon-air-ratify-new-four-year-contract"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Aircraft Appearance Technicians",
+   "ratified": "2022-10",
+   "note": "Five-year contract; day not found; a new TA was reached Nov 2026",
+   "source": "https://www.benzinga.com/news/22/10/29247476/southwest-airlines-inks-new-wage-agreement-with-its-aircraft-appearance-technicians"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Facilities Maintenance Technicians",
+   "ratified": "2023-02-06",
+   "note": "Company announcement date"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Mechanics & Related Employees",
+   "ratified": "2023-07-27",
+   "note": "Three-year extension; a new TA was reached Nov 2026",
+   "source": "https://investors.southwest.com/news-events/press-releases/detail/139/southwest-airlines-mechanics-related-employees-approve-new-collective-bargaining-agreement"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": "Sun Country",
+   "group": "Technicians and Related",
+   "ratified": null,
+   "note": "First-contract TA reached Feb 6, 2026; ratification not found"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Pilots",
+   "ratified": "2023-08-21",
+   "note": "Four-year contract",
+   "source": "https://www.foxbusiness.com/lifestyle/american-airlines-pilots-approve-new-contract-that-includes-pay-boost-benefits"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Flight Attendants",
+   "ratified": "2024-09-12",
+   "note": "Five-year contract",
+   "source": "https://news.aa.com/news/news-details/2024/American-Airlines-flight-attendants-ratify-new-agreement-CORP-LAB-09/default.aspx"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Passenger Service",
+   "ratified": "2019-08-14",
+   "note": "First contract",
+   "source": "https://www.envoyair.com/?p=12031"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Piedmont",
+   "group": "Fleet and Passenger Service",
+   "ratified": "2026-09-01",
+   "note": "Effective date from the site; vote was ~Aug 2026",
+   "source": "https://cwa-union.org/news/releases/cwa-members-piedmont-airlines-ratify-new-union-contract-covering-7500-workers"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Passenger Service",
+   "ratified": "2024-01-08",
+   "note": "Five-year contract",
+   "source": "https://cwa-union.org/news/releases/16000-cwa-ibt-american-airlines-members-ratify-agreement"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Alaska",
+   "group": "Clerical, office and passenger service",
+   "ratified": "2022-08",
+   "note": "Four-year extension; month approximate (TA June 22, 2022, raises from Aug 10, 2022)",
+   "source": "https://www.goiam.org/?p=102183"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Alaska",
+   "group": "Ramp service and stock clerks",
+   "ratified": "2022-08",
+   "note": "Four-year extension; month approximate (TA June 22, 2022, raises from Aug 10, 2022)",
+   "source": "https://www.goiam.org/?p=102183"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Hawaiian",
+   "group": "Clerical",
+   "ratified": "2022-02-16",
+   "note": "Five-year contract (systemwide vote)",
+   "source": "https://www.goiam.org/?p=99561"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Hawaiian",
+   "group": "Technicians and related",
+   "ratified": "2022-02-16",
+   "note": "Five-year contract (systemwide vote)",
+   "source": "https://www.goiam.org/?p=99561"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "McGee Air Services",
+   "group": "Fleet and ramp service",
+   "ratified": "2025-08-14",
+   "note": "In effect until 2029",
+   "source": "https://www.goiam.org/?p=119539"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "PSA",
+   "group": "Mechanics and Related",
+   "ratified": "2023-09-07",
+   "note": "Four-year contract (PSA announcement date)",
+   "source": "https://psaairlines.com/psas-aircraft-maintenance-technicians-ratify-new-collective-bargaining-agreement/"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "PSA",
+   "group": "Stock Clerks",
+   "ratified": null,
+   "note": "First contract still in bargaining"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Customer Service Agents, Customer Representatives, and Source of Support Representatives",
+   "ratified": "2022-12-15",
+   "note": "Five-year contract"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Fleet Service",
+   "ratified": "2023-05-01",
+   "note": "Two-year agreement; the June 2026 TA was rejected",
+   "source": "https://iam141.org/?p=487499"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Fleet Tech Instructors",
+   "ratified": "2026-08-19",
+   "note": "2026-2031 agreement (date from the site)",
+   "source": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Load Planners",
+   "ratified": "2016-04-16",
+   "note": "Five-year agreement; the 2023 and 2026 TAs were rejected",
+   "source": "https://united.mediaroom.com/2016-04-16-IAM-Represented-Employees-Vote-to-Ratify-Contract-Extensions"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Maintenance Instructors",
+   "ratified": "2026-08-19",
+   "note": "2026-2031 agreement (date from the site)",
+   "source": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Passenger Service",
+   "ratified": "2023-05-01",
+   "note": "Two-year agreement; the June 2026 TA was rejected",
+   "source": "https://iam141.org/?p=487499"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Security Officers",
+   "ratified": "2026-08-19",
+   "note": "2026-2031 agreement (date from the site)",
+   "source": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Storekeepers",
+   "ratified": "2026-08-19",
+   "note": "2026-2031 agreement (date from the site)",
+   "source": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Ground Express, Inc.",
+   "group": "Passenger Service",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": null,
+   "group": "Dispatchers",
+   "ratified": "2023-05-26",
+   "note": "Two-year extension; the original contract was ratified Apr 25, 2019, which the TWU comparison uses",
+   "source": "https://prnewswire.com/news-releases/allegiant-announces-ratified-dispatchers-contract-agreement-with-international-brotherhood-of-teamsters-301836108.html"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": null,
+   "group": "Mechanics",
+   "ratified": "2023-08",
+   "note": "Two-year extension; day not found",
+   "source": "https://teamster.org/2023/08/teamsters-ratify-contract-at-allegiant-air/"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": "2026-08-03",
+   "note": "Two-year agreement",
+   "source": "https://www.fox5vegas.com/2026/08/03/allegiant-air-pilots-ratify-new-two-year-contract-with-immediate-wage-increase/"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Aircraft Appearance Agents",
+   "ratified": null,
+   "note": "Last found Oct 1, 2018; the 2030 amendable date suggests a newer contract",
+   "source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Aircraft Technicians",
+   "ratified": "2026-09-16",
+   "note": "New five-year agreement",
+   "source": "https://teamster.org/2026/09/teamsters-at-frontier-ratify-strong-five-year-agreement/"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Maintenance Controllers",
+   "ratified": null,
+   "note": "First contract Dec 2018; the 2030 amendable date suggests a newer contract",
+   "source": "https://teamster.org/2018/10/teamsters-local-455-maintenance-controllers-ratify-contract/"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Material Specialists",
+   "ratified": null,
+   "note": "Last found Mar 17, 2017; the 2030 amendable date suggests a newer contract",
+   "source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Horizon",
+   "group": "Pilots",
+   "ratified": "2022-09",
+   "note": "Amendment to the eight-year contract; day not found",
+   "source": "https://teamster.org/2022/09/teamster-pilots-at-horizon-air-secure-industry-leading-agreement/"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Piedmont",
+   "group": "Dispatchers",
+   "ratified": "2025-09",
+   "note": "Four-year contract; from the TWU dispatcher comparison"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Piedmont",
+   "group": "Mechanics and Related",
+   "ratified": "2022-10-28",
+   "note": "Four-year contract, in effect Oct 31, 2022",
+   "source": "https://piedmont-airlines.com/2022/11/piedmont-airlines-ibt-reach-new-4-year-agreement-for-aircraft-and-ground-mechanics/"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Piedmont",
+   "group": "Stock Clerks",
+   "ratified": null,
+   "note": "Not found; amendable Oct 2026 matches the mechanics, so likely ratified with them (Oct 2022)"
+  },
+  {
+   "ticker": "RJET",
+   "unit": null,
+   "group": "Flight attendants",
+   "ratified": "2022-10-19",
+   "note": "Five-year contract",
+   "source": "https://teamster.org/2022/10/republic-airways-flight-attendants-ratify-teamster-contract/"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Flight Simulator Technicians",
+   "ratified": "2024-09",
+   "note": "Four-year contract; day not found",
+   "source": "https://teamster.org/2024/09/teamsters-flight-simulator-technicians-ratify-new-contract-with-southwest-airlines/"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Material Specialists (formerly known as Stock Clerks)",
+   "ratified": null,
+   "note": "Ratified between Oct 2022 and Jan 2024; exact date not found"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": "Sun Country",
+   "group": "Fleet Service (below the wing)",
+   "ratified": "2025-11-10",
+   "note": "First contract, three years",
+   "source": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": "Sun Country",
+   "group": "Flight Attendants",
+   "ratified": "2025-03",
+   "note": "Five-year contract; day not found (reported Mar 12-13)",
+   "source": "https://teamster.org/2025/03/sun-country-teamsters-ratify-five-year-contract/"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Technical Operations Maintenance Controllers",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Technical Operations Maintenance Planners",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Technicians",
+   "ratified": "2023-01",
+   "note": "Two-year contract; day not found; the 2026 TA was rejected",
+   "source": "https://teamster.org/2023/01/teamsters-ratify-industry-leading-contract-at-united-airlines/"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Dispatchers",
+   "ratified": "2026-10-27",
+   "note": "Five-year contract",
+   "source": "https://news.aa.com/news/news-details/2026/American-Airlines-dispatchers-and-operations-specialists-approve-new-five-year-contract-CORP-LAB-10/default.aspx"
+  },
+  {
+   "ticker": "DAL",
+   "unit": null,
+   "group": "Flight Superintendents (Dispatchers)",
+   "ratified": "2025-07",
+   "note": "From the TWU dispatcher comparison, which shows amendable Sept 2030, the site has 2030-08-01"
+  },
+  {
+   "ticker": "UAL",
+   "unit": "United Airlines, Inc.",
+   "group": "Dispatchers",
+   "ratified": "2022-12",
+   "note": "Two-year contract; from the TWU dispatcher comparison (no public source found)"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": "2024-01-22",
+   "note": null,
+   "source": "https://www.southwestairlinesinvestorrelations.com/news-events/press-releases/detail/98/southwest-airlines-pilots-approve-new-contract"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Alaska",
+   "group": "Dispatchers",
+   "ratified": "2022-03-31",
+   "note": "Five-year contract; the TWU dispatcher comparison says April 2022",
+   "source": "https://www.twu.org/?p=9633"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": null,
+   "group": "Flight attendants",
+   "ratified": "2024-04-15",
+   "note": "Five-year contract (vote closed Monday)",
+   "source": "https://twu.org/?p=10587"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Flight Crew Training Instructors",
+   "ratified": "2026-01-16",
+   "note": "Five-year contract",
+   "source": "https://news.aa.com/news/news-details/2026/American-Airlines-flight-crew-training-instructors-and-simulator-pilot-instructors-approve-five-year-contract-CORP-LAB-01/default.aspx"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Dispatchers",
+   "ratified": "2019-10-06",
+   "note": "Six-year contract",
+   "source": "https://www.twu.org/?p=8265"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Fleet Service",
+   "ratified": "2021-10-01",
+   "note": "Five-year contract",
+   "source": "https://twu.org/?p=9290"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Ground School Instructors",
+   "ratified": null,
+   "note": "Four-year TA reached July 29 (likely 2023); amendable July 26, 2027; ratification date not found",
+   "source": "https://www.twu.org/?p=9979"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Mechanics and Related",
+   "ratified": "2023-05-05",
+   "note": "Four-year contract",
+   "source": "https://sites.google.com/view/envoymrnegotiations/home"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Simulator Instructors",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Envoy",
+   "group": "Stock Clerks",
+   "ratified": "2023-05-05",
+   "note": "Covered by the Mechanics and Related agreement (TWU)",
+   "source": "https://sites.google.com/view/envoymrnegotiations/home"
+  },
+  {
+   "ticker": "ULCC",
+   "unit": null,
+   "group": "Dispatchers",
+   "ratified": null,
+   "note": "Last found Dec 8, 2016; the 2028 amendable date suggests a newer contract",
+   "source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Hawaiian",
+   "group": "Dispatchers",
+   "ratified": null,
+   "note": "Five-year contract ratified in 2022; exact date not found",
+   "source": "https://news.alaskaair.com/releases/hawaiian-airlines-dispatchers-ratify-5-year-contract/"
+  },
+  {
+   "ticker": "ALK",
+   "unit": "Horizon",
+   "group": "Dispatchers",
+   "ratified": null,
+   "note": "Not found (last found: 2014 four-year contract)"
+  },
+  {
+   "ticker": "JBLU",
+   "unit": null,
+   "group": "Dispatchers",
+   "ratified": null,
+   "note": "First contract still in bargaining"
+  },
+  {
+   "ticker": "JBLU",
+   "unit": null,
+   "group": "Inflight",
+   "ratified": "2021-12-13",
+   "note": "First contract, five years",
+   "source": "https://www.twu.org/?p=9407"
+  },
+  {
+   "ticker": "JBLU",
+   "unit": null,
+   "group": "Pilot instructors",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "PSA",
+   "group": "Dispatchers",
+   "ratified": null,
+   "note": "2.5-year extension (Charlotte move); date not found",
+   "source": "https://www.twu.org/psa-flight-dispatchers-win-big-raises/"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "PSA",
+   "group": "Flight Crew Training Instructors",
+   "ratified": null,
+   "note": "Not found"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Dispatchers",
+   "ratified": "2023-02-06",
+   "note": "Company announcement date"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Flight Attendants",
+   "ratified": "2024-04-24",
+   "note": null,
+   "source": "https://ca.finance.yahoo.com/news/southwest-airlines-flight-attendants-ratify-191600682.html"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Flight Crew Training Instructors",
+   "ratified": "2023-01-13",
+   "note": "Company announcement date",
+   "source": "https://investors.southwest.com/news-events/press-releases/detail/188/southwest-airlines-announces-agreements-with-two-union-represented-workgroups"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Meteorologists",
+   "ratified": "2023-05-01",
+   "note": "Five-year contract",
+   "source": "https://investors.southwest.com/news-events/press-releases/detail/158/southwest-airlines-meteorologists-approve-new-collective-bargaining-agreement"
+  },
+  {
+   "ticker": "LUV",
+   "unit": null,
+   "group": "Ramp, Operations, Provisioning, Freight Agents",
+   "ratified": "2024-03-21",
+   "note": null,
+   "source": "https://www.twu.org/twu-local-555-ratifies-industry-leading-contract/"
+  },
+  {
+   "ticker": "ALGT",
+   "unit": "Sun Country",
+   "group": "Dispatchers",
+   "ratified": "2025-02-14",
+   "note": "Five-year contract (TWU announcement date)",
+   "source": "https://www.twu.org/?p=10844"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Fleet Service",
+   "ratified": "2024-10-29",
+   "note": "27-month TWU-IAM extension",
+   "source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Flight Simulator Engineers",
+   "ratified": null,
+   "note": "Amendable Jan 2031 suggests a new deal around Jan 2026; date not found"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Maintenance Control Technicians",
+   "ratified": "2024-10-29",
+   "note": "27-month TWU-IAM extension",
+   "source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Maintenance Training Instructors",
+   "ratified": "2024-10-29",
+   "note": "27-month TWU-IAM extension",
+   "source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Mechanics and Related",
+   "ratified": "2024-10-29",
+   "note": "27-month TWU-IAM extension",
+   "source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+  },
+  {
+   "ticker": "AAL",
+   "unit": "Mainline",
+   "group": "Stock Clerks",
+   "ratified": "2024-10-29",
+   "note": "27-month TWU-IAM extension",
+   "source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+  },
+  {
+   "ticker": "RJET",
+   "unit": null,
+   "group": "Dispatchers",
+   "ratified": "2022-10",
+   "note": "Five-year contract; from the TWU dispatcher comparison"
+  },
+  {
+   "ticker": "RJET",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": "2022-10",
+   "note": "New contract ratified Oct 2022 (91.5% yes); day not found",
+   "source": "https://teamster.org/2022/10/republic-airways-pilots-secure-major-improvements-with-new-collective-bargaining-agreement/"
+  },
+  {
+   "ticker": "SKYW",
+   "unit": null,
+   "group": "Pilots",
+   "ratified": null,
+   "note": "Non-union (SAPA in-house association); no ratification date"
+  }
+ ]
+}

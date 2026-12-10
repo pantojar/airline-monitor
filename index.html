@@ -957,17 +957,6 @@ window.dash = (function () {
 
   <!-- BARGAINING -->
   <section class="am-page am-stack" id="labor" hidden>
-    <div class="am-card" id="labor-sum-card">
-      <h2>Union contracts</h2>
-      <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. <b>Status</b> is confirmed: it comes from the company's 10-K or 10-Q, or from a milestone confirmed by hand against its source. <b>Unconfirmed signals</b> are what the tracker found since then on union websites, airline newsrooms and news headlines, with its best guess at what they mean; they are leads to check, not facts. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab.</p>
-      <div class="am-tiles" id="labor-tiles" data-source="labor_groups">
-        <div class="am-tile"><div class="k">Represented groups tracked</div><div class="v" id="lt-groups">—</div><div class="d" id="lt-groups-d">—</div></div>
-        <div class="am-tile"><div class="k">Past amendable date</div><div class="v" id="lt-open">—</div><div class="d" id="lt-open-d">—</div></div>
-        <div class="am-tile"><div class="k">Rejected, mediation, pickets or strike votes</div><div class="v" id="lt-hot">—</div><div class="d">Latest status, past year</div></div>
-        <div class="am-tile"><div class="k">Ratified in the past year</div><div class="v" id="lt-rat">—</div><div class="d">Unions, 10-Qs and news</div></div>
-      </div>
-    </div>
-
     <div class="am-bar">
       <select class="am-sel" id="lcarrier" aria-label="Carrier" data-source="labor_groups"></select>
       <select class="am-sel" id="lgroup" aria-label="Employee group" data-source="labor_groups"></select>
@@ -987,6 +976,7 @@ window.dash = (function () {
     <div class="am-card" id="ltable-card">
       <h2>All represented groups</h2>
       <p class="am-note">Open contracts first, oldest amendable date at the top. Click a column header to sort by it (click again to reverse, a third time to return to this order). Click a status to open its source. Last updated is when the current status took effect. Follows the filters above.</p>
+      <p class="am-note" id="labor-note">Groups, unions, headcount and amendable dates come from each carrier's latest 10-K. <b>Status</b> is confirmed: it comes from the company's 10-K or 10-Q, or from a milestone confirmed by hand against its source. <b>Unconfirmed signals</b> are what the tracker found since then on union websites, airline newsrooms and news headlines, with its best guess at what they mean; they are leads to check, not facts. Which websites could be read on the last weekly check is on the Sources &amp; Notes tab.</p>
       <div class="am-tbl-box">
         <table class="am-t" id="labor-table" data-source="labor_groups" data-row-key="ticker,unit,group">
           <thead><tr>
@@ -1005,6 +995,15 @@ window.dash = (function () {
       <div class="am-legend" id="cal-legend"></div>
       <div class="am-wrap am-chart" id="cal-chart" data-source="labor_groups"></div>
       <p class="am-note" id="cal-undated" hidden></p>
+    </div>
+
+    <div class="am-card" id="term-card">
+      <h2 id="term-h">Contract terms</h2>
+      <p class="am-note" id="term-note">Each bar runs from a group's last ratification (a new contract or an extension) to its amendable date. A shaded, dashed bar continues to today for a contract past its amendable date. Pick an employee group to compare like with like; the choice also filters the table and board above, as does the employee group dropdown. Hover for the term and time left; click a row to see it in the table.</p>
+      <div class="am-bar" id="term-groups"></div>
+      <div class="am-legend" id="term-legend"></div>
+      <div class="am-wrap am-chart" id="term-chart" data-source="labor_groups"></div>
+      <p class="am-note" id="term-undated" hidden></p>
     </div>
 
     <div class="am-card" id="nmb-card">
@@ -3124,6 +3123,102 @@ dash.calc('dotpeer', {
     und.textContent = undated.length ? 'No amendable date stated: ' + undated.map((r) => ((P.lcarrier || 'All') !== 'All' ? '' : r.carrier + ' ') + r.group + ' (' + r.status + ')').join('; ') + '.' : '';
   }
 
+  // ---------- contract terms: last ratification to amendable date, one employee group at a time ----------
+  const pDate = (a) => new Date((a.length === 4 ? a + '-07-01' : a.length === 7 ? a + '-15' : a) + 'T00:00:00Z');
+  function termCard(all, rows, P) {
+    const box = document.getElementById('term-chart'); clearSvg(box);
+    const gcur = P.lgroup || 'All', pool = all.filter((r) => lfc(P)(r) && lfu(P)(r) && !r.prose);
+    const counts = d3.rollup(pool, (v) => v.length, lgrp);
+    const chips = document.getElementById('term-groups');
+    chips.replaceChildren(...['All', ...LGROUPS.filter((g) => counts.get(g) || g === gcur)].map((g) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'am-chip';
+      b.textContent = g === 'All' ? 'All groups' : g; b.setAttribute('aria-pressed', String(g === gcur));
+      b.addEventListener('click', () => dash.setParams({ lgroup: g })); return b;
+    }));
+    const on = chips.querySelector('[aria-pressed=true]');
+    if (on) requestAnimationFrame(() => { chips.scrollLeft = Math.max(0, on.offsetLeft - chips.offsetLeft - 16); });
+    const who = lwho(P);
+    document.getElementById('term-h').textContent = 'Contract terms' + (who ? ': ' + who.charAt(0).toUpperCase() + who.slice(1) : '');
+    const sw = (style) => { const i = document.createElement('i'); i.className = 'am-sw'; Object.assign(i.style, style); return i; };
+    const leg = (i, t) => { const sp = document.createElement('span'); sp.append(i, document.createTextNode(t)); return sp; };
+    document.getElementById('term-legend').replaceChildren(
+      leg(sw({ background: 'var(--c1)' }), 'Contract term'),
+      leg(sw({ background: 'var(--color-warn)', opacity: 0.45, outline: '1px dashed var(--color-warn)' }), 'Past amendable date (open)'),
+      leg(sw({ background: 'transparent', border: '2px solid var(--c1)', borderRadius: '50%' }), 'Amendable date; last ratification not on file'));
+    const list = rows.filter((r) => !r.prose && amDate(r));
+    const undated = rows.filter((r) => !r.prose && !amDate(r));
+    const und = document.getElementById('term-undated');
+    und.hidden = !undated.length;
+    und.textContent = undated.length ? 'No amendable date to chart: ' + undated.map((r) => r.carrier + ' ' + r.group + ' (' + r.status + ')').join('; ') + '.' : '';
+    if (!list.length) { const e = document.createElement('div'); e.className = 'am-fail am-empty'; e.textContent = 'No dated contracts in this selection.'; box.append(e); return; }
+    const now = new Date(), yr = 365.25 * 864e5, mo = yr / 12;
+    const start = (r) => (r.ratified ? pDate(r.ratified) : null);
+    const end = (r) => amDate(r);
+    const sortFn = (a, b) => end(a) - end(b) || (b.employees || 0) - (a.employees || 0);
+    // with every group shown, a heading per employee group, in the filter's order
+    const items = [];
+    if (gcur === 'All') LGROUPS.forEach((g) => { const v = list.filter((r) => lgrp(r) === g).sort(sortFn); if (v.length) { items.push({ head: g }); v.forEach((r) => items.push({ r })); } });
+    else list.slice().sort(sortFn).forEach((r) => items.push({ r }));
+    const oneCarrier = (P.lcarrier || 'All') !== 'All';
+    const label = (r) => (oneCarrier ? bdName(r.group) : gcur !== 'All' && GENERIC.test(r.group) ? r.carrier : r.carrier + ' · ' + bdName(r.group));
+    const W = Math.max(300, box.clientWidth), stacked = W < 640;
+    const svg = d3.select(box).append('svg').attr('width', '100%').style('display', 'block');
+    const lw = stacked ? 0 : Math.min(W * 0.32, Math.max(...list.map((r) => textW(svg, label(r)))) + 14);
+    const band = stacked ? 50 : 28, hband = 30, top = 20;
+    let H = top + 22; items.forEach((it) => { H += it.head ? hband : band; });
+    svg.attr('viewBox', `0 0 ${W} ${H}`);
+    const lo0 = d3.min(list, (r) => start(r) || end(r)), hi0 = d3.max(list, end);
+    const lo = d3.utcYear.floor(new Date(Math.max(+lo0, now - 12 * yr)));
+    const hi = d3.utcYear.ceil(new Date(Math.min(Math.max(+hi0, +now + yr), +now + 7 * yr)));
+    const x = d3.scaleUtc([lo, hi], [lw + 6, W - 10]);
+    const cx = (d) => x(new Date(Math.max(+lo, Math.min(+hi, +d))));
+    const ticks = x.ticks(d3.utcYear.every(1)), step = ticks.length > 1 ? Math.ceil(36 / (x(ticks[1]) - x(ticks[0]))) : 1;
+    ticks.forEach((tk, i) => {
+      svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', top - 4).attr('y2', H - 20).attr('stroke', 'var(--cds-chart-grid)');
+      if (i % step === 0) svg.append('text').attr('x', x(tk)).attr('y', H - 5).attr('text-anchor', x(tk) > W - 24 ? 'end' : 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(d3.utcFormat('%Y')(tk));
+    });
+    const tp = tip(box), sc = () => box.clientWidth / W;
+    const yrs = (a, b) => d3.format('.1f')((b - a) / yr) + ' yrs';
+    let y0 = top;
+    items.forEach((it, i) => {
+      if (it.head) {
+        svg.append('text').attr('x', 0).attr('y', y0 + 20).attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 700).text(it.head);
+        svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', y0 + hband - 2).attr('y2', y0 + hband - 2).attr('stroke', 'var(--color-border-line)');
+        y0 += hband; return;
+      }
+      const r = it.r, s0 = start(r), e0 = end(r), open = e0 < now;
+      const ty = stacked ? y0 + 27 : y0 + band / 2;
+      const g = svg.append('g').style('cursor', 'pointer');
+      g.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', band).attr('fill', 'transparent');
+      g.append('text').attr('x', stacked ? 0 : lw - 4).attr('y', stacked ? y0 + 13 : ty + 4).attr('text-anchor', stacked ? 'start' : 'end').attr('fill', 'var(--color-fg)')
+        .style('font-size', 'var(--cds-font-size-caption)').style('font-weight', open ? 600 : 400).text(fitText(svg, label(r), stacked ? W - 4 : lw - 8));
+      if (s0) g.append('rect').attr('x', cx(s0)).attr('y', ty - 6).attr('width', Math.max(2, cx(e0) - cx(s0))).attr('height', 12).attr('rx', 2).attr('fill', 'var(--c1)');
+      else g.append('circle').attr('cx', cx(e0)).attr('cy', ty).attr('r', 5).attr('fill', 'var(--color-panel)').attr('stroke', 'var(--c1)').attr('stroke-width', 2);
+      if (open) g.append('rect').attr('x', cx(e0)).attr('y', ty - 6).attr('width', Math.max(2, x(now) - cx(e0))).attr('height', 12).attr('fill', 'var(--color-warn)').attr('fill-opacity', 0.35)
+        .attr('stroke', 'var(--color-warn)').attr('stroke-dasharray', '3 2');
+      const left = Math.round((e0 - now) / mo);
+      const note = (s0 ? bdMonth(r.ratified) + ' – ' : 'Not on file – ') + bdMonth(r.amendable) + (s0 ? ' · ' + yrs(s0, e0) : '') + (open ? ' · open ' + Math.round((now - e0) / mo) + ' mo' : '');
+      let nx = Math.max(cx(e0), open ? x(now) : 0) + 8, ny = ty + 4, anchor = 'start';
+      if (stacked) { nx = 0; ny = y0 + 46; }
+      else if (nx + textW(svg, note) > W - 4) { anchor = 'end'; nx = (s0 ? cx(s0) : cx(e0)) - 8; }
+      if (!stacked && anchor === 'end' && nx - textW(svg, note) < lw) { anchor = 'start'; nx = lw + 8; ny = ty - 9; }
+      g.append('text').attr('x', nx).attr('y', ny).attr('text-anchor', anchor).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(stacked ? fitText(svg, note, W - 4) : note);
+      const tipRows = [
+        { name: 'Union', value: (r.union || '—').slice(0, 48) },
+        { name: 'Last ratified', value: s0 ? bdMonth(r.ratified) + (r.ratified.length === 10 ? ' ' + +r.ratified.slice(8) : '') : 'Not on file' },
+        { name: 'Amendable', value: amText(r) },
+        { name: 'Term', value: s0 ? yrs(s0, e0) : '—' },
+        { name: 'Remaining', value: open ? 'Amendable; open ' + Math.round((now - e0) / mo) + ' months' : left + ' months' },
+        { color: lcat(r.status)[1], name: 'Status', value: r.status }];
+      if (r.ratified_note) tipRows.push({ name: 'Note', value: r.ratified_note.slice(0, 80) });
+      g.on('pointermove', (ev) => { const [mx, my] = d3.pointer(ev, svg.node()); tp.show(mx * sc(), my * sc(), r.carrier + ' · ' + r.group, tipRows); })
+        .on('pointerleave', () => tp.hide()).on('click', () => jumpTo(r));
+      y0 += band;
+    });
+    svg.append('line').attr('x1', x(now)).attr('x2', x(now)).attr('y1', top - 6).attr('y2', H - 20).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', x(now)).attr('y', 11).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Today');
+  }
+
   // ---------- main draw ----------
   // ---------- shared multi-line chart ----------
   // series: [{ key, name, color, dashed, pts: [{ t: Date, v }] }]
@@ -3650,19 +3745,9 @@ dash.calc('dotpeer', {
       lusel.value = ucur;
       let rows = all.filter(lpick(P));
       if (P.lopen) rows = rows.filter(active);
-      // tiles (respect the carrier and group filters, not the open-only toggle)
-      const base = all.filter(lpick(P));
-      const tbl = base.filter((r) => !r.prose);
-      const op = tbl.filter((r) => r.open && r.status !== 'Ratified');
-      document.getElementById('lt-groups').textContent = d3.format(',')(tbl.length);
-      document.getElementById('lt-groups-d').textContent = d3.format(',')(d3.sum(tbl, (r) => r.employees || 0)) + ' employees';
-      document.getElementById('lt-open').textContent = d3.format(',')(op.length);
-      document.getElementById('lt-open-d').textContent = d3.format(',')(d3.sum(op, (r) => r.employees || 0)) + ' employees';
-      document.getElementById('lt-hot').textContent = d3.format(',')(base.filter((r) => ['In mediation', 'Seeking release', 'Strike vote', 'Picketing', 'Contract rejected'].includes(r.status) && recent(r)).length);
-      document.getElementById('labor-note').title = '';
-      document.getElementById('lt-rat').textContent = d3.format(',')(base.filter((r) => r.status === 'Ratified' && recent(r)).length);
       // contract status board, or a timeline when a carrier or employee group is chosen
       contractCard(rows, P);
+      termCard(all, rows, P);
       // table
       const ord = (r) => (r.open && r.status !== 'Ratified' ? 0 : r.prose ? 2 : 1);
       const dflt = (a, b) => ord(a) - ord(b) || String(a.amendable || '9999').localeCompare(String(b.amendable || '9999')) || (b.employees || 0) - (a.employees || 0);
@@ -4010,7 +4095,7 @@ dash.calc('dotpeer', {
       stamp('fuel-card', 'Spot through ' + d3.utcFormat('%b %-d')(new Date(L.date + 'T00:00:00Z')) + (ind.length ? '; airlines paid through ' + mfmt(ind[ind.length - 1].month) : ''));
     }
     const lmeta = dash.data('labor_meta');
-    if (lmeta.status === 'ok' && lmeta.data[0] && lmeta.data[0].generated) ['labor-sum-card', 'ltable-card'].forEach((id) => stamp(id, 'Checked ' + d3.utcFormat('%b %-d, %Y')(new Date(lmeta.data[0].generated))));
+    if (lmeta.status === 'ok' && lmeta.data[0] && lmeta.data[0].generated) ['ltable-card'].forEach((id) => stamp(id, 'Checked ' + d3.utcFormat('%b %-d, %Y')(new Date(lmeta.data[0].generated))));
 
     if (tab === 'reliability') drawRel(P);
     if (tab === 'markets') drawMarkets(P, peer);
@@ -4925,8 +5010,8 @@ html.am-v2 #dash-root .am-credit{border-top-color:var(--v2-line)}
   html.am-v2 #dash-root .am-fold-btn{margin-top:12px}
   html.am-v2 #dash-root table.am-board{min-width:0}
   html.am-v2 #dash-root .am-board th:first-child{width:8.5rem}
-  html.am-v2 #dash-root #bd-cols{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}
-  html.am-v2 #dash-root #bd-cols .am-chip{flex:none}
+  html.am-v2 #dash-root #bd-cols, html.am-v2 #dash-root #term-groups{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}
+  html.am-v2 #dash-root #bd-cols .am-chip, html.am-v2 #dash-root #term-groups .am-chip{flex:none}
 }
 </style>
 <script>
