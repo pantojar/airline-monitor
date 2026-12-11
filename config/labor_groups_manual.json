@@ -150,12 +150,12 @@
     "group": "Flight Attendants",
     "override": true,
     "status": "Picketing",
-    "status_date": "2026-11-20",
-    "status_note": "Frontier Flight Attendants Picket ATL",
-    "source_url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
-    "source_title": "Frontier Flight Attendants Picket ATL",
-    "source_name": "AFA-CWA",
-    "confirmed": "2026-12-03"
+    "status_date": "2026-12-10",
+    "status_note": "Frontier flight attendants (AFA-CWA) picketed at Orlando International Airport on December 10, 2026, timed to Frontier's first South America flight.",
+    "source_url": "https://www.orlandoweekly.com/news/labor/morale-has-been-so-low-frontier-flight-attendants-rally-at-orlando-airport-for-fair-pay/",
+    "source_title": "'Morale has been so low:' Frontier flight attendants rally at Orlando airport for fair pay",
+    "source_name": "Orlando Weekly",
+    "confirmed": "2026-12-11"
   },
   {
     "ticker": "LUV",

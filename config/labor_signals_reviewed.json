@@ -196,5 +196,32 @@
   "decision": "dismissed",
   "date": "2026-12-03",
   "note": null
+ },
+ {
+  "ticker": "ULCC",
+  "unit": null,
+  "group": "Flight Attendants",
+  "url": "https://afacwa.org/next-week-afa-frontier-picket-at-mco/",
+  "decision": "confirmed",
+  "date": "2026-12-11",
+  "note": "Picketing, 2026-12-10 (MCO picket held, per Orlando Weekly and WFTV)"
+ },
+ {
+  "ticker": "LUV",
+  "unit": null,
+  "group": "Mechanics & Related Employees",
+  "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1014073",
+  "decision": "dismissed",
+  "date": "2026-12-11",
+  "note": "AIP finalized Dec 3; full TA not final yet, ratification vote expected mid-December. Site already shows Tentative agreement."
+ },
+ {
+  "ticker": "UAL",
+  "unit": "United Airlines, Inc.",
+  "group": "Flight Attendants",
+  "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aTF91TXpsUUJTODdfcVFHT19jaG9sZzJhWnVaei1sOUxLSVo3SVJBUlM2Mm1LZXdHdGE4QThnNGFVTFI1VGdQWklwU2lnbmM5T1V0S3RSQWNjVXE5RVZjVTlMaWdhM2JrT1hhdC03TmRhQQ?oc=5",
+  "decision": "dismissed",
+  "date": "2026-12-11",
+  "note": "Old headline resurfacing (May 2026 ratification already shown from the 10-Q); no new ratification found."
  }
 ]
