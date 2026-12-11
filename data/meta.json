@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-11T14:28:46Z",
+  "at": "2026-12-11T14:30:22Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-11T14:29:55Z",
+ "generated": "2026-12-11T14:46:57Z",
  "news": {
-  "at": "2026-12-11T14:29:28Z",
-  "items": 107,
+  "at": "2026-12-11T14:31:01Z",
+  "items": 108,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -331,7 +331,7 @@
   ]
  },
  "dot": {
-  "at": "2026-12-10T20:45:05Z",
+  "at": "2026-12-11T14:43:04Z",
   "ok": true,
   "failed": [],
   "latest": {
@@ -345,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-11T14:29:29Z",
+  "at": "2026-12-11T14:31:02Z",
   "latest": "2026-12-08",
   "rows": 1231,
   "diesel_close": "2026-12-10",
@@ -358,9 +358,14 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-10T01:03:44Z",
+  "at": "2026-12-11T14:40:28Z",
   "groups": 102,
-  "errors": [],
+  "errors": [
+   "news PSA Airlines pilots: HTTPError",
+   "news Alaska Airlines fleet service: HTTPError",
+   "news Alaska Airlines dispatchers: HTTPError",
+   "news Republic Airways flight attendants: HTTPError"
+  ],
   "union_sites": [
    {
     "name": "IAM District 141",
@@ -376,7 +381,7 @@
     "groups": 14,
     "method": "wp-posts,wp-media",
     "items": 599,
-    "pdfs_read": 1
+    "pdfs_read": 0
    },
    {
     "name": "IAM (international)",
@@ -441,7 +446,7 @@
    {
     "name": "Teamsters",
     "url": "https://teamster.org",
-    "groups": 20,
+    "groups": 22,
     "method": "rss /feed/",
     "items": 12,
     "pdfs_read": 0
@@ -449,7 +454,7 @@
    {
     "name": "Teamsters Airline Division",
     "url": "https://teamster.org/division-news/airline-division/",
-    "groups": 20,
+    "groups": 22,
     "method": "html list",
     "items": 10,
     "pdfs_read": 1
@@ -457,9 +462,9 @@
    {
     "name": "TWU",
     "url": "https://www.twu.org",
-    "groups": 29,
+    "groups": 30,
     "method": "wp-posts,wp-media",
-    "items": 102,
+    "items": 101,
     "pdfs_read": 0
    },
    {
@@ -486,7 +491,7 @@
     "groups": 5,
     "method": "html list",
     "items": 68,
-    "pdfs_read": 2
+    "pdfs_read": 0
    },
    {
     "name": "CWA",
@@ -494,7 +499,7 @@
     "groups": 4,
     "method": "html list",
     "items": 20,
-    "pdfs_read": 0
+    "pdfs_read": 6
    },
    {
     "name": "American Airlines newsroom",
@@ -567,7 +572,7 @@
     "url": "https://news.alaskaair.com",
     "groups": 16,
     "method": "wp-posts",
-    "items": 185,
+    "items": 186,
     "pdfs_read": 0
    },
    {
@@ -575,7 +580,7 @@
     "url": "https://news.jetblue.com",
     "groups": 4,
     "method": "press releases",
-    "items": 77,
+    "items": 76,
     "pdfs_read": 0
    },
    {
@@ -591,7 +596,7 @@
     "url": "https://ir.flyfrontier.com",
     "groups": 7,
     "method": "press releases",
-    "items": 14,
+    "items": 13,
     "pdfs_read": 0
    },
    {
@@ -605,21 +610,20 @@
    {
     "name": "Republic Airways news",
     "url": "https://rjet.com",
-    "groups": 3,
+    "groups": 4,
     "method": "wp-posts",
     "items": 12,
     "pdfs_read": 0
    }
-  ],
-  "reviews_applied": "2026-12-11T14:29:31Z"
+  ]
  },
  "cpi": {
-  "at": "2026-12-11T14:29:30Z",
+  "at": "2026-12-11T14:31:02Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-11T14:28:47Z",
+  "at": "2026-12-11T14:30:22Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -656,11 +660,15 @@
   }
  },
  "reliability": {
-  "at": "2026-12-11T14:29:55Z",
+  "at": "2026-12-11T14:46:57Z",
   "checked": "2026-12-11",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {}
+  "fetched": {
+   "2026-08": 673065,
+   "2026-09": 630177,
+   "2026-10": "failed: ValueError: TranStats did not return a zip file"
+  }
  },
  "fbc": {
   "checked": "2026-12-10T16:13:07Z",
@@ -674,7 +682,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-11T14:29:31+00:00",
+  "at": "2026-12-11T14:40:28+00:00",
   "ok": true,
   "days": 1075,
   "latest": "2026-12-10",
@@ -682,7 +690,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-11T14:29:55+00:00",
+  "at": "2026-12-11T14:40:54+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,

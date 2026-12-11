@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T01:03:44Z",
+ "generated": "2026-12-11T14:40:28Z",
  "companies": {
   "DAL": {
    "ticker": "DAL",
@@ -1124,9 +1124,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12-31",
    "ratified": "2023-03-01",
-   "ratified_source": "https://news.delta.com/delta-pilots-ratify-new-working-agreement"
+   "ratified_source": "https://news.delta.com/delta-pilots-ratify-new-working-agreement",
+   "status_changed": "2025-12-31"
   },
   {
    "unit": null,
@@ -1148,9 +1148,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified": "2025-07",
-   "ratified_note": "From the TWU dispatcher comparison, which shows amendable Sept 2030, the site has 2030-08-01"
+   "ratified_note": "From the TWU dispatcher comparison, which shows amendable Sept 2030, the site has 2030-08-01",
+   "status_changed": null
   },
   {
    "unit": "Endeavor",
@@ -1172,10 +1172,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified": "2022-11-18",
    "ratified_note": "Approved by the ALPA Endeavor MEC, not a member vote",
-   "ratified_source": "https://edvonthefly.com/2022/11/14/endeavor-alpa-reach-tentative-agreement-for-leading-regional-industry-pilot-contract/"
+   "ratified_source": "https://edvonthefly.com/2022/11/14/endeavor-alpa-reach-tentative-agreement-for-leading-regional-industry-pilot-contract/",
+   "status_changed": null
   },
   {
    "unit": "Endeavor",
@@ -1197,10 +1197,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-31",
    "ratified": "2022-10",
    "ratified_note": "LOA 20, contract modification and extension, effective October 2022 (from Rich), signed November 21, 2022; amendable March 31, 2027",
-   "ratified_source": "https://edvafa.org/system/files/2024-03/endeavor-loa-20-cba-mod.-and-extension-11212022-snsigned.pdf"
+   "ratified_source": "https://edvafa.org/system/files/2024-03/endeavor-loa-20-cba-mod.-and-extension-11212022-snsigned.pdf",
+   "status_changed": "2026-03-31"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1222,6 +1222,7 @@
    "status_date": "2026-05",
    "filing_quote": "In May 2026, the Company's flight attendants, represented by the Association of Flight Attendants (\"AFA\"), ratified a five-year agreement, effective May 31, 2026, with the Company that included improvements with respect to scheduling, reserve requirements and other quality of life improvements, as well as pay rate increases.",
    "filing_url": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000186/ual-20260930.htm",
+   "manual_note": "Amendable date May 31, 2031: new five-year contract ratified May 12, 2026, effective May 31, 2026 (AFA). Checked Dec 2026.",
    "union_events": [
     {
      "status": "Ratified",
@@ -1278,15 +1279,23 @@
      "url": "https://afacwa.org/united-flight-attendants-reach-tentative-agreement/",
      "source": "AFA-CWA",
      "quote": "United Flight Attendants Reach Tentative Agreement."
+    },
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-03-20",
+     "title": "United AFA Keeps the Pressure On Management as Negotiations Come to DC Next Week",
+     "url": "https://afacwa.org/united-afa-keeps-the-pressure-on-management-as-negotiations-come-to-dc-next-week/",
+     "source": "AFA-CWA",
+     "quote": "United Flight Attendants held a pop up picket across Washington, D.C."
     }
    ],
    "signal": null,
-   "status_changed": "2026-05-12",
    "union_full": "Association of Flight Attendants (\"AFA\")",
-   "manual_note": "Amendable date May 31, 2031: new five-year contract ratified May 12, 2026, effective May 31, 2026 (AFA). Checked Dec 2026.",
    "ratified": "2026-05-12",
    "ratified_note": "New five-year contract, effective May 31, 2026",
-   "ratified_source": "https://www.unitedafa.org/news/tentative-agreement-ratified"
+   "ratified_source": "https://www.unitedafa.org/news/tentative-agreement-ratified",
+   "status_changed": "2026-05-12"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1382,11 +1391,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "union_full": "International Association of Machinists and Aerospace Workers (the \"IAM\")",
    "ratified": "2023-05-01",
    "ratified_note": "Two-year agreement; the June 2026 TA was rejected",
-   "ratified_source": "https://iam141.org/united-airlines-resources-page/"
+   "ratified_source": "https://iam141.org/united-airlines-resources-page/",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1405,14 +1414,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-12",
+   "manual_note": "Amendable date September 30, 2027 (ALPA, Sept 29, 2023 ratification release; the 10-K says October 2027, Dec 2026).",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01",
    "union_full": "Air Line Pilots Association (\"ALPA\")",
-   "manual_note": "Amendable date September 30, 2027 (ALPA, Sept 29, 2023 ratification release; the 10-K says October 2027, Dec 2026).",
    "ratified": "2023-09-29",
-   "ratified_source": "https://alpa.org/news-and-events/news-room/2023-09-29-united-airlines-pilots-approve-new-contract"
+   "ratified_source": "https://alpa.org/news-and-events/news-room/2023-09-29-united-airlines-pilots-approve-new-contract",
+   "status_changed": "2026-10-01"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1508,10 +1517,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "ratified": "2023-05-01",
    "ratified_note": "Two-year agreement; the June 2026 TA was rejected",
-   "ratified_source": "https://iam141.org/united-airlines-resources-page/"
+   "ratified_source": "https://iam141.org/united-airlines-resources-page/",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1562,11 +1571,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-09-24",
    "union_full": "International Brotherhood of Teamsters (the \"IBT\")",
    "ratified": "2023-01",
    "ratified_note": "Two-year contract; day not found; the 2026 TA was rejected",
-   "ratified_source": "https://teamster.org/2023/01/teamsters-ratify-industry-leading-contract-at-united-airlines/"
+   "ratified_source": "https://teamster.org/2023/01/teamsters-ratify-industry-leading-contract-at-united-airlines/",
+   "status_changed": "2026-09-24"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1662,10 +1671,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "ratified": "2026-08-19",
    "ratified_note": "2026-2031 agreement (date from the site)",
-   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf"
+   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Storekeeper-Employees-Agreement-2026-2031_Ratified.pdf",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1687,10 +1696,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2024-12-01",
    "union_full": "Professional Airline Flight Control Association",
    "ratified": "2022-12",
-   "ratified_note": "Two-year contract; from the TWU dispatcher comparison (no public source found)"
+   "ratified_note": "Two-year contract; from the TWU dispatcher comparison (no public source found)",
+   "status_changed": "2024-12-01"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1786,10 +1795,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "ratified": "2026-08-19",
    "ratified_note": "2026-2031 agreement (date from the site)",
-   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf"
+   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Fleet-Technical-Instructors-and-Related-Employees-Agreement-2026-2031_Ratified.pdf",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1811,9 +1820,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified": "2023-05-22",
-   "ratified_note": "Contract effective May 22, 2023 (from Rich); the effective date is used as the start of the term"
+   "ratified_note": "Contract effective May 22, 2023 (from Rich); the effective date is used as the start of the term",
+   "status_changed": null
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1835,9 +1844,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-11-01",
    "ratified": "2021-11-18",
-   "ratified_note": "Contract effective November 18, 2021 (from Rich); the effective date is used as the start of the term"
+   "ratified_note": "Contract effective November 18, 2021 (from Rich); the effective date is used as the start of the term",
+   "status_changed": "2026-11-01"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1897,10 +1906,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "ratified": "2024",
    "ratified_note": "Ratified in 2024 per Rich; month to be confirmed. IAM District 141 says the 2023 agreement did not receive ratification; a 2026 tentative agreement was rejected",
-   "ratified_source": "https://iam141.org/united-airlines-resources-page/"
+   "ratified_source": "https://iam141.org/united-airlines-resources-page/",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -1996,10 +2005,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "ratified": "2026-08-19",
    "ratified_note": "2026-2031 agreement (date from the site)",
-   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf"
+   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Maintenance-Instructor-Employees-Agreement-2026-2031_Ratified.pdf",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Airlines, Inc.",
@@ -2077,10 +2086,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-06-26",
    "ratified": "2026-08-19",
    "ratified_note": "2026-2031 agreement (date from the site)",
-   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf"
+   "ratified_source": "https://iam141.org/wp-content/uploads/2026/08/Security-Officer-Employees-Agreement-2026-2031_Ratified.pdf",
+   "status_changed": "2026-06-26"
   },
   {
    "unit": "United Ground Express, Inc.",
@@ -2102,9 +2111,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-03-01",
    "ratified": "2017-03",
-   "ratified_note": "Ratified March 2017 (from Rich); amendable March 2025"
+   "ratified_note": "Ratified March 2017 (from Rich); amendable March 2025",
+   "status_changed": "2025-03-01"
   },
   {
    "unit": "Mainline",
@@ -2133,23 +2142,13 @@
    },
    "manual_note": "Amendable date August 1, 2027 (APA contract summary, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
-   "signals": [
-    {
-     "kind": "news",
-     "status": "In negotiations",
-     "date": "2026-09-16",
-     "title": "Pilot union seeks new American Airlines CEO amid contract talks",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPT0ZsdnVmZ1IwODQyZF9ldTU4VGg1Y3liOTBwWUdfUzBDVUhFcnJzY1lMaE1vSnF0MTBBYjRPOUtLeGp3eWZqbHZ3UUpfTTJvQzFzNjQ5QWh5YnVUemFwWGtwcVBHLWJxcnJWOGJiQnlpeXZLTDJILTQ5aHFDck1hWDdrNFp5UFZUVEFQQ0xLMVduWUhONkFybG5kVmJyMDg?oc=5",
-     "source": "www.insideflyer.com",
-     "quote": ""
-    }
-   ],
+   "signals": [],
    "signal": null,
-   "status_changed": "2026-09-17",
    "union_full": "Allied Pilots Association (APA)",
    "ratified": "2023-08-21",
    "ratified_note": "Four-year contract",
-   "ratified_source": "https://www.foxbusiness.com/lifestyle/american-airlines-pilots-approve-new-contract-that-includes-pay-boost-benefits"
+   "ratified_source": "https://www.foxbusiness.com/lifestyle/american-airlines-pilots-approve-new-contract-that-includes-pay-boost-benefits",
+   "status_changed": "2026-09-17"
   },
   {
    "unit": "Mainline",
@@ -2168,15 +2167,15 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date September 11, 2029 (contract Section 40 (apfa.org), Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Association of Professional Flight Attendants (APFA)",
-   "manual_note": "Amendable date September 11, 2029 (contract Section 40 (apfa.org), Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-09-12",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-flight-attendants-ratify-new-agreement-CORP-LAB-09/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-flight-attendants-ratify-new-agreement-CORP-LAB-09/default.aspx",
+   "status_changed": null
   },
   {
    "unit": "Mainline",
@@ -2195,15 +2194,15 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date January 8, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Airline Customer Service Employee Association – Communications Workers of America and International Brotherhood of Teamsters (CWA-IBT)",
-   "manual_note": "Amendable date January 8, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-01-08",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://cwa-union.org/news/releases/16000-cwa-ibt-american-airlines-members-ratify-agreement"
+   "ratified_source": "https://cwa-union.org/news/releases/16000-cwa-ibt-american-airlines-members-ratify-agreement",
+   "status_changed": null
   },
   {
    "unit": "Mainline",
@@ -2222,15 +2221,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "Transport Workers Union and International Association of Machinists & Aerospace Workers (TWU-IAM Association)",
-   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-10-29",
    "ratified_note": "27-month TWU-IAM extension",
-   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Mainline",
@@ -2249,15 +2248,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "TWU-IAM Association",
-   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-10-29",
    "ratified_note": "27-month TWU-IAM extension",
-   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Mainline",
@@ -2276,15 +2275,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "TWU-IAM Association",
-   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-10-29",
    "ratified_note": "27-month TWU-IAM extension",
-   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Mainline",
@@ -2303,14 +2302,14 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "TWU-IAM Association",
-   "manual_note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2026-01",
-   "ratified_note": "Ratified January 2026 (from Rich)"
+   "ratified_note": "Ratified January 2026 (from Rich)",
+   "status_changed": null
   },
   {
    "unit": "Mainline",
@@ -2329,15 +2328,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "TWU-IAM Association",
-   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-10-29",
    "ratified_note": "27-month TWU-IAM extension",
-   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Mainline",
@@ -2356,15 +2355,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "TWU-IAM Association",
-   "manual_note": "Amendable date June 26, 2027 (TWU-IAM 2024 extension, Article 3, Dec 2026); the 10-K gives only the year.",
    "ratified": "2024-10-29",
    "ratified_note": "27-month TWU-IAM extension",
-   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2024/American-Airlines-Technical-Operations-Fleet-Service-Cargo-and-Central-Load-Planning-team-members-ratify-new-agreement-CORP-LAB-10/default.aspx",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Mainline",
@@ -2415,11 +2414,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-27",
    "union_full": "Professional Airline Flight Control Association (PAFCA)",
    "ratified": "2026-10-27",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://news.aa.com/news/news-details/2026/American-Airlines-dispatchers-and-operations-specialists-approve-new-five-year-contract-CORP-LAB-10/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2026/American-Airlines-dispatchers-and-operations-specialists-approve-new-five-year-contract-CORP-LAB-10/default.aspx",
+   "status_changed": "2026-10-27"
   },
   {
    "unit": "Mainline",
@@ -2438,15 +2437,15 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Transport Workers Union (TWU)",
-   "manual_note": "Amendable date January 2031 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2026-01-16",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://news.aa.com/news/news-details/2026/American-Airlines-flight-crew-training-instructors-and-simulator-pilot-instructors-approve-five-year-contract-CORP-LAB-01/default.aspx"
+   "ratified_source": "https://news.aa.com/news/news-details/2026/American-Airlines-flight-crew-training-instructors-and-simulator-pilot-instructors-approve-five-year-contract-CORP-LAB-01/default.aspx",
+   "status_changed": null
   },
   {
    "unit": "Envoy",
@@ -2465,15 +2464,15 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date July 2029 (Envoy (envoyair.com), Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Air Line Pilots Associations (ALPA)",
-   "manual_note": "Amendable date July 2029 (Envoy (envoyair.com), Dec 2026); the 10-K gives only the year.",
    "ratified": "2022-06",
    "ratified_note": "Extension and pay agreement announced June 2022; day not found",
-   "ratified_source": "https://www.envoyair.com/category/news/page/12/"
+   "ratified_source": "https://www.envoyair.com/category/news/page/12/",
+   "status_changed": null
   },
   {
    "unit": "Envoy",
@@ -2492,15 +2491,15 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date March 31, 2026 (agreement cover (afaeagle.com), Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-31",
    "union_full": "Association of Flight Attendants-CWA (AFA)",
-   "manual_note": "Amendable date March 31, 2026 (agreement cover (afaeagle.com), Dec 2026); the 10-K gives only the year.",
    "ratified": "2021-04",
    "ratified_note": "Five-year contract; day not found (term starts Apr 1, 2021)",
-   "ratified_source": "https://www.envoyair.com/2021/05/07/envoy-flight-attendants-and-afa-ratify-afa-collective-bargaining-agreement/"
+   "ratified_source": "https://www.envoyair.com/2021/05/07/envoy-flight-attendants-and-afa-ratify-afa-collective-bargaining-agreement/",
+   "status_changed": "2026-03-31"
   },
   {
    "unit": "Envoy",
@@ -2519,14 +2518,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date July 26, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
-   "manual_note": "Amendable date July 26, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2022-07-27",
    "ratified_note": "Ratified July 27, 2022 (TWU); amendable July 26, 2027",
-   "ratified_source": "https://www.twu.org/?p=9979"
+   "ratified_source": "https://www.twu.org/?p=9979",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Envoy",
@@ -2545,14 +2544,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date May 12, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
-   "manual_note": "Amendable date May 12, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2023-05-05",
    "ratified_note": "Four-year contract",
-   "ratified_source": "https://sites.google.com/view/envoymrnegotiations/home"
+   "ratified_source": "https://sites.google.com/view/envoymrnegotiations/home",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Envoy",
@@ -2571,14 +2570,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date May 12, 2027: covered by the Mechanics and Related agreement (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
-   "manual_note": "Amendable date May 12, 2027: covered by the Mechanics and Related agreement (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2023-05-05",
    "ratified_note": "Covered by the Mechanics and Related agreement (TWU)",
-   "ratified_source": "https://sites.google.com/view/envoymrnegotiations/home"
+   "ratified_source": "https://sites.google.com/view/envoymrnegotiations/home",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "Envoy",
@@ -2600,9 +2599,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-01-01",
    "ratified": "2021-09-30",
-   "ratified_note": "First agreement ratified September 30, 2021 (from Rich)"
+   "ratified_note": "First agreement ratified September 30, 2021 (from Rich)",
+   "status_changed": "2025-01-01"
   },
   {
    "unit": "Envoy",
@@ -2621,14 +2620,14 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date October 1, 2026 (TWU (twu.org), Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01",
-   "manual_note": "Amendable date October 1, 2026 (TWU (twu.org), Dec 2026); the 10-K gives only the year.",
    "ratified": "2021-10-01",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://twu.org/?p=9290"
+   "ratified_source": "https://twu.org/?p=9290",
+   "status_changed": "2026-10-01"
   },
   {
    "unit": "Envoy",
@@ -2647,14 +2646,14 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date October 2025 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-01-01",
-   "manual_note": "Amendable date October 2025 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2019-10-06",
    "ratified_note": "Six-year contract",
-   "ratified_source": "https://www.twu.org/?p=8265"
+   "ratified_source": "https://www.twu.org/?p=8265",
+   "status_changed": "2025-01-01"
   },
   {
    "unit": "Envoy",
@@ -2673,15 +2672,15 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date February 15, 2026 (agreement cover (cwalocals.org), Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-02-15",
    "union_full": "Communications Workers of America (CWA)",
-   "manual_note": "Amendable date February 15, 2026 (agreement cover (cwalocals.org), Dec 2026); the 10-K gives only the year.",
    "ratified": "2019-08-14",
    "ratified_note": "First contract",
-   "ratified_source": "https://www.envoyair.com/?p=12031"
+   "ratified_source": "https://www.envoyair.com/?p=12031",
+   "status_changed": "2026-02-15"
   },
   {
    "unit": "Piedmont",
@@ -2700,14 +2699,14 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date July 2029 (ALPA, 2022 extension, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
-   "manual_note": "Amendable date July 2029 (ALPA, 2022 extension, Dec 2026); the 10-K gives only the year.",
    "ratified": "2022-06",
    "ratified_note": "Extension to July 2029 announced June 13, 2022; day not found",
-   "ratified_source": "https://alpa.org/news-and-events/news-room/2022-06-13-envoy-piedmont-pilots-industry-leading-agreements"
+   "ratified_source": "https://alpa.org/news-and-events/news-room/2022-06-13-envoy-piedmont-pilots-industry-leading-agreements",
+   "status_changed": null
   },
   {
    "unit": "Piedmont",
@@ -2726,14 +2725,14 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date March 2, 2026 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-02",
-   "manual_note": "Amendable date March 2, 2026 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2022-03-02",
    "ratified_note": "Four-year contract",
-   "ratified_source": "https://www.afacwa.org/ped_flight_attendants_ratify_contract"
+   "ratified_source": "https://www.afacwa.org/ped_flight_attendants_ratify_contract",
+   "status_changed": "2026-03-02"
   },
   {
    "unit": "Piedmont",
@@ -2752,15 +2751,15 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date October 2026 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01",
    "union_full": "International Brotherhood of Teamsters (IBT)",
-   "manual_note": "Amendable date October 2026 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2022-10-28",
    "ratified_note": "Four-year contract, in effect Oct 31, 2022",
-   "ratified_source": "https://piedmont-airlines.com/2022/11/piedmont-airlines-ibt-reach-new-4-year-agreement-for-aircraft-and-ground-mechanics/"
+   "ratified_source": "https://piedmont-airlines.com/2022/11/piedmont-airlines-ibt-reach-new-4-year-agreement-for-aircraft-and-ground-mechanics/",
+   "status_changed": "2026-10-01"
   },
   {
    "unit": "Piedmont",
@@ -2779,12 +2778,12 @@
    "status": "Past amendable date",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date October 2026 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01",
-   "manual_note": "Amendable date October 2026 (entered by Rich, Dec 2026); the 10-K gives only the year.",
-   "ratified_note": "Not found; amendable Oct 2026 matches the mechanics, so likely ratified with them (Oct 2022)"
+   "ratified_note": "Not found; amendable Oct 2026 matches the mechanics, so likely ratified with them (Oct 2022)",
+   "status_changed": "2026-10-01"
   },
   {
    "unit": "Piedmont",
@@ -2815,10 +2814,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-09-01",
    "ratified": "2026-09-01",
    "ratified_note": "Effective date from the site; vote was ~Aug 2026",
-   "ratified_source": "https://cwa-union.org/news/releases/cwa-members-piedmont-airlines-ratify-new-union-contract-covering-7500-workers"
+   "ratified_source": "https://cwa-union.org/news/releases/cwa-members-piedmont-airlines-ratify-new-union-contract-covering-7500-workers",
+   "status_changed": "2026-09-01"
   },
   {
    "unit": "Piedmont",
@@ -2837,13 +2836,13 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date September 1, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
-   "manual_note": "Amendable date September 1, 2029 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2025-09",
-   "ratified_note": "Four-year contract; from the TWU dispatcher comparison"
+   "ratified_note": "Four-year contract; from the TWU dispatcher comparison",
+   "status_changed": null
   },
   {
    "unit": "PSA",
@@ -2862,14 +2861,14 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date April 1, 2030 (ALPA, Nov 4, 2026 extension (alpa.org); the 10-K still shows the old 2028 date, Dec 2026).",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-03",
-   "manual_note": "Amendable date April 1, 2030 (ALPA, Nov 4, 2026 extension (alpa.org); the 10-K still shows the old 2028 date, Dec 2026).",
    "ratified": "2026-11-04",
    "ratified_note": "Extension approved by ALPA MEC, not a member vote",
-   "ratified_source": "https://www.alpa.org/press-room/2026/11/alpa-pilots-at-psa-airlines-secure-contract-extension-and-new-pay-scales-through-2030"
+   "ratified_source": "https://www.alpa.org/press-room/2026/11/alpa-pilots-at-psa-airlines-secure-contract-extension-and-new-pay-scales-through-2030",
+   "status_changed": "2026-12-03"
   },
   {
    "unit": "PSA",
@@ -2965,10 +2964,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-16",
    "ratified": "2019-07-15",
    "ratified_note": "Four-year contract; Feb 2026 TA did not lead to a new contract per the site",
-   "ratified_source": "https://www.afacwa.org/afa_psa_airlines_flight_attendants_ratify_contract"
+   "ratified_source": "https://www.afacwa.org/afa_psa_airlines_flight_attendants_ratify_contract",
+   "status_changed": "2026-10-16"
   },
   {
    "unit": "PSA",
@@ -2987,15 +2986,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date September 6, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "International Association of Machinists & Aerospace Workers (IAM)",
-   "manual_note": "Amendable date September 6, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2023-09-07",
    "ratified_note": "Four-year contract (PSA announcement date)",
-   "ratified_source": "https://psaairlines.com/psas-aircraft-maintenance-technicians-ratify-new-collective-bargaining-agreement/"
+   "ratified_source": "https://psaairlines.com/psas-aircraft-maintenance-technicians-ratify-new-collective-bargaining-agreement/",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": "PSA",
@@ -3091,8 +3090,8 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-09",
-   "ratified_note": "First contract still in bargaining"
+   "ratified_note": "First contract still in bargaining",
+   "status_changed": "2026-10-09"
   },
   {
    "unit": "PSA",
@@ -3111,14 +3110,14 @@
    "status": "In negotiations",
    "status_source": "manual",
    "tenk_filed": "2026-02-18",
-   "union_events": [],
-   "signals": [],
-   "signal": null,
-   "status_changed": "2026-12-10",
    "status_date": null,
    "filing_quote": "Negotiating a first contract with the TWU (per TWU, Dec 2026).",
    "manual_note": "First contract in negotiations; no amendable date (entered by Rich, Dec 2026).",
-   "ratified_note": "First contract in negotiations"
+   "union_events": [],
+   "signals": [],
+   "signal": null,
+   "ratified_note": "First contract in negotiations",
+   "status_changed": "2026-12-10"
   },
   {
    "unit": "PSA",
@@ -3137,14 +3136,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
+   "manual_note": "Amendable date April 1, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
-   "manual_note": "Amendable date April 1, 2027 (entered by Rich, Dec 2026); the 10-K gives only the year.",
    "ratified": "2025-04",
    "ratified_note": "Extension ratified April 2025 (from Rich)",
-   "ratified_source": "https://www.twu.org/psa-flight-dispatchers-win-big-raises/"
+   "ratified_source": "https://www.twu.org/psa-flight-dispatchers-win-big-raises/",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": null,
@@ -3163,14 +3162,14 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
+   "manual_note": "Amendable date January 1, 2029 (SWAPA Fast Facts; the 10-K says January 2029, Dec 2026).",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Southwest Airlines Pilots' Association (“SWAPA”)",
-   "manual_note": "Amendable date January 1, 2029 (SWAPA Fast Facts; the 10-K says January 2029, Dec 2026).",
    "ratified": "2024-01-22",
-   "ratified_source": "https://www.southwestairlinesinvestorrelations.com/news-events/press-releases/detail/98/southwest-airlines-pilots-approve-new-contract"
+   "ratified_source": "https://www.southwestairlinesinvestorrelations.com/news-events/press-releases/detail/98/southwest-airlines-pilots-approve-new-contract",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -3192,10 +3191,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-03",
    "union_full": "Transportation Workers of America, AFL-CIO, Local 556 (“TWU 556”)",
    "ratified": "2024-04-24",
-   "ratified_source": "https://ca.finance.yahoo.com/news/southwest-airlines-flight-attendants-ratify-191600682.html"
+   "ratified_source": "https://ca.finance.yahoo.com/news/southwest-airlines-flight-attendants-ratify-191600682.html",
+   "status_changed": "2026-12-03"
   },
   {
    "unit": null,
@@ -3214,17 +3213,17 @@
    "status": "Tentative agreement",
    "status_source": "manual",
    "tenk_filed": "2026-02-05",
-   "union_events": [],
-   "signals": [],
-   "signal": null,
-   "status_changed": "2026-12-09",
-   "union_full": "International Brotherhood of Teamsters, Local 19 (“IBT 19”)",
    "status_date": "2026-12-09",
    "filing_quote": "Teamsters reached a tentative agreement with Southwest on a three-year contract extension: 3% raises each January 1 from 2027 through 2029, longevity top-out moved from 23 to 19 completed years, no work rule changes. If ratified, amendable January 1, 2030. Voting instructions to follow.",
    "manual_note": "Teamsters Airline Division letter to members, December 9, 2026, posted on Facebook. The amendable date stays at the current contract's October 2026 until the extension is ratified.",
+   "union_events": [],
+   "signals": [],
+   "signal": null,
+   "union_full": "International Brotherhood of Teamsters, Local 19 (“IBT 19”)",
    "ratified": "2023-10-06",
    "ratified_note": "Ratification announced by Southwest October 6, 2023; amendable October 2026",
-   "ratified_source": "https://newsroom.southwest.com/news-and-stories/news-release/southwest-airlines-material-specialists-approve-new-contract-MCT4QRPQSZLRD67JBRREXONUKBBY"
+   "ratified_source": "https://newsroom.southwest.com/news-and-stories/news-release/southwest-airlines-material-specialists-approve-new-contract-MCT4QRPQSZLRD67JBRREXONUKBBY",
+   "status_changed": "2026-12-09"
   },
   {
    "unit": null,
@@ -3243,14 +3242,14 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
+   "manual_note": "Amendable date March 21, 2029: Southwest release, Mar 2024. Checked Dec 2026.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Transport Workers Union Local 555 (“TWU 555”)",
-   "manual_note": "Amendable date March 21, 2029: Southwest release, Mar 2024. Checked Dec 2026.",
    "ratified": "2024-03-21",
-   "ratified_source": "https://www.twu.org/twu-local-555-ratifies-industry-leading-contract/"
+   "ratified_source": "https://www.twu.org/twu-local-555-ratifies-industry-leading-contract/",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -3272,11 +3271,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "IBT 19",
    "ratified": "2024-09",
    "ratified_note": "Four-year contract; day not found",
-   "ratified_source": "https://teamster.org/2024/09/teamsters-flight-simulator-technicians-ratify-new-contract-with-southwest-airlines/"
+   "ratified_source": "https://teamster.org/2024/09/teamsters-flight-simulator-technicians-ratify-new-contract-with-southwest-airlines/",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -3298,11 +3297,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "Transportation Workers of America, AFL-CIO, Local 557 (“TWU 557”)",
    "ratified": "2023-01-13",
    "ratified_note": "Company announcement date",
-   "ratified_source": "https://investors.southwest.com/news-events/press-releases/detail/188/southwest-airlines-announces-agreements-with-two-union-represented-workgroups"
+   "ratified_source": "https://investors.southwest.com/news-events/press-releases/detail/188/southwest-airlines-announces-agreements-with-two-union-represented-workgroups",
+   "status_changed": "2026-01-01"
   },
   {
    "unit": null,
@@ -3321,14 +3320,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
+   "manual_note": "Amendable date June 1, 2027: Southwest release, Feb 2023. Checked Dec 2026.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-06-01",
    "union_full": "Transportation Workers of America, AFL-CIO, Local 550 (“TWU 550”)",
-   "manual_note": "Amendable date June 1, 2027: Southwest release, Feb 2023. Checked Dec 2026.",
    "ratified": "2023-02-06",
-   "ratified_note": "Company announcement date"
+   "ratified_note": "Company announcement date",
+   "status_changed": "2026-06-01"
   },
   {
    "unit": null,
@@ -3369,10 +3368,10 @@
    ],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-11-20",
    "ratified": "2022-10",
    "ratified_note": "Five-year contract; day not found; a new TA was reached Nov 2026",
-   "ratified_source": "https://www.benzinga.com/news/22/10/29247476/southwest-airlines-inks-new-wage-agreement-with-its-aircraft-appearance-technicians"
+   "ratified_source": "https://www.benzinga.com/news/22/10/29247476/southwest-airlines-inks-new-wage-agreement-with-its-aircraft-appearance-technicians",
+   "status_changed": "2026-11-20"
   },
   {
    "unit": null,
@@ -3441,11 +3440,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-11-20",
    "union_full": "Aircraft Mechanics Fraternal Association (“AMFA”)",
    "ratified": "2023-07-27",
    "ratified_note": "Three-year extension; a new TA was reached Nov 2026",
-   "ratified_source": "https://investors.southwest.com/news-events/press-releases/detail/139/southwest-airlines-mechanics-related-employees-approve-new-collective-bargaining-agreement"
+   "ratified_source": "https://investors.southwest.com/news-events/press-releases/detail/139/southwest-airlines-mechanics-related-employees-approve-new-collective-bargaining-agreement",
+   "status_changed": "2026-11-20"
   },
   {
    "unit": null,
@@ -3464,13 +3463,13 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
+   "manual_note": "Amendable date November 16, 2027: Southwest release, Feb 2023. Checked Dec 2026.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-11-01",
-   "manual_note": "Amendable date November 16, 2027: Southwest release, Feb 2023. Checked Dec 2026.",
    "ratified": "2023-02-06",
-   "ratified_note": "Company announcement date"
+   "ratified_note": "Company announcement date",
+   "status_changed": "2026-11-01"
   },
   {
    "unit": null,
@@ -3489,14 +3488,14 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
+   "manual_note": "Amendable date December 15, 2027: Southwest release, Dec 2022. Checked Dec 2026.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-01",
    "union_full": "International Association of Machinists and Aerospace Workers, AFL-CIO (“IAM 142”)",
-   "manual_note": "Amendable date December 15, 2027: Southwest release, Dec 2022. Checked Dec 2026.",
    "ratified": "2022-12-15",
-   "ratified_note": "Five-year contract"
+   "ratified_note": "Five-year contract",
+   "status_changed": "2026-12-01"
   },
   {
    "unit": null,
@@ -3515,15 +3514,15 @@
    "status": "Contract in effect",
    "status_source": "10-K",
    "tenk_filed": "2026-02-05",
+   "manual_note": "Amendable date May 1, 2028: Southwest release, May 2023. Checked Dec 2026.",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "TWU 550",
-   "manual_note": "Amendable date May 1, 2028: Southwest release, May 2023. Checked Dec 2026.",
    "ratified": "2023-05-01",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://investors.southwest.com/news-events/press-releases/detail/158/southwest-airlines-meteorologists-approve-new-collective-bargaining-agreement"
+   "ratified_source": "https://investors.southwest.com/news-events/press-releases/detail/158/southwest-airlines-meteorologists-approve-new-collective-bargaining-agreement",
+   "status_changed": null
   },
   {
    "unit": "Alaska",
@@ -3545,11 +3544,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-02",
    "union_full": "Air Line Pilots Association, International (ALPA)",
    "ratified": "2024-09-24",
    "ratified_note": "Two-year extension (vote closed Tuesday)",
-   "ratified_source": "https://airlinegeeks.com/2024/09/25/alaska-pilots-secure-contract-extension-raises-amid-merger/"
+   "ratified_source": "https://airlinegeeks.com/2024/09/25/alaska-pilots-secure-contract-extension-raises-amid-merger/",
+   "status_changed": "2026-03-02"
   },
   {
    "unit": "Alaska",
@@ -3571,11 +3570,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-12-02",
    "union_full": "Association of Flight Attendants (AFA)",
    "ratified": "2025-02-28",
    "ratified_note": "Three-year contract",
-   "ratified_source": "https://www.afacwa.org/alaska_flight_attendants_overwhelmingly_ratify_contract"
+   "ratified_source": "https://www.afacwa.org/alaska_flight_attendants_overwhelmingly_ratify_contract",
+   "status_changed": "2026-12-02"
   },
   {
    "unit": "Alaska",
@@ -3597,11 +3596,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-09-27",
    "union_full": "International Association of Machinists and Aerospace Workers (IAM)",
    "ratified": "2022-08",
    "ratified_note": "Four-year extension; month approximate (TA June 22, 2022, raises from Aug 10, 2022)",
-   "ratified_source": "https://www.goiam.org/?p=102183"
+   "ratified_source": "https://www.goiam.org/?p=102183",
+   "status_changed": "2026-09-27"
   },
   {
    "unit": "Alaska",
@@ -3623,10 +3622,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-09-27",
    "ratified": "2022-08",
    "ratified_note": "Four-year extension; month approximate (TA June 22, 2022, raises from Aug 10, 2022)",
-   "ratified_source": "https://www.goiam.org/?p=102183"
+   "ratified_source": "https://www.goiam.org/?p=102183",
+   "status_changed": "2026-09-27"
   },
   {
    "unit": "Alaska",
@@ -3648,11 +3647,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Aircraft Mechanics Fraternal Association (AMFA)",
    "ratified": "2024-03-14",
    "ratified_note": "Five-year contract; date from Alaska newsroom listing",
-   "ratified_source": "https://news.alaskaair.com/company/alaska-airlines-technicians-vote-yes-on-new-contract/"
+   "ratified_source": "https://news.alaskaair.com/company/alaska-airlines-technicians-vote-yes-on-new-contract/",
+   "status_changed": null
   },
   {
    "unit": "Alaska",
@@ -3674,11 +3673,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-24",
    "union_full": "Transport Workers Union of America (TWU)",
    "ratified": "2022-03-31",
    "ratified_note": "Five-year contract; the TWU dispatcher comparison says April 2022",
-   "ratified_source": "https://www.twu.org/?p=9633"
+   "ratified_source": "https://www.twu.org/?p=9633",
+   "status_changed": "2026-03-24"
   },
   {
    "unit": "Hawaiian",
@@ -3700,9 +3699,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-03-02",
    "ratified": "2023-02-10",
-   "ratified_note": "From a pilot contract chart; not checked against a union source"
+   "ratified_note": "From a pilot contract chart; not checked against a union source",
+   "status_changed": "2026-03-02"
   },
   {
    "unit": "Hawaiian",
@@ -3724,10 +3723,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified": "2025-04-17",
    "ratified_note": "Extension through Feb 2028",
-   "ratified_source": "https://www.afacwa.org/afa_hawaiian_flight_attendants_ratify_agreement"
+   "ratified_source": "https://www.afacwa.org/afa_hawaiian_flight_attendants_ratify_agreement",
+   "status_changed": null
   },
   {
    "unit": "Hawaiian",
@@ -3749,10 +3748,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-02-15",
    "ratified": "2022-02-16",
    "ratified_note": "Five-year contract (systemwide vote)",
-   "ratified_source": "https://www.goiam.org/?p=99561"
+   "ratified_source": "https://www.goiam.org/?p=99561",
+   "status_changed": "2026-02-15"
   },
   {
    "unit": "Hawaiian",
@@ -3774,10 +3773,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-02-15",
    "ratified": "2022-02-16",
    "ratified_note": "Five-year contract (systemwide vote)",
-   "ratified_source": "https://www.goiam.org/?p=99561"
+   "ratified_source": "https://www.goiam.org/?p=99561",
+   "status_changed": "2026-02-15"
   },
   {
    "unit": "Hawaiian",
@@ -3799,10 +3798,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-04-21",
    "ratified": "2022-04-22",
    "ratified_note": "Contract term April 22, 2022 to April 21, 2027 (from Rich); the start of the term is used as the ratification date",
-   "ratified_source": "https://news.alaskaair.com/releases/hawaiian-airlines-dispatchers-ratify-5-year-contract/"
+   "ratified_source": "https://news.alaskaair.com/releases/hawaiian-airlines-dispatchers-ratify-5-year-contract/",
+   "status_changed": "2026-04-21"
   },
   {
    "unit": "Horizon",
@@ -3872,11 +3871,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-11-06",
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2022-09",
    "ratified_note": "Amendment to the eight-year contract; day not found",
-   "ratified_source": "https://teamster.org/2022/09/teamster-pilots-at-horizon-air-secure-industry-leading-agreement/"
+   "ratified_source": "https://teamster.org/2022/09/teamster-pilots-at-horizon-air-secure-industry-leading-agreement/",
+   "status_changed": "2026-11-06"
   },
   {
    "unit": "Horizon",
@@ -3972,10 +3971,10 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-02",
    "ratified": "2020-04-30",
    "ratified_note": "Four-year contract",
-   "ratified_source": "https://www.afacwa.org/horizon_air_flight_attendants_ratify_contract"
+   "ratified_source": "https://www.afacwa.org/horizon_air_flight_attendants_ratify_contract",
+   "status_changed": "2026-10-02"
   },
   {
    "unit": "Horizon",
@@ -3997,10 +3996,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified": "2025-05-06",
    "ratified_note": "Four-year contract",
-   "ratified_source": "https://finviz.com/news/48594/aircraft-technicians-at-horizon-air-ratify-new-four-year-contract"
+   "ratified_source": "https://finviz.com/news/48594/aircraft-technicians-at-horizon-air-ratify-new-four-year-contract",
+   "status_changed": null
   },
   {
    "unit": "Horizon",
@@ -4023,9 +4022,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-30",
    "ratified": "2021-01",
-   "ratified_note": "Ratified January 2021 (from Rich); amendable January 29, 2026"
+   "ratified_note": "Ratified January 2021 (from Rich); amendable January 29, 2026",
+   "status_changed": "2026-10-30"
   },
   {
    "unit": "McGee Air Services",
@@ -4047,10 +4046,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified": "2025-08-14",
    "ratified_note": "In effect until 2029",
-   "ratified_source": "https://www.goiam.org/?p=119539"
+   "ratified_source": "https://www.goiam.org/?p=119539",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -4072,10 +4071,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-02-01",
    "union_full": "Air Line Pilots Association (ALPA)",
    "ratified": "2023-01-30",
-   "ratified_note": "From a pilot contract chart; not checked against a union source"
+   "ratified_note": "From a pilot contract chart; not checked against a union source",
+   "status_changed": "2025-02-01"
   },
   {
    "unit": null,
@@ -4094,15 +4093,15 @@
    "status": "In negotiations",
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
-   "union_events": [],
-   "signals": [],
-   "signal": null,
-   "status_changed": "2026-12-10",
-   "union_full": "Transport Workers Union (TWU)",
    "status_date": null,
    "filing_quote": "Negotiating a first contract with the TWU (per TWU, Dec 2026).",
    "manual_note": "First contract in negotiations; no amendable date (entered by Rich, Dec 2026).",
-   "ratified_note": "First contract in negotiations"
+   "union_events": [],
+   "signals": [],
+   "signal": null,
+   "union_full": "Transport Workers Union (TWU)",
+   "ratified_note": "First contract in negotiations",
+   "status_changed": "2026-12-10"
   },
   {
    "unit": null,
@@ -4124,11 +4123,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12-13",
    "union_full": "Transport Workers Union (TWU)",
    "ratified": "2021-12-13",
    "ratified_note": "First contract, five years",
-   "ratified_source": "https://www.twu.org/?p=9407"
+   "ratified_source": "https://www.twu.org/?p=9407",
+   "status_changed": "2025-12-13"
   },
   {
    "unit": null,
@@ -4151,11 +4150,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-30",
    "union_full": "Air Line Pilots Association (“ALPA”)",
    "ratified": "2019-01-10",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://www.alpa.org/news-and-events/news-room/2019-01-10-frontier-pilots-ratify-five-year-contract"
+   "ratified_source": "https://www.alpa.org/news-and-events/news-room/2019-01-10-frontier-pilots-ratify-five-year-contract",
+   "status_changed": "2026-10-30"
   },
   {
    "unit": null,
@@ -4225,10 +4224,10 @@
     {
      "kind": "news",
      "status": "Picketing",
-     "date": "2026-11-18",
-     "title": "Frontier flight attendants protest; Roswell road work begins",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4aUxoNmFBQ2tnNEdVSnZHYUR4aVgxLVVPbXlXTkVvS3BUaXo2TzlEeUhQWXVXWHNEb3g3dWstUlFGREFOaHk0ZXVHTzFqMGNkMW5lUXJPV1lVR2doOGhFWWQ1ZnTSAWpBVV95cUxNd29UOHhmM0NkeDM3QkFpY0hiUnBsQjFETjZqOVo5R21zT1g0aUtBZ3BJOExnWkxZZ0tzTmNPdjRFQlNQT0RMdmQ4M1k1VmZpVGlNLTJYeU1yLVBBV2xlUC1YQUtncFdULTRn?oc=5",
-     "source": "FOX 5 Atlanta",
+     "date": "2026-12-11",
+     "title": "Frontier Flight Attendants Rally at Orlando Airport Over Pay and Benefits",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVnU4MldtYWNpUTFzbXBjeF9CemFUbHpjaG1JcUpBNEZiNTJQZGtSY3p2Tm5nUHRiQ1UtVmRGY0hYTkE5ak1uVzA3WmRvYzhub3ZMQkpkamdkV0ZneERJQTZkVG1JUmtuaEtFdjBlTTVBQ3pJUVlQU0djYzhyRTVGX1BDU21HNHN1ZVlTa3gxdk1ldDdTWjlxcENUa0I3SE9RTU44?oc=5",
+     "source": "Wisevoter",
      "quote": ""
     },
     {
@@ -4239,14 +4238,23 @@
      "url": "https://afacwa.org/rsvp-now-join-afa-frontier-in-atl/",
      "source": "AFA-CWA",
      "quote": "Frontier Flight Attendants are building on the success of two incredible pickets at Frontier HQ in Denver and Philadelphia International Airport."
+    },
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-10-30",
+     "title": "AFA Frontier Flight Attendants Say Claws Out, Contract Now",
+     "url": "https://afacwa.org/afa-frontier-flight-attendants-say-claws-out-contract-now/",
+     "source": "AFA-CWA",
+     "quote": "AFA Frontier Flight Attendants picketed at PHL earlier this week to demand management stop the excuses and deliver the Contract they have earned NOW."
     }
    ],
    "signal": null,
-   "status_changed": "2026-10-23",
    "union_full": "Association of Flight Attendants (“AFA-CWA”)",
    "ratified": "2019-05-15",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://ourcontract.org/news/2019/5/15/frontier-flight-attendants-ratify-new-contract"
+   "ratified_source": "https://ourcontract.org/news/2019/5/15/frontier-flight-attendants-ratify-new-contract",
+   "status_changed": "2026-10-23"
   },
   {
    "unit": null,
@@ -4268,6 +4276,7 @@
    "tenk_filed": "2026-02-18",
    "filing_quote": "In September 2026, we entered into a collective bargaining contract ratification with the union representing our aircraft technicians.",
    "filing_url": "https://www.sec.gov/Archives/edgar/data/1670076/000167007626000103/fron-20260930.htm",
+   "manual_note": "Amendable date September 2031 (entered by Rich, Dec 2026): five-year agreement ratified Sept 16, 2026 (Teamsters).",
    "union_events": [
     {
      "status": "Ratified",
@@ -4291,12 +4300,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-09",
    "union_full": "International Brotherhood of Teamsters (“IBT”)",
-   "manual_note": "Amendable date September 2031 (entered by Rich, Dec 2026): five-year agreement ratified Sept 16, 2026 (Teamsters).",
    "ratified": "2026-09-16",
    "ratified_note": "New five-year agreement",
-   "ratified_source": "https://teamster.org/2026/09/teamsters-at-frontier-ratify-strong-five-year-agreement/"
+   "ratified_source": "https://teamster.org/2026/09/teamsters-at-frontier-ratify-strong-five-year-agreement/",
+   "status_changed": "2026-09"
   },
   {
    "unit": null,
@@ -4318,9 +4326,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified_note": "Last found Oct 1, 2018; the 2030 amendable date suggests a newer contract",
-   "ratified_source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/"
+   "ratified_source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -4342,10 +4350,10 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Transport Workers Union (“TWU”)",
    "ratified": "2023-08",
-   "ratified_note": "Ratified August 2023 (from Rich); five-year term to August 2028"
+   "ratified_note": "Ratified August 2023 (from Rich); five-year term to August 2028",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -4367,9 +4375,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified_note": "Last found Mar 17, 2017; the 2030 amendable date suggests a newer contract",
-   "ratified_source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/"
+   "ratified_source": "https://news.flyfrontier.com/frontier-airlines-announces-fifth-ratified-collective-bargaining-agreement-in-less-than-two-years/",
+   "status_changed": null
   },
   {
    "unit": null,
@@ -4391,9 +4399,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "ratified_note": "First contract Dec 2018; the 2030 amendable date suggests a newer contract",
-   "ratified_source": "https://teamster.org/2018/10/teamsters-local-455-maintenance-controllers-ratify-contract/"
+   "ratified_source": "https://teamster.org/2018/10/teamsters-local-455-maintenance-controllers-ratify-contract/",
+   "status_changed": null
   },
   {
    "ticker": "ALGT",
@@ -4474,11 +4482,11 @@
     }
    ],
    "signal": null,
-   "status_changed": "2026-08",
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2026-08-03",
    "ratified_note": "Two-year agreement",
-   "ratified_source": "https://www.fox5vegas.com/2026/08/03/allegiant-air-pilots-ratify-new-two-year-contract-with-immediate-wage-increase/"
+   "ratified_source": "https://www.fox5vegas.com/2026/08/03/allegiant-air-pilots-ratify-new-two-year-contract-with-immediate-wage-increase/",
+   "status_changed": "2026-08"
   },
   {
    "ticker": "ALGT",
@@ -4501,11 +4509,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Transport Workers Union (TWU)",
    "ratified": "2024-04-15",
    "ratified_note": "Five-year contract (vote closed Monday)",
-   "ratified_source": "https://twu.org/?p=10587"
+   "ratified_source": "https://twu.org/?p=10587",
+   "status_changed": null
   },
   {
    "ticker": "ALGT",
@@ -4528,11 +4536,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2023-08",
    "ratified_note": "Two-year extension; day not found",
-   "ratified_source": "https://teamster.org/2023/08/teamsters-ratify-contract-at-allegiant-air/"
+   "ratified_source": "https://teamster.org/2023/08/teamsters-ratify-contract-at-allegiant-air/",
+   "status_changed": null
   },
   {
    "ticker": "ALGT",
@@ -4555,11 +4563,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-05-01",
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2023-05-26",
    "ratified_note": "Two-year extension; the original contract was ratified Apr 25, 2019, which the TWU comparison uses",
-   "ratified_source": "https://prnewswire.com/news-releases/allegiant-announces-ratified-dispatchers-contract-agreement-with-international-brotherhood-of-teamsters-301836108.html"
+   "ratified_source": "https://prnewswire.com/news-releases/allegiant-announces-ratified-dispatchers-contract-agreement-with-international-brotherhood-of-teamsters-301836108.html",
+   "status_changed": "2026-05-01"
   },
   {
    "ticker": "RJET",
@@ -4577,16 +4585,16 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "prose": false,
+   "manual": true,
    "tenk_filed": "2026-03-19",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01",
-   "manual": true,
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2022-10",
    "ratified_note": "New contract ratified Oct 2022 (91.5% yes); day not found",
-   "ratified_source": "https://teamster.org/2022/10/republic-airways-pilots-secure-major-improvements-with-new-collective-bargaining-agreement/"
+   "ratified_source": "https://teamster.org/2022/10/republic-airways-pilots-secure-major-improvements-with-new-collective-bargaining-agreement/",
+   "status_changed": "2026-10-01"
   },
   {
    "ticker": "RJET",
@@ -4607,23 +4615,13 @@
    "manual": true,
    "tenk_filed": "2026-03-19",
    "union_events": [],
-   "signals": [
-    {
-     "kind": "news",
-     "status": "Tentative agreement",
-     "date": "2025-12-16",
-     "title": "Mesa Airlines & Republic Airways Flight Attendants Reach Joint Tentative Agreement Following Airline Merger",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5zWGJEMk9EOXFDeGQtSU05RHVFVDk2VTN1RGdMd1pPd1dIUjgwelNHcjQtSmlRUmVxaW1SQkUwcm9VdGpnMjFMSHp5LXFHUi0tYXFmdUw3Qjc?oc=5",
-     "source": "Association of Flight Attendants-CWA",
-     "quote": ""
-    }
-   ],
+   "signals": [],
    "signal": null,
-   "status_changed": "2026-01-01",
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2022-10-19",
    "ratified_note": "Five-year contract",
-   "ratified_source": "https://teamster.org/2022/10/republic-airways-flight-attendants-ratify-teamster-contract/"
+   "ratified_source": "https://teamster.org/2022/10/republic-airways-flight-attendants-ratify-teamster-contract/",
+   "status_changed": "2026-01-01"
   },
   {
    "ticker": "RJET",
@@ -4641,15 +4639,15 @@
    "status": "Amendable within a year",
    "status_source": "10-K",
    "prose": false,
+   "manual": true,
    "tenk_filed": "2026-03-19",
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-10-01",
-   "manual": true,
    "union_full": "Transport Workers Union (TWU)",
    "ratified": "2022-10",
-   "ratified_note": "Five-year contract; from the TWU dispatcher comparison"
+   "ratified_note": "Five-year contract; from the TWU dispatcher comparison",
+   "status_changed": "2026-10-01"
   },
   {
    "ticker": "JBLU",
@@ -4679,9 +4677,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-02-26",
    "union_full": "Transport Workers Union (TWU)",
-   "ratified_note": "First contract still in bargaining"
+   "ratified_note": "First contract still in bargaining",
+   "status_changed": "2026-02-26"
   },
   {
    "ticker": "ALGT",
@@ -4705,11 +4703,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12-01",
    "union_full": "Air Line Pilots Association (ALPA)",
    "ratified": "2021-12-21",
    "ratified_note": "Four-year contract",
-   "ratified_source": "https://alpa.org/news-and-events/news-room/2021-12-21-sun-country-pilots-ratify-tentative-agreement-contract"
+   "ratified_source": "https://alpa.org/news-and-events/news-room/2021-12-21-sun-country-pilots-ratify-tentative-agreement-contract",
+   "status_changed": "2025-12-01"
   },
   {
    "ticker": "ALGT",
@@ -4733,11 +4731,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2025-03",
    "ratified_note": "Five-year contract; day not found (reported Mar 12-13)",
-   "ratified_source": "https://teamster.org/2025/03/sun-country-teamsters-ratify-five-year-contract/"
+   "ratified_source": "https://teamster.org/2025/03/sun-country-teamsters-ratify-five-year-contract/",
+   "status_changed": null
   },
   {
    "ticker": "ALGT",
@@ -4746,9 +4744,9 @@
    "group_raw": "Dispatchers",
    "union": "TWU",
    "employees": 36,
-   "amendable_text": "February 28, 2030",
-   "amendable": "2030-02-28",
-   "precision": "day",
+   "amendable_text": "February 2030",
+   "amendable": "2030-02",
+   "precision": "month",
    "footnote": null,
    "carrier": "Sun Country Airlines",
    "craft": "dispatchers",
@@ -4761,12 +4759,11 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": null,
    "union_full": "Transport Workers Union (TWU)",
-   "manual_note": "Amendable date February 28, 2030: TWU dispatcher contract comparison (TWU Economic Analysis & Research, June 2026). Checked Dec 2026.",
    "ratified": "2025-02-14",
    "ratified_note": "Five-year contract (TWU announcement date)",
-   "ratified_source": "https://www.twu.org/?p=10844"
+   "ratified_source": "https://www.twu.org/?p=10844",
+   "status_changed": null
   },
   {
    "ticker": "ALGT",
@@ -4790,9 +4787,9 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-12",
    "union_full": "Aircraft Mechanics Fraternal Association (AMFA)",
-   "ratified_note": "First-contract TA reached Feb 6, 2026; ratification not found"
+   "ratified_note": "First-contract TA reached Feb 6, 2026; ratification not found",
+   "status_changed": "2025-12"
   },
   {
    "ticker": "ALGT",
@@ -4808,10 +4805,10 @@
    "carrier": "Sun Country Airlines",
    "craft": "fleet service",
    "open": false,
-   "status": "Ratified",
-   "status_source": "manual",
-   "status_date": "2025-11-10",
-   "filing_quote": "Sun Country Teamsters Ratify First Contract",
+   "status": "Contract in effect",
+   "status_source": "10-K",
+   "status_date": null,
+   "filing_quote": null,
    "manual": true,
    "union_events": [
     {
@@ -4826,18 +4823,11 @@
    ],
    "signals": [],
    "signal": null,
-   "status_changed": "2025-11-10",
-   "news": {
-    "title": "Sun Country Teamsters Ratify First Contract",
-    "url": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/",
-    "source": "Teamsters Airline Division",
-    "date": "2025-11-10"
-   },
-   "manual_note": null,
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2025-11-10",
    "ratified_note": "First contract, three years",
-   "ratified_source": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/"
+   "ratified_source": "https://teamster.org/2025/11/sun-country-teamsters-ratify-first-contract/",
+   "status_changed": "2026-12-11"
   },
   {
    "ticker": "RJET",
@@ -4867,8 +4857,8 @@
    "union_events": [],
    "signals": [],
    "signal": null,
-   "status_changed": "2026-05-29",
-   "union_full": "International Brotherhood of Teamsters (IBT)"
+   "union_full": "International Brotherhood of Teamsters (IBT)",
+   "status_changed": "2026-05-29"
   }
  ]
 }
