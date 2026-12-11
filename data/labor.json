@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T14:40:28Z",
+ "generated": "2026-12-11T16:45:19Z",
  "companies": {
   "DAL": {
    "ticker": "DAL",
@@ -4615,7 +4615,17 @@
    "manual": true,
    "tenk_filed": "2026-03-19",
    "union_events": [],
-   "signals": [],
+   "signals": [
+    {
+     "kind": "news",
+     "status": "Tentative agreement",
+     "date": "2025-12-16",
+     "title": "Mesa Airlines & Republic Airways Flight Attendants Reach Joint Tentative Agreement Following Airline Merger",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5zWGJEMk9EOXFDeGQtSU05RHVFVDk2VTN1RGdMd1pPd1dIUjgwelNHcjQtSmlRUmVxaW1SQkUwcm9VdGpnMjFMSHp5LXFHUi0tYXFmdUw3Qjc?oc=5",
+     "source": "Association of Flight Attendants-CWA",
+     "quote": ""
+    }
+   ],
    "signal": null,
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2022-10-19",

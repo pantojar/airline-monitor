@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-11T14:30:22Z",
+  "at": "2026-12-11T16:35:06Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-11T14:46:57Z",
+ "generated": "2026-12-11T16:45:40Z",
  "news": {
-  "at": "2026-12-11T14:31:01Z",
-  "items": 108,
+  "at": "2026-12-11T16:35:46Z",
+  "items": 105,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -345,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-11T14:31:02Z",
+  "at": "2026-12-11T16:35:47Z",
   "latest": "2026-12-08",
   "rows": 1231,
   "diesel_close": "2026-12-10",
@@ -358,13 +358,14 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-11T14:40:28Z",
+  "at": "2026-12-11T16:45:19Z",
   "groups": 102,
   "errors": [
-   "news PSA Airlines pilots: HTTPError",
-   "news Alaska Airlines fleet service: HTTPError",
-   "news Alaska Airlines dispatchers: HTTPError",
-   "news Republic Airways flight attendants: HTTPError"
+   "news United Ground Express passenger service: HTTPError",
+   "news American Airlines dispatchers: HTTPError",
+   "news Envoy Air fleet service: HTTPError",
+   "news Envoy Air passenger service: HTTPError",
+   "news Alaska Airlines dispatchers: HTTPError"
   ],
   "union_sites": [
    {
@@ -372,7 +373,7 @@
     "url": "https://iam141.org",
     "groups": 13,
     "method": "wp-posts,wp-media",
-    "items": 211,
+    "items": 212,
     "pdfs_read": 0
    },
    {
@@ -498,8 +499,8 @@
     "url": "https://cwa-union.org",
     "groups": 4,
     "method": "html list",
-    "items": 20,
-    "pdfs_read": 6
+    "items": 15,
+    "pdfs_read": 0
    },
    {
     "name": "American Airlines newsroom",
@@ -618,12 +619,12 @@
   ]
  },
  "cpi": {
-  "at": "2026-12-11T14:31:02Z",
+  "at": "2026-12-11T16:35:47Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-11T14:30:22Z",
+  "at": "2026-12-11T16:35:07Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -660,15 +661,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-11T14:46:57Z",
+  "at": "2026-12-11T16:45:40Z",
   "checked": "2026-12-11",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {
-   "2026-08": 673065,
-   "2026-09": 630177,
-   "2026-10": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-10T16:13:07Z",
@@ -682,7 +679,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-11T14:40:28+00:00",
+  "at": "2026-12-11T16:45:19+00:00",
   "ok": true,
   "days": 1075,
   "latest": "2026-12-10",
@@ -690,7 +687,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-11T14:40:54+00:00",
+  "at": "2026-12-11T16:45:40+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,
