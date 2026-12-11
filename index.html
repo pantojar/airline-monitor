@@ -4310,7 +4310,11 @@ dash.calc('dotpeer', {
     const h2 = card.querySelector('h2'), title = h2 ? partsText(h2, ' — ') : '';
     const legend = [...card.querySelectorAll('.am-legend span')].filter((s) => s.offsetParent)
       .map((s) => { const sw = s.querySelector('i, .am-sw'); const scs = sw ? getComputedStyle(sw) : null;
-        return { t: s.textContent.trim(), c: scs ? (scs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? scs.backgroundColor : scs.borderTopColor) : fg }; });
+        // keep the swatch's look (dot vs square, faded, dashed outline, hollow ring) so legend entries that share a color stay distinct
+        return { t: s.textContent.trim(), c: scs ? (scs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? scs.backgroundColor : scs.borderTopColor) : fg,
+          fill: scs ? scs.backgroundColor !== 'rgba(0, 0, 0, 0)' : true, round: scs ? (scs.borderRadius.endsWith('%') ? parseFloat(scs.borderRadius) >= 50 : parseFloat(scs.borderRadius) >= 5) : false,
+          alpha: scs ? parseFloat(scs.opacity) || 1 : 1, ring: scs && scs.borderTopStyle !== 'none' ? { w: parseFloat(scs.borderTopWidth) || 0, c: scs.borderTopColor } : null,
+          dash: scs && scs.outlineStyle === 'dashed' ? scs.outlineColor : null }; });
     // panels: one chart, or each small multiple with its title
     const panels = area.classList.contains('am-multi')
       ? [...area.querySelectorAll('.am-sm')].filter((p) => p.offsetParent && p.querySelector('svg')).map((p) => ({ el: p, svg: p.querySelector('svg'), t: p.querySelector('.am-sm-t') ? partsText(p.querySelector('.am-sm-t'), '  ') : '' }))
@@ -4324,7 +4328,12 @@ dash.calc('dotpeer', {
     let y = pad;
     if (title) { g.fillStyle = fg; g.font = '800 18px ' + font; g.textBaseline = 'top'; g.fillText(title, pad, y); y += titleH; }
     if (legH) { let x = pad; g.font = '600 12px ' + font; g.textBaseline = 'middle';
-      legend.forEach((l) => { g.fillStyle = l.c; g.fillRect(x, y + 4, 10, 10); g.fillStyle = fg; g.fillText(l.t, x + 15, y + 9); x += 15 + g.measureText(l.t).width + 16; });
+      legend.forEach((l) => {
+        const shape = (inset) => { g.beginPath(); if (l.round) g.arc(x + 5, y + 9, 5 - inset, 0, Math.PI * 2); else g.rect(x + inset, y + 4 + inset, 10 - inset * 2, 10 - inset * 2); };
+        if (l.fill) { g.globalAlpha = l.alpha; g.fillStyle = l.c; shape(0); g.fill(); g.globalAlpha = 1; }
+        if (l.ring && l.ring.w) { g.strokeStyle = l.ring.c; g.lineWidth = l.ring.w; shape(l.ring.w / 2); g.stroke(); }
+        if (l.dash) { g.strokeStyle = l.dash; g.lineWidth = 1; g.setLineDash([2, 2]); shape(0.5); g.stroke(); g.setLineDash([]); }
+        g.fillStyle = fg; g.fillText(l.t, x + 15, y + 9); x += 15 + g.measureText(l.t).width + 16; });
       y += legH; }
     panels.forEach((p, i) => {
       const pr = p.el.getBoundingClientRect(), sr = p.svg.getBoundingClientRect();
