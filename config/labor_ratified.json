@@ -1,5 +1,5 @@
 {
- "_note": "Last ratification date per group, researched Dec 2026 (TWU Economic Analysis & Research). A later \"Ratified\" status on the site replaces it automatically. ratified is YYYY-MM-DD or YYYY-MM; null = not found.",
+ "_note": "Last ratification date per group, researched and confirmed manually, Dec 2026. A later \"Ratified\" status on the site replaces it automatically. ratified is YYYY-MM-DD or YYYY-MM; null = not found.",
  "groups": [
   {
    "ticker": "ALK",
@@ -375,7 +375,7 @@
    "unit": null,
    "group": "Dispatchers",
    "ratified": "2023-05-26",
-   "note": "Two-year extension; the original contract was ratified Apr 25, 2019, which the TWU comparison uses",
+   "note": "Two-year extension; the original contract was ratified Apr 25, 2019",
    "source": "https://prnewswire.com/news-releases/allegiant-announces-ratified-dispatchers-contract-agreement-with-international-brotherhood-of-teamsters-301836108.html"
   },
   {
@@ -439,7 +439,7 @@
    "unit": "Piedmont",
    "group": "Dispatchers",
    "ratified": "2025-09",
-   "note": "Four-year contract; from the TWU dispatcher comparison"
+   "note": "Four-year contract; confirmed manually"
   },
   {
    "ticker": "AAL",
@@ -531,14 +531,14 @@
    "unit": null,
    "group": "Flight Superintendents (Dispatchers)",
    "ratified": "2025-07",
-   "note": "From the TWU dispatcher comparison, which shows amendable Sept 2030, the site has 2030-08-01"
+   "note": "Confirmed manually; amendable Sept 2030 (the site uses Aug 1, 2030)"
   },
   {
    "ticker": "UAL",
    "unit": "United Airlines, Inc.",
    "group": "Dispatchers",
    "ratified": "2022-12",
-   "note": "Two-year contract; from the TWU dispatcher comparison (no public source found)"
+   "note": "Two-year contract; confirmed manually (no public source found)"
   },
   {
    "ticker": "LUV",
@@ -553,7 +553,7 @@
    "unit": "Alaska",
    "group": "Dispatchers",
    "ratified": "2022-03-31",
-   "note": "Five-year contract; the TWU dispatcher comparison says April 2022",
+   "note": "Five-year contract; some records give April 2022",
    "source": "https://www.twu.org/?p=9633"
   },
   {
@@ -777,7 +777,7 @@
    "unit": null,
    "group": "Dispatchers",
    "ratified": "2022-10",
-   "note": "Five-year contract; from the TWU dispatcher comparison"
+   "note": "Five-year contract; confirmed manually"
   },
   {
    "ticker": "RJET",

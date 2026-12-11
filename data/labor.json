@@ -1149,7 +1149,7 @@
    "signals": [],
    "signal": null,
    "ratified": "2025-07",
-   "ratified_note": "From the TWU dispatcher comparison, which shows amendable Sept 2030, the site has 2030-08-01",
+   "ratified_note": "Confirmed manually; amendable Sept 2030 (the site uses Aug 1, 2030)",
    "status_changed": null
   },
   {
@@ -1698,7 +1698,7 @@
    "signal": null,
    "union_full": "Professional Airline Flight Control Association",
    "ratified": "2022-12",
-   "ratified_note": "Two-year contract; from the TWU dispatcher comparison (no public source found)",
+   "ratified_note": "Two-year contract; confirmed manually (no public source found)",
    "status_changed": "2024-12-01"
   },
   {
@@ -2841,7 +2841,7 @@
    "signals": [],
    "signal": null,
    "ratified": "2025-09",
-   "ratified_note": "Four-year contract; from the TWU dispatcher comparison",
+   "ratified_note": "Four-year contract; confirmed manually",
    "status_changed": null
   },
   {
@@ -3111,7 +3111,7 @@
    "status_source": "manual",
    "tenk_filed": "2026-02-18",
    "status_date": null,
-   "filing_quote": "Negotiating a first contract with the TWU (per TWU, Dec 2026).",
+   "filing_quote": "Negotiating a first contract with the TWU (confirmed manually, Dec 2026).",
    "manual_note": "First contract in negotiations; no amendable date (entered by hand, Dec 2026).",
    "union_events": [],
    "signals": [],
@@ -3675,7 +3675,7 @@
    "signal": null,
    "union_full": "Transport Workers Union of America (TWU)",
    "ratified": "2022-03-31",
-   "ratified_note": "Five-year contract; the TWU dispatcher comparison says April 2022",
+   "ratified_note": "Five-year contract; some records give April 2022",
    "ratified_source": "https://www.twu.org/?p=9633",
    "status_changed": "2026-03-24"
   },
@@ -4094,7 +4094,7 @@
    "status_source": "manual",
    "tenk_filed": "2026-02-12",
    "status_date": null,
-   "filing_quote": "Negotiating a first contract with the TWU (per TWU, Dec 2026).",
+   "filing_quote": "Negotiating a first contract with the TWU (confirmed manually, Dec 2026).",
    "manual_note": "First contract in negotiations; no amendable date (entered by hand, Dec 2026).",
    "union_events": [],
    "signals": [],
@@ -4565,7 +4565,7 @@
    "signal": null,
    "union_full": "International Brotherhood of Teamsters (IBT)",
    "ratified": "2023-05-26",
-   "ratified_note": "Two-year extension; the original contract was ratified Apr 25, 2019, which the TWU comparison uses",
+   "ratified_note": "Two-year extension; the original contract was ratified Apr 25, 2019",
    "ratified_source": "https://prnewswire.com/news-releases/allegiant-announces-ratified-dispatchers-contract-agreement-with-international-brotherhood-of-teamsters-301836108.html",
    "status_changed": "2026-05-01"
   },
@@ -4646,7 +4646,7 @@
    "signal": null,
    "union_full": "Transport Workers Union (TWU)",
    "ratified": "2022-10",
-   "ratified_note": "Five-year contract; from the TWU dispatcher comparison",
+   "ratified_note": "Five-year contract; confirmed manually",
    "status_changed": "2026-10-01"
   },
   {

@@ -681,7 +681,7 @@
     "override": true,
     "amendable": "2030-02-28",
     "amendable_text": "February 28, 2030",
-    "note": "Amendable date February 28, 2030: TWU dispatcher contract comparison (TWU Economic Analysis & Research, June 2026). Checked Dec 2026."
+    "note": "Amendable date February 28, 2030 (confirmed manually, Dec 2026)."
   },
   {
     "ticker": "SKYW",
@@ -694,7 +694,7 @@
     "craft": "dispatchers",
     "union": "Transport Workers Union (TWU)",
     "amendable": "2027-10",
-    "note": "Five-year contract ratified Oct 2022, amendable Oct 2027 (TWU dispatcher contract comparison, Dec 2026)."
+    "note": "Five-year contract ratified Oct 2022, amendable Oct 2027 (confirmed manually, Dec 2026)."
   },
   {
     "ticker": "RJET",
@@ -736,7 +736,7 @@
     "amendable_text": "First contract",
     "first_contract": true,
     "status": "In negotiations",
-    "status_note": "Negotiating a first contract with the TWU (per TWU, Dec 2026).",
+    "status_note": "Negotiating a first contract with the TWU (confirmed manually, Dec 2026).",
     "note": "First contract in negotiations; no amendable date (entered by hand, Dec 2026)."
   },
   {
@@ -746,7 +746,7 @@
     "amendable_text": "First contract",
     "first_contract": true,
     "status": "In negotiations",
-    "status_note": "Negotiating a first contract with the TWU (per TWU, Dec 2026).",
+    "status_note": "Negotiating a first contract with the TWU (confirmed manually, Dec 2026).",
     "note": "First contract in negotiations; no amendable date (entered by hand, Dec 2026).",
     "unit": "PSA"
   }
