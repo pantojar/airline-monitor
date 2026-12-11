@@ -1262,15 +1262,6 @@
    ],
    "signals": [
     {
-     "kind": "news",
-     "status": "Ratified",
-     "date": "2026-12-05",
-     "title": "United Flight Attendants Ratify New Contract",
-     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aTF91TXpsUUJTODdfcVFHT19jaG9sZzJhWnVaei1sOUxLSVo3SVJBUlM2Mm1LZXdHdGE4QThnNGFVTFI1VGdQWklwU2lnbmM5T1V0S3RSQWNjVXE5RVZjVTlMaWdhM2JrT1hhdC03TmRhQQ?oc=5",
-     "source": "Association of Flight Attendants-CWA",
-     "quote": ""
-    },
-    {
      "kind": "union",
      "status": "Ratified",
      "date": "2026-05-12",
@@ -3441,15 +3432,6 @@
    "signals": [
     {
      "kind": "union",
-     "status": "Tentative agreement",
-     "date": "2026-12-03",
-     "title": "AMFA-SWA AMT and AAT Negotiations Update: Agreement in Principle (AIP)",
-     "url": "https://www.amfanational.org/?zone=/unionactive/view_article.cfm&HomeID=1014073",
-     "source": "AMFA",
-     "quote": "AMFA-SWA AMT and AAT Negotiations Update: Agreement in Principle (AIP)."
-    },
-    {
-     "kind": "union",
      "status": "In negotiations",
      "date": "2026-08-24",
      "title": "AMFA-SWA AMT Negotiations Update #1",
@@ -4191,14 +4173,14 @@
    "craft": "flight attendants",
    "status": "Picketing",
    "status_source": "manual",
-   "status_date": "2026-11-20",
+   "status_date": "2026-12-10",
    "tenk_filed": "2026-02-18",
-   "filing_quote": "Frontier Flight Attendants Picket ATL",
+   "filing_quote": "Frontier flight attendants (AFA-CWA) picketed at Orlando International Airport on December 10, 2026, timed to Frontier's first South America flight.",
    "news": {
-    "title": "Frontier Flight Attendants Picket ATL",
-    "url": "https://afacwa.org/frontier-flight-attendants-picket-atl/",
-    "source": "AFA-CWA",
-    "date": "2026-11-20"
+    "title": "'Morale has been so low:' Frontier flight attendants rally at Orlando airport for fair pay",
+    "url": "https://www.orlandoweekly.com/news/labor/morale-has-been-so-low-frontier-flight-attendants-rally-at-orlando-airport-for-fair-pay/",
+    "source": "Orlando Weekly",
+    "date": "2026-12-10"
    },
    "manual_note": null,
    "union_events": [
@@ -4240,15 +4222,6 @@
     }
    ],
    "signals": [
-    {
-     "kind": "union",
-     "status": "Picketing",
-     "date": "2026-12-04",
-     "title": "Next Week: AFA Frontier Picket at MCO",
-     "url": "https://afacwa.org/next-week-afa-frontier-picket-at-mco/",
-     "source": "AFA-CWA",
-     "quote": "After an amazing turnout at pickets at Frontier HQ, PHL, and ATL, Frontier Flight Attendants are setting their sights on MCO this Thursday, December 10, to coincide with Frontier’s inaugural flight to South America."
-    },
     {
      "kind": "news",
      "status": "Picketing",

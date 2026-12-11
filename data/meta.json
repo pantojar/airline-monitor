@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-11T10:50:22Z",
+  "at": "2026-12-11T14:28:46Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,9 +320,9 @@
    }
   }
  },
- "generated": "2026-12-11T10:51:28Z",
+ "generated": "2026-12-11T14:29:55Z",
  "news": {
-  "at": "2026-12-11T10:51:00Z",
+  "at": "2026-12-11T14:29:28Z",
   "items": 107,
   "errors": [
    "Envoy Air news: unavailable",
@@ -345,11 +345,11 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-11T10:51:02Z",
+  "at": "2026-12-11T14:29:29Z",
   "latest": "2026-12-08",
   "rows": 1231,
-  "diesel_close": "2026-12-09",
-  "estimated_through": "2026-12-09",
+  "diesel_close": "2026-12-10",
+  "estimated_through": "2026-12-10",
   "spread": -0.239
  },
  "exec_pay": {
@@ -611,15 +611,15 @@
     "pdfs_read": 0
    }
   ],
-  "reviews_applied": "2026-12-10T04:42:56Z"
+  "reviews_applied": "2026-12-11T14:29:31Z"
  },
  "cpi": {
-  "at": "2026-12-11T10:51:03Z",
+  "at": "2026-12-11T14:29:30Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-11T10:50:23Z",
+  "at": "2026-12-11T14:28:47Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -656,7 +656,7 @@
   }
  },
  "reliability": {
-  "at": "2026-12-11T10:51:28Z",
+  "at": "2026-12-11T14:29:55Z",
   "checked": "2026-12-11",
   "first": "2023-01",
   "latest": "2026-09",
@@ -674,15 +674,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-11T10:51:04+00:00",
+  "at": "2026-12-11T14:29:31+00:00",
   "ok": true,
-  "days": 1074,
-  "latest": "2026-12-09",
-  "read_this_run": 343,
+  "days": 1075,
+  "latest": "2026-12-10",
+  "read_this_run": 344,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-11T10:51:28+00:00",
+  "at": "2026-12-11T14:29:55+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,
