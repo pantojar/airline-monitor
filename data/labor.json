@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T16:45:19Z",
+ "generated": "2026-12-12T03:31:29Z",
  "companies": {
   "DAL": {
    "ticker": "DAL",
@@ -2492,9 +2492,37 @@
    "status_source": "10-K",
    "tenk_filed": "2026-02-18",
    "manual_note": "Amendable date March 31, 2026 (agreement cover (afaeagle.com), Dec 2026); the 10-K gives only the year.",
-   "union_events": [],
-   "signals": [],
-   "signal": null,
+   "union_events": [
+    {
+     "status": "Picketing",
+     "date": "2026-12-11",
+     "source": "AFA-CWA",
+     "kind": "union",
+     "title": "Regional Flight Attendants Demand Contracts Now",
+     "url": "https://afacwa.org/regional-flight-attendants-demand-contracts-now/",
+     "quote": "Press coverage: Flight attendants at regional carriers hold nationwide protests, Washington Post Flight attendants for regional airlines rally at O’Hare for better pay, Chicago Tribune Regional flight attendants call for fair pay during Day of Action rally at Charlotte Airport, Queen City News Flight attendants at regional airlines protest in Coral Gables, nationwide for higher pay, WLRN Envoy Air"
+    }
+   ],
+   "signals": [
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-12-11",
+     "title": "Regional Flight Attendants Demand Contracts Now",
+     "url": "https://afacwa.org/regional-flight-attendants-demand-contracts-now/",
+     "source": "AFA-CWA",
+     "quote": "Press coverage: Flight attendants at regional carriers hold nationwide protests, Washington Post Flight attendants for regional airlines rally at O’Hare for better pay, Chicago Tribune Regional flight attendants call for fair pay during Day of Action rally at Charlotte Airport, Queen City News Flight attendants at regional airlines protest in Coral Gables, nationwide for higher pay, WLRN Envoy Air"
+    }
+   ],
+   "signal": {
+    "kind": "union",
+    "status": "Picketing",
+    "date": "2026-12-11",
+    "title": "Regional Flight Attendants Demand Contracts Now",
+    "url": "https://afacwa.org/regional-flight-attendants-demand-contracts-now/",
+    "source": "AFA-CWA",
+    "quote": "Press coverage: Flight attendants at regional carriers hold nationwide protests, Washington Post Flight attendants for regional airlines rally at O’Hare for better pay, Chicago Tribune Regional flight attendants call for fair pay during Day of Action rally at Charlotte Airport, Queen City News Flight attendants at regional airlines protest in Coral Gables, nationwide for higher pay, WLRN Envoy Air"
+   },
    "union_full": "Association of Flight Attendants-CWA (AFA)",
    "ratified": "2021-04",
    "ratified_note": "Five-year contract; day not found (term starts Apr 1, 2021)",
@@ -3025,6 +3053,24 @@
    "union_events": [
     {
      "status": "In negotiations",
+     "date": "2026-12-11",
+     "source": "IAM District 142",
+     "kind": "union",
+     "title": "IAM/PSA Airlines Stores Negotiations Update",
+     "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-17/",
+     "quote": "IAM/PSA Airlines Stores Negotiations Update."
+    },
+    {
+     "status": "In negotiations",
+     "date": "2026-12-11",
+     "source": "IAM District 142",
+     "kind": "union",
+     "title": "216-OH IAM PSA Airlines Stores Negotiations Update",
+     "url": "https://atd142.org/wp-content/uploads/2026/12/216-OH_IAM-PSA-Airlines-Stores-Negotiations-Update.pdf",
+     "quote": "216-OH IAM PSA Airlines Stores Negotiations Update."
+    },
+    {
+     "status": "In negotiations",
      "date": "2026-11-05",
      "source": "IAM District 142",
      "kind": "union",
@@ -3040,27 +3086,27 @@
      "title": "204-OH IAM PSA Stores Negotiations Update",
      "url": "https://atd142.org/wp-content/uploads/2026/11/204-OH_IAM-PSA-Stores-Negotiations-Update.pdf",
      "quote": "204-OH IAM PSA Stores Negotiations Update."
-    },
-    {
-     "status": "In negotiations",
-     "date": "2026-10-09",
-     "source": "IAM District 142",
-     "kind": "union",
-     "title": "IAM/PSA Airlines Stores Negotiations Update",
-     "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-15/",
-     "quote": "IAM/PSA Airlines Stores Negotiations Update."
-    },
-    {
-     "status": "In negotiations",
-     "date": "2026-10-09",
-     "source": "IAM District 142",
-     "kind": "union",
-     "title": "193-OH IAM PSA Stores Negotiations Update",
-     "url": "https://atd142.org/wp-content/uploads/2026/10/193-OH_IAM-PSA-Stores-Negotiations-Update.pdf",
-     "quote": "193-OH IAM PSA Stores Negotiations Update."
     }
    ],
    "signals": [
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2026-12-11",
+     "title": "IAM/PSA Airlines Stores Negotiations Update",
+     "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-17/",
+     "source": "IAM District 142",
+     "quote": "IAM/PSA Airlines Stores Negotiations Update."
+    },
+    {
+     "kind": "union",
+     "status": "In negotiations",
+     "date": "2026-12-11",
+     "title": "216-OH IAM PSA Airlines Stores Negotiations Update",
+     "url": "https://atd142.org/wp-content/uploads/2026/12/216-OH_IAM-PSA-Airlines-Stores-Negotiations-Update.pdf",
+     "source": "IAM District 142",
+     "quote": "216-OH IAM PSA Airlines Stores Negotiations Update."
+    },
     {
      "kind": "union",
      "status": "In negotiations",
@@ -3069,24 +3115,6 @@
      "url": "https://atd142.org/wp-content/uploads/2026/11/204-OH_IAM-PSA-Stores-Negotiations-Update.pdf",
      "source": "IAM District 142",
      "quote": "204-OH IAM PSA Stores Negotiations Update."
-    },
-    {
-     "kind": "union",
-     "status": "In negotiations",
-     "date": "2026-10-09",
-     "title": "IAM/PSA Airlines Stores Negotiations Update",
-     "url": "https://atd142.org/iam-psa-airlines-stores-negotiations-update-15/",
-     "source": "IAM District 142",
-     "quote": "IAM/PSA Airlines Stores Negotiations Update."
-    },
-    {
-     "kind": "union",
-     "status": "In negotiations",
-     "date": "2026-10-09",
-     "title": "193-OH IAM PSA Stores Negotiations Update",
-     "url": "https://atd142.org/wp-content/uploads/2026/10/193-OH_IAM-PSA-Stores-Negotiations-Update.pdf",
-     "source": "IAM District 142",
-     "quote": "193-OH IAM PSA Stores Negotiations Update."
     }
    ],
    "signal": null,
@@ -4185,6 +4213,15 @@
    "union_events": [
     {
      "status": "Picketing",
+     "date": "2026-12-11",
+     "source": "AFA-CWA",
+     "kind": "union",
+     "title": "AFA Frontier Flight Attendants Say: Expansion Demands a Contract Now",
+     "url": "https://afacwa.org/afa-frontier-flight-attendants-say-expansion-demands-a-contract-now/",
+     "quote": "Frontier Flight Attendants picketed at MCO at the same time as management celebrated the airline’s first flight to South America."
+    },
+    {
+     "status": "Picketing",
      "date": "2026-12-04",
      "source": "AFA-CWA",
      "kind": "union",
@@ -4209,18 +4246,18 @@
      "title": "RSVP Now: Join AFA Frontier in ATL",
      "url": "https://afacwa.org/rsvp-now-join-afa-frontier-in-atl/",
      "quote": "Frontier Flight Attendants are building on the success of two incredible pickets at Frontier HQ in Denver and Philadelphia International Airport."
-    },
-    {
-     "status": "Picketing",
-     "date": "2026-10-30",
-     "source": "AFA-CWA",
-     "kind": "union",
-     "title": "AFA Frontier Flight Attendants Say Claws Out, Contract Now",
-     "url": "https://afacwa.org/afa-frontier-flight-attendants-say-claws-out-contract-now/",
-     "quote": "AFA Frontier Flight Attendants picketed at PHL earlier this week to demand management stop the excuses and deliver the Contract they have earned NOW."
     }
    ],
    "signals": [
+    {
+     "kind": "union",
+     "status": "Picketing",
+     "date": "2026-12-11",
+     "title": "AFA Frontier Flight Attendants Say: Expansion Demands a Contract Now",
+     "url": "https://afacwa.org/afa-frontier-flight-attendants-say-expansion-demands-a-contract-now/",
+     "source": "AFA-CWA",
+     "quote": "Frontier Flight Attendants picketed at MCO at the same time as management celebrated the airline’s first flight to South America."
+    },
     {
      "kind": "news",
      "status": "Picketing",
@@ -4238,15 +4275,6 @@
      "url": "https://afacwa.org/rsvp-now-join-afa-frontier-in-atl/",
      "source": "AFA-CWA",
      "quote": "Frontier Flight Attendants are building on the success of two incredible pickets at Frontier HQ in Denver and Philadelphia International Airport."
-    },
-    {
-     "kind": "union",
-     "status": "Picketing",
-     "date": "2026-10-30",
-     "title": "AFA Frontier Flight Attendants Say Claws Out, Contract Now",
-     "url": "https://afacwa.org/afa-frontier-flight-attendants-say-claws-out-contract-now/",
-     "source": "AFA-CWA",
-     "quote": "AFA Frontier Flight Attendants picketed at PHL earlier this week to demand management stop the excuses and deliver the Contract they have earned NOW."
     }
    ],
    "signal": null,

@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-11T16:35:06Z",
+  "at": "2026-12-12T03:21:25Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,9 +320,9 @@
    }
   }
  },
- "generated": "2026-12-11T16:45:40Z",
+ "generated": "2026-12-12T03:33:09Z",
  "news": {
-  "at": "2026-12-11T16:35:46Z",
+  "at": "2026-12-12T03:22:11Z",
   "items": 105,
   "errors": [
    "Envoy Air news: unavailable",
@@ -345,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-11T16:35:47Z",
+  "at": "2026-12-12T03:22:12Z",
   "latest": "2026-12-08",
   "rows": 1231,
   "diesel_close": "2026-12-10",
@@ -358,15 +358,9 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-11T16:45:19Z",
+  "at": "2026-12-12T03:31:29Z",
   "groups": 102,
-  "errors": [
-   "news United Ground Express passenger service: HTTPError",
-   "news American Airlines dispatchers: HTTPError",
-   "news Envoy Air fleet service: HTTPError",
-   "news Envoy Air passenger service: HTTPError",
-   "news Alaska Airlines dispatchers: HTTPError"
-  ],
+  "errors": [],
   "union_sites": [
    {
     "name": "IAM District 141",
@@ -382,7 +376,7 @@
     "groups": 14,
     "method": "wp-posts,wp-media",
     "items": 599,
-    "pdfs_read": 0
+    "pdfs_read": 1
    },
    {
     "name": "IAM (international)",
@@ -465,7 +459,7 @@
     "url": "https://www.twu.org",
     "groups": 30,
     "method": "wp-posts,wp-media",
-    "items": 101,
+    "items": 100,
     "pdfs_read": 0
    },
    {
@@ -499,7 +493,7 @@
     "url": "https://cwa-union.org",
     "groups": 4,
     "method": "html list",
-    "items": 15,
+    "items": 18,
     "pdfs_read": 0
    },
    {
@@ -581,7 +575,7 @@
     "url": "https://news.jetblue.com",
     "groups": 4,
     "method": "press releases",
-    "items": 76,
+    "items": 75,
     "pdfs_read": 0
    },
    {
@@ -619,12 +613,12 @@
   ]
  },
  "cpi": {
-  "at": "2026-12-11T16:35:47Z",
+  "at": "2026-12-12T03:22:12Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-11T16:35:07Z",
+  "at": "2026-12-12T03:21:26Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -661,11 +655,13 @@
   }
  },
  "reliability": {
-  "at": "2026-12-11T16:45:40Z",
-  "checked": "2026-12-11",
+  "at": "2026-12-12T03:33:09Z",
+  "checked": "2026-12-12",
   "first": "2023-01",
   "latest": "2026-09",
-  "fetched": {}
+  "fetched": {
+   "2026-10": "failed: ValueError: TranStats did not return a zip file"
+  }
  },
  "fbc": {
   "checked": "2026-12-10T16:13:07Z",
@@ -679,7 +675,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-11T16:45:19+00:00",
+  "at": "2026-12-12T03:31:29+00:00",
   "ok": true,
   "days": 1075,
   "latest": "2026-12-10",
@@ -687,7 +683,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-11T16:45:40+00:00",
+  "at": "2026-12-12T03:31:54+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,
