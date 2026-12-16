@@ -2488,8 +2488,8 @@
    "carrier": "Envoy Air",
    "open": true,
    "craft": "flight attendants",
-   "status": "Past amendable date",
-   "status_source": "10-K",
+   "status": "Picketing",
+   "status_source": "manual",
    "tenk_filed": "2026-02-18",
    "manual_note": "Amendable date March 31, 2026 (agreement cover (afaeagle.com), Dec 2026); the 10-K gives only the year.",
    "union_events": [
@@ -2503,28 +2503,18 @@
      "quote": "Press coverage: Flight attendants at regional carriers hold nationwide protests, Washington Post Flight attendants for regional airlines rally at O’Hare for better pay, Chicago Tribune Regional flight attendants call for fair pay during Day of Action rally at Charlotte Airport, Queen City News Flight attendants at regional airlines protest in Coral Gables, nationwide for higher pay, WLRN Envoy Air"
     }
    ],
-   "signals": [
-    {
-     "kind": "union",
-     "status": "Picketing",
-     "date": "2026-12-11",
-     "title": "Regional Flight Attendants Demand Contracts Now",
-     "url": "https://afacwa.org/regional-flight-attendants-demand-contracts-now/",
-     "source": "AFA-CWA",
-     "quote": "Press coverage: Flight attendants at regional carriers hold nationwide protests, Washington Post Flight attendants for regional airlines rally at O’Hare for better pay, Chicago Tribune Regional flight attendants call for fair pay during Day of Action rally at Charlotte Airport, Queen City News Flight attendants at regional airlines protest in Coral Gables, nationwide for higher pay, WLRN Envoy Air"
-    }
-   ],
-   "signal": {
-    "kind": "union",
-    "status": "Picketing",
-    "date": "2026-12-11",
+   "signals": [],
+   "signal": null,
+   "union_full": "Association of Flight Attendants-CWA (AFA)",
+   "status_changed": "2026-12-11",
+   "status_date": "2026-12-11",
+   "filing_quote": "Regional Flight Attendants Demand Contracts Now",
+   "news": {
     "title": "Regional Flight Attendants Demand Contracts Now",
     "url": "https://afacwa.org/regional-flight-attendants-demand-contracts-now/",
     "source": "AFA-CWA",
-    "quote": "Press coverage: Flight attendants at regional carriers hold nationwide protests, Washington Post Flight attendants for regional airlines rally at O’Hare for better pay, Chicago Tribune Regional flight attendants call for fair pay during Day of Action rally at Charlotte Airport, Queen City News Flight attendants at regional airlines protest in Coral Gables, nationwide for higher pay, WLRN Envoy Air"
+    "date": "2026-12-11"
    },
-   "union_full": "Association of Flight Attendants-CWA (AFA)",
-   "status_changed": "2026-03-31",
    "ratified": "2021-04",
    "ratified_note": "Five-year contract; day not found (term starts Apr 1, 2021)",
    "ratified_source": "https://www.envoyair.com/2021/05/07/envoy-flight-attendants-and-afa-ratify-afa-collective-bargaining-agreement/"
