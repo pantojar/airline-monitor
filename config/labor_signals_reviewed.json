@@ -223,5 +223,14 @@
   "decision": "dismissed",
   "date": "2026-12-11",
   "note": "Old headline resurfacing (May 2026 ratification already shown from the 10-Q); no new ratification found."
+ },
+ {
+  "ticker": "AAL",
+  "unit": "Envoy",
+  "group": "Flight Attendants",
+  "url": "https://afacwa.org/regional-flight-attendants-demand-contracts-now/",
+  "decision": "confirmed",
+  "date": "2026-12-16",
+  "note": "Picketing, 2026-12-11"
  }
 ]
