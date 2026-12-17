@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-17T01:44:26Z",
+  "at": "2026-12-17T16:31:55Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,9 +320,9 @@
    }
   }
  },
- "generated": "2026-12-17T01:47:29Z",
+ "generated": "2026-12-17T16:34:26Z",
  "news": {
-  "at": "2026-12-17T01:45:14Z",
+  "at": "2026-12-17T16:32:46Z",
   "items": 103,
   "errors": [
    "Envoy Air news: unavailable",
@@ -331,24 +331,26 @@
   ]
  },
  "dot": {
-  "at": "2026-12-11T14:43:04Z",
+  "at": "2026-12-17T16:34:26Z",
   "ok": true,
   "failed": [],
   "latest": {
-   "financial": "2026-06",
+   "financial": "2026-09",
    "traffic": "2026-09",
    "employment": "2026-09",
    "headcount_year": 2025,
    "fleet_year": 2025,
-   "fuel_month": "2026-06"
+   "fuel_month": "2026-09"
   },
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-17T01:45:15Z",
+  "at": "2026-12-17T16:32:47Z",
   "latest": "2026-12-15",
   "rows": 1236,
-  "diesel_close": "2026-12-15"
+  "diesel_close": "2026-12-16",
+  "estimated_through": "2026-12-16",
+  "spread": -0.268
  },
  "exec_pay": {
   "at": "2026-12-13T02:00:26Z",
@@ -612,12 +614,12 @@
   "reviews_applied": "2026-12-16T17:24:52Z"
  },
  "cpi": {
-  "at": "2026-12-17T01:45:15Z",
+  "at": "2026-12-17T16:32:47Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-17T01:44:29Z",
+  "at": "2026-12-17T16:31:56Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -654,17 +656,14 @@
   }
  },
  "reliability": {
-  "at": "2026-12-17T01:47:28Z",
+  "at": "2026-12-17T16:34:26Z",
   "checked": "2026-12-17",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-10": 686950,
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
-  "checked": "2026-12-10T16:13:07Z",
+  "checked": "2026-12-17T16:32:48Z",
   "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
   "found_by": "guess",
   "bytes": 7969195,
@@ -675,15 +674,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-17T01:45:17+00:00",
+  "at": "2026-12-17T16:32:49+00:00",
   "ok": true,
-  "days": 1080,
-  "latest": "2026-12-15",
-  "read_this_run": 349,
+  "days": 1081,
+  "latest": "2026-12-16",
+  "read_this_run": 350,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-17T01:45:36+00:00",
+  "at": "2026-12-17T16:33:11+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 40,
