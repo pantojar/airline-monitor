@@ -971,6 +971,19 @@
    "rail": true
   },
   {
+   "date": "2026-12-17",
+   "case": "R-7686",
+   "carrier": "Delux Public Charter (JSX Air)",
+   "union": "IAM",
+   "craft": "Fleet Service Employees",
+   "disposition": "Dismissal",
+   "url": "https://nmb.gov/NMB_Application/wp-content/uploads/2026/12/R-7686-Determination-12.17.26.pdf",
+   "fy": 2027,
+   "ticker": null,
+   "matched": null,
+   "rail": false
+  },
+  {
    "date": "2025-11-05",
    "case": "A-14068, A-14070, A-14071, A-14076, A-14078",
    "carrier": "Long Island Rail Road",
@@ -1413,7 +1426,7 @@
    "rail": true
   }
  ],
- "generated": "2026-12-17T18:42:11+00:00",
+ "generated": "2026-12-18T00:21:42+00:00",
  "sources": {
   "weekly": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/",
   "determinations": "https://nmb.gov/NMB_Application/index.php/agency-determinations/"
