@@ -984,6 +984,19 @@
    "rail": false
   },
   {
+   "date": "2026-12-18",
+   "case": "R-7693",
+   "carrier": "Twin Cities & Western Railroad",
+   "union": "SMART",
+   "craft": "Train and Engine Service Employees",
+   "disposition": "Certification",
+   "url": "https://nmb.gov/NMB_Application/wp-content/uploads/2026/12/54-NMB-No.-9.pdf",
+   "fy": 2027,
+   "ticker": null,
+   "matched": null,
+   "rail": true
+  },
+  {
    "date": "2025-11-05",
    "case": "A-14068, A-14070, A-14071, A-14076, A-14078",
    "carrier": "Long Island Rail Road",
@@ -1426,7 +1439,7 @@
    "rail": true
   }
  ],
- "generated": "2026-12-18T00:21:42+00:00",
+ "generated": "2026-12-18T16:24:20+00:00",
  "sources": {
   "weekly": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/",
   "determinations": "https://nmb.gov/NMB_Application/index.php/agency-determinations/"
