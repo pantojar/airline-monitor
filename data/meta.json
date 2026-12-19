@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-18T18:26:47Z",
+  "at": "2026-12-19T00:13:17Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,13 +320,14 @@
    }
   }
  },
- "generated": "2026-12-18T18:27:53Z",
+ "generated": "2026-12-19T00:16:16Z",
  "news": {
-  "at": "2026-12-18T18:27:31Z",
-  "items": 105,
+  "at": "2026-12-19T00:14:02Z",
+  "items": 103,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
+   "Delta investor news: unavailable",
    "Frontier investor news: unavailable"
   ]
  },
@@ -350,7 +351,8 @@
   "rows": 1236,
   "diesel_close": "2026-12-17",
   "estimated_through": "2026-12-17",
-  "spread": -0.268
+  "spread": -0.268,
+  "error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "exec_pay": {
   "at": "2026-12-13T02:00:26Z",
@@ -614,12 +616,12 @@
   "reviews_applied": "2026-12-18T18:27:33Z"
  },
  "cpi": {
-  "at": "2026-12-18T18:27:32Z",
-  "cpiw": "2026-11",
-  "cpiu": "2026-11"
+  "at": "2026-12-19T00:14:15Z",
+  "cpiw_error": "HTTPError: HTTP Error 403: Forbidden",
+  "cpiu_error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "revsplit": {
-  "at": "2026-12-18T18:26:49Z",
+  "at": "2026-12-19T00:13:19Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -656,11 +658,13 @@
   }
  },
  "reliability": {
-  "at": "2026-12-18T18:27:53Z",
-  "checked": "2026-12-18",
+  "at": "2026-12-19T00:16:16Z",
+  "checked": "2026-12-19",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {}
+  "fetched": {
+   "2026-11": "failed: ValueError: TranStats did not return a zip file"
+  }
  },
  "fbc": {
   "checked": "2026-12-17T16:32:48Z",
@@ -674,7 +678,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-18T18:27:34+00:00",
+  "at": "2026-12-19T00:14:40+00:00",
   "ok": true,
   "days": 1082,
   "latest": "2026-12-17",
@@ -682,7 +686,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-18T18:27:53+00:00",
+  "at": "2026-12-19T00:15:00+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 42,
