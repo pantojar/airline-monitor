@@ -1,13 +1,23 @@
 [
  {
   "date": "2026-12-19",
+  "tags": "Industry",
+  "kind": "Headline",
+  "headline": "F.A.A. Officials Privately Push for A.I. to Take Over Some Air Traffic Duties",
+  "summary": "",
+  "source": "The New York Times",
+  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOXJweGloRU1iWmFwejRZMUctNWZfb3M5QlNRNTdhN016OEFZUDBxY3drclpBS1ZDQURsX2FPOWQ5akI5UjhleEJoR2lBRWRja0QydzBIS3A5YXZqUE9hUVpLdE1HMVNkNGZzcE8wekFQdjZaODFhV2NqVXdnZmNDVUJmdndwel8weHcxZ2g2WkZHejdtVnp6T2cwSGI?oc=5",
+  "id": "f1"
+ },
+ {
+  "date": "2026-12-18",
   "tags": "UAL",
   "kind": "Headline",
   "headline": "United Airlines briefly has 'systemwide' disruption to departing flights",
   "summary": "",
   "source": "ABC News - Breaking News, Latest News and Videos",
   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUVZyN2R0UTkxamlYbkVMdm5hTmg3MWxXcXRYRHNKZWJtUzBNdVlpRXh1MDJncVp2WldRY2NaYTdvX3ZYX0Q3SjBkUVBTcGJ4cERRekVSSERDS2xCODBoUldYUERKQ0pmU01UbWktQVlUZzRjZGhZS3lFdFIxeWpGZHJsejNSdjhGR3oyWl9HM0o2X2xMN2lBa3BsUnBGRy1YLVdFQVBmNmrSAa4BQVVfeXFMUDQ1R0UtRDJDVmxZUEJ4eTZQang4VUZ6WXFKV1dIdWJMYlMtZUtRSExQSXFGWU45SFl3Tm9QbktJbS14cklZTUpjZnFuNlZGYTcxREZzcUducTRhT0NnTURaZW1lUmtmUnh0SW9lTW9OZEMtdGtRNzlpWlVKNWp5QjdPdzF1R0RBYnJzX3dUTnV5WW1FMEY4bjBnUHVPRUtkazlrTzBjc3hXQTZEZUZR?oc=5",
-  "id": "f1"
+  "id": "f2"
  },
  {
   "date": "2026-12-18",
@@ -17,17 +27,17 @@
   "summary": "",
   "source": "CBS News",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOUNFQi1hSDIyTkdYM2RVNkVuZVY1UG0yME5RZGlNZDVEVF9uZ1pUZ0U2NVRwcHpKQ0s3bVNrSGQ5bDJvd3ZldnVJVU1rdW1uQ0lTS1N1MW5KOU81Q0g5RHowTndDaTJGX0FSd3hNREtDRTZybTVXdkNlM3RWRml4QkdrVE8zV193SUFIQlg0Zy1rZ21XX240Q2tuY0lWWDNYR3o3Q3Y4Zk83LXowaTdGUHRB?oc=5",
-  "id": "f2"
+  "id": "f3"
  },
  {
   "date": "2026-12-18",
   "tags": "ULCC",
-  "kind": "Labor",
-  "headline": "Frontier Airlines jet strikes person on runway at Denver International Airport: Officials",
+  "kind": "Headline",
+  "headline": "Frontier Airlines Airbus A320neo Files Low Pass To Let ATC Inspect Gear After System Failure",
   "summary": "",
-  "source": "ABC News - Breaking News, Latest News and Videos",
-  "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdVRrclhhcGFxcnpTdkZuWHhIaHpNRnBkakNvT2NuUEhwMW9FdWZDVDB4SlBTUjVCOGk3NGo1WUFWYV9GQVZOX1FfbjgxRlFJNTV0S1ZacU1xWnNEX3JkNzdjeC0wWUxvb2JxVzhWZWNibWN5YzdSOXRXNnBNUzlNN016WGI4bnNwN08wR05Zc1Joc1AxR3NsdzJqXzRRMDNGT2tzS0lWVjMxQdIBrwFBVV95cUxNdUNOTUZsblVDM2F1SHViVnE4aDNsMEZNSDVseF84ZlRQclE2RlZoc3l3Z0N5Zkh0TTJIR0thUGEtM25BMlRvUU5Ia3RoN2JEcEdRUWpLUnFHSzZaTTRucTQ2aS01WGM2RFQ1N3ExRGFCaVRzUDJiQWFjVmtfdU81b2ROYW94anNQaklUSHNfWGp0ZUMyeDVyQ1g0eWlaOHA2cUk5dEUyQ0FZekxYY0xj?oc=5",
-  "id": "f3"
+  "source": "Simple Flying",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSHpRS0tiQVZLbTJOblEwX3lWQkNZQ2tzTk5NSUw0M3h0MUJrT0p2Vm8wVERiQ0otYXJnTkRMU2FDcHZoVlF3X2ZGenA4TXlqSmFucnVFQmthRzNUU0x3OFdTTS15MktYdTBzbHFTUjBMc016RGN5a2Fxekd2YXFwd01FOGh3QmxOdEpQejFLNThkSGEzSEE2NFE4OFM5TngzTGZBMkptNDROYnMzakE?oc=5",
+  "id": "f4"
  },
  {
   "date": "2026-12-18",
@@ -37,7 +47,7 @@
   "summary": "",
   "source": "Aero-News Network",
   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOaEZ0VGtRUUZWWmFnVXNfd3dvYnNrcXM5SEprLUlUSW42ZHFsNWlhMGxCNU9aYkgzdUN2SU9aUC1NZHdIU2p1OThnWGpIMVBfd2J1eHJzV0lKN2ZfV3gzSFJOQXczZktYX0pPYlN6M0plQXZnMV83WGxWZmtkRjk5QzNoTXZaYk1IUmxkNFU4RUZtSDJSaHo4?oc=5",
-  "id": "f4"
+  "id": "f5"
  },
  {
   "date": "2026-12-18",
@@ -47,7 +57,7 @@
   "summary": "",
   "source": "PYOK",
   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSmNTWlJmTEFON1RVUkpBWWNDYV9ZOGxuR1Z0ejNFYWNzemQ2UDMwbUIwTU9SbU10WmlETnpXYXBONjd6WUFhXzc2RElWMHVZOVBjUDMzcmxyRk9aNTZPNHBqdDRqcm1paGxFNU5Rd0RKLW13NWNNM3JEOHZLVDhJejZ4Mkg0c3JnaGRkdHBDUVdURkI4aFVBdDRtNk9rdlVNZl92bzhIU0JBUjZXWWhqV1FlaWZmZTJkdlBN?oc=5",
-  "id": "f5"
+  "id": "f6"
  },
  {
   "date": "2026-12-18",
@@ -57,16 +67,6 @@
   "summary": "",
   "source": "Nasdaq",
   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRmRFNWlsOEhiMjJyekF1QkJMbm5CaGltc0tfWnZiN0pJa0lFdWhjZnNDdVBUNGVwS2RmZjBsN3ZpU3ZFMDhtN1lub3FEaThZbk5lT2dYdkJsY2cyakV6Z2llb1lFUTA3bXpxTk5SRFh0YjloU1VWaEFmc3hUYU5uU3NCMm5kS2NNUWhHNUxLTTI3WHB0ZjA5NE5NQ3hJYzd0MDAw?oc=5",
-  "id": "f6"
- },
- {
-  "date": "2026-12-18",
-  "tags": "AAL",
-  "kind": "Earnings",
-  "headline": "After an entire market exit, American Airlines has more bad news for loyal customers",
-  "summary": "",
-  "source": "TheStreet",
-  "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNc1FjVWtVZW5qcGNvM1dWMVNRWVFSdTlJWFFPVWR2N0IwZ24xdnBFRnAzTDZJYWdMaUFxd2oyd3JMMHVkZ21Dem5ZR25lVVBnank0RXJ6WlE2MEE1ZnFEdGh0M1dfb3Q1Q21yaUlqb1J2NmltS3BJV0o1dVV2bmF5SW5aS1FocFFORXNNdFVpSXRIbDNWWDh3MEYtNjRCNEpodHh1Nk5OT3EzdGNqZTF1RUEteS1BZFJPTzNXbmJwc3A4czV1UFVZbVZPMjVhdmR1bmJaRkM4ZElWbnE2Z3hfNEZFa2Qwc2g3clFEaHNhRmx3YUJuVHh3SFMzMTFMTVBFZ1RWdQ?oc=5",
   "id": "f7"
  },
  {
@@ -80,13 +80,13 @@
   "id": "f8"
  },
  {
-  "date": "2026-12-17",
-  "tags": "AAL",
+  "date": "2026-12-18",
+  "tags": "Industry",
   "kind": "Headline",
-  "headline": "American Airlines launches new entry tier to loyalty program",
+  "headline": "How to Ease Your Holiday Travel Stress",
   "summary": "",
-  "source": "Customer Experience Dive",
-  "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTDZ3VTFxNjFFbWlLNmdRc3hMZzZfWjRyRmoxazQ4Mk9ucUptUVQ3bEtCNGtqMXEwUFFwTklMYnFrODNsbW1oRHNWMGo5NnZUdXF6ZDBaY295MnlpNTVLQ1FQdDNYMXBZb0REeHVCN0hJdlZPRWlhdE5DamIyR1pUQjFQX2FfUXM3bFhnT3RadkNQYjYyRndINTFILTNDZGtSS0s1X3BvRjRyaGlzVlh3MkNR?oc=5",
+  "source": "WSJ",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdGg4UUpjalh4bHQxUVpyTmVtRkwySVlNSnRIZlFVY04wTEd1M1Z5c0dNMTJFNXc3alpmam50VHA1cmxZTndMS3VMQWFFamRkYXJVRUd5cExnMXhJNW5TRXphSDdNaFdnYnpjZnBiY0ZoaXEzV3Aya0VGT09zUVo3dW9ndURzZ1RlcE1oTQ?oc=5",
   "id": "f9"
  },
  {
@@ -101,13 +101,23 @@
  },
  {
   "date": "2026-12-17",
+  "tags": "ULCC",
+  "kind": "Headline",
+  "headline": "Frontier Airlines Begins First-Ever South American Flights, Adding 3 Routes to Colombia",
+  "summary": "",
+  "source": "Upgraded Points",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOT0R0eHJ0LXRVQUxBdFg2andLaU04TlNsSWNLOVNSc1RlanRwaEM0ZmYzY29EcEtqSHdsZGUzVDk3TmNkNXlISWx3SkF4SGdDYWl5Rkh6SzNFdzZxWm1fd1VVd0lnVWFhQ3dFV1dRTGVxYVg3ZmZldHdlQTBnSmdFdkZfVQ?oc=5",
+  "id": "f11"
+ },
+ {
+  "date": "2026-12-17",
   "tags": "Industry",
   "kind": "Labor",
   "headline": "Porter reaches tentative agreement with pilots union",
   "summary": "",
   "source": "Skies Mag",
   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZ2pKSUl6MFRCSV84RzE1M25Ka3J4YnpNNzE4bE5KdnJPSFR0NmZKRTBSSEIxaU1LbEI1WW9HUHRxeHdrVV8tSS1Td3QwUGp1akVFRUlWY251MFRkWUF2YXRDVFNzSDg3QnhLS25YdnJrcDVBSTl2WFFfd2haam9lb3BrWmd6QdIBiwFBVV95cUxPcFh3X0NCV21yb1JFMEJTbXE3S1pYX3hJU1l6eEVSd0Y5TkpFckRvUGFZOVVUWHNUVDJrdUkzemhZQnBBNUtKeW5udjgzaXA4QXZKQUp4UVlWMXJiUUx6c3l6YXVPZy1YenRDakNBa1pnbDlKNXNLSjV3OWJpcjI1ejVoUkctc0JLQTNF?oc=5",
-  "id": "f11"
+  "id": "f12"
  },
  {
   "date": "2026-12-17",
@@ -117,7 +127,7 @@
   "summary": "",
   "source": "FlightGlobal",
   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTWdKeFhzVnJOSDNpc1hHMHRDSDRGQ2pBMU5kTkxJNTEya0wtUURwbndOcWdWYkJIRG9KMm9uMmh0TkNXWC1nTU1Zakl5eDNmNGM5dFVtSDZNWjNFd1pWTFN4Nm5XRzNac1VNQmVqYWR3TVFkTGpLSFdtM0FWYlZTNlpBNVFIdFU4VlhYUVIxb2tFOUZTTnVOcl83Y1BnS3k0Q1ZBNg?oc=5",
-  "id": "f12"
+  "id": "f13"
  },
  {
   "date": "2026-12-17",
@@ -127,7 +137,7 @@
   "summary": "",
   "source": "Wings Magazine",
   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOREg1cS1sbjNkcWNESldYODc3ODdYWi1EbWMwOW13UlgxUzZRclczUUpHbWVEUnQxdnA1cWZVWkNFSjI2Q2RPaXpDMFo3ZmxXRmswaGxROUdwV28xa0k0SXRUZzZIZXdjODdMZ0loa0dyNVA1QjJ1STVIQmZsRVd2WXZGeU5qN2EwUGRkQ2ZQZ2w3eWtzUXBJMl9IVW0ySEl5ejVOcWI3em1JUk04dnhPamlKY2c?oc=5",
-  "id": "f13"
+  "id": "f14"
  },
  {
   "date": "2026-12-17",
@@ -137,7 +147,7 @@
   "summary": "",
   "source": "Communications Workers of America Union (CWA)",
   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE11U2tUaXo1bE1QSG5ybnJ6OGxUOVA2Q212RFl6SWJkejlXTDhCSnJ6dTVrbzlqQlhhb2RnYkswa0tLb3lWSmFHVy1OWGJDNjAtc1JEQU1BNzJZZGNYZ2hiRXNCa2I5RHpNVS1YblR1a3lEbTJ3YUg1NjFIZEwxQQ?oc=5",
-  "id": "f14"
+  "id": "f15"
  },
  {
   "date": "2026-12-17",
@@ -147,7 +157,7 @@
   "summary": "",
   "source": "NW Labor Press",
   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBDUVNkSklrTXU2OTFIOWxCWE51RFlwRkd4X1IyS0N4aXdfdVh5eFVIcnRPblNCV2lXaWQ1emlvQUlEazVObUM0a2JyWkRoUkl4cVVvRzRUODlWZExCRUJwMmVMT3RLWHhiamJiag?oc=5",
-  "id": "f15"
+  "id": "f16"
  },
  {
   "date": "2026-12-17",
@@ -157,7 +167,7 @@
   "summary": "",
   "source": "Association of Flight Attendants-CWA",
   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1sQlNZQkgyakRYMm9BRlZ2VDNfbTkxR2NUN0NjVHFIQXNwYmk5R19ETUFsZWFpN1d2SFdkeUlkMVRDM3Z0VVRWcg?oc=5",
-  "id": "f16"
+  "id": "f17"
  },
  {
   "date": "2026-12-17",
@@ -167,16 +177,6 @@
   "summary": "",
   "source": "CP24",
   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPcTdSbkZ2TWUzQ1gzbFhyWDJNNW1Ud3J1ODlaQ0JoU0V6MDB4RWg3OEpBVHhFQThOY0Y0QVBPUlQxSTNjWE1HakxLcUZLRXdMSzA4TUhTdUZtRWhIY0M3YzFDR2ptQklieTVpb1VOUnh4T3BvU2ZiTnRXZ0hUN3hIYW0tc2lScGluSGlfOHdUSzdndU9xVUNGU0RSRjc3UUd5LUpIVG1xeklwTkl4UXN5ZXpIendSXzFSeVBjVVlfeEc5QQ?oc=5",
-  "id": "f17"
- },
- {
-  "date": "2026-12-17",
-  "tags": "Industry",
-  "kind": "Costs",
-  "headline": "Canada's Transat warns jet fuel costs threaten survival, shares drop 13%",
-  "summary": "",
-  "source": "Reuters",
-  "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNR1M0cXRYUzhCM0lRenB2NGc4UEFqejNXWmhnalBfb0ZoNVU1ZHp1ZzBMVVZnYU0tN3dzUDloSVBoQUIxUm53bTRUcFNTN0w4QWw1dm9RSllGYmFZeWN3NFJONWVhbGZ3WER4cnZ3VzQ0bWZITmdtUFliVk5lTW53bFR0VF81UlRQNEJzQU1jbDI4ZTEwVkl3RFZ6amZjSXA4TnpzcTMzLXRNM3lfbzBobTN4S0ZIbEpRRjNqYXBUeDc4LWQz?oc=5",
   "id": "f18"
  },
  {
@@ -364,12 +364,22 @@
  {
   "date": "2026-12-15",
   "tags": "Industry",
+  "kind": "Costs",
+  "headline": "Airlines strained by Iran-war fuel price shock",
+  "summary": "",
+  "source": "Reuters",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObzJsemFKOU5HaUN6aExJWW1EU0xMaldQRWNDR25Md2RzS2ZXeFVXWkxhbm5mQnZRX3FfS3V4MHdwVVl1MFk4eG1zZHRqLVJZQ09ibmlMYzlCSUFFNkRYOERjeG0tSDZDVl94N0dpWnQ4UWVXR0EyTlc3VUxTRzJXVjVtMHR5NFhtanBYekYzYnItOWFETVA4bnNzanVwQXJR?oc=5",
+  "id": "f37"
+ },
+ {
+  "date": "2026-12-15",
+  "tags": "Industry",
   "kind": "Earnings",
   "headline": "Fuel Swings Turn US Airline Earnings Forecasts Into Moving Targets",
   "summary": "",
   "source": "EnergyNow.com",
   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLWFlTXNhQ1RZdXVnb1RWeEE5SmtIdnM2TkxhZk9ULWl1U01XblJ5RV9rcHVtZTFySDNKa19fWkZ6ZG5SNjNoMkdtZG1pMmliN1FCb0NNSEF3VjRDMnBLS1dqVEJ6d1dkdFQ2Ql94R254aEVsT1FMQUNnRFlVOTB5UDFyVFo0SFpmXzBqQUdrbkRIOUxtb2tmOUVNV2U3dw?oc=5",
-  "id": "f37"
+  "id": "f38"
  },
  {
   "date": "2026-12-15",
@@ -379,7 +389,7 @@
   "summary": "",
   "source": "Simply Wall St",
   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPS3RpV1NwcXhSdTR3SmlGSnNpZWdfbnVXdlFVcm9ZRWo4OUpPNzlTNHVmUjBVU2JPdFk3RTctYWM1eEZkb3NFYUt0NmdvOUtnVS1WaUlTOXlEaFd2YnZOakNzQXhwY1NQSGhDWUZDdm1BQlBmTUlDaWk0M0dGbFdLanJxcmFhSjV1alNnajVOZzBUQQ?oc=5",
-  "id": "f38"
+  "id": "f39"
  },
  {
   "date": "2026-12-15",
@@ -389,7 +399,7 @@
   "summary": "",
   "source": "WSJ",
   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWTlpUEFRLWF0Wi1vRURMUVFXdVZ1enhnMmJ3ZzBBQzFpTDV0aU1MWkRKSXB1YWpPYWdheGRVNTdvMzd1cDljV2R2TFB4UGk1dElpaWJWYXk5WXRhZ1dFVjlReTBSaV83YkwybnotNUZnTm80c29FVzlib08xWkNZczk0bG1wVWJ2MGVvS01yaTJzc1ltcG5iOG1sd3BFZmlsZDV6OS1pc1U3dmFGQWpFUnJn?oc=5",
-  "id": "f39"
+  "id": "f40"
  },
  {
   "date": "2026-12-15",
@@ -399,16 +409,6 @@
   "summary": "",
   "source": "The New York Times",
   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYU05SDlUb2dVTm4zcGpUdTVIaUxCN1pzVDFrSnloelREM3JUQWxYVWNUWGFEQzBFSmdFejQwbUxxdDFoaHBXUUJxOXlQeEdLeWVRV0ZzVElyNW82TXpWcXpSd0xjMVpEdHZVODN1bC1RVHk3MmRUeFdnd0lnMXVGeHFxOHZSazZ3TkxIYXJ0QQ?oc=5",
-  "id": "f40"
- },
- {
-  "date": "2026-12-15",
-  "tags": "Industry",
-  "kind": "Headline",
-  "headline": "At Least 3 Are Injured in Plane Collision on J.F.K. Taxiway",
-  "summary": "",
-  "source": "The New York Times",
-  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNakhTTTA1UDRTYkpGUWgwR3hLUXNEVk5OdUlhMzZjZmpqYUdSU09RXzI5cFRDcllnMGwyUWtKcFRlUzA1VW96bUtRZXlza2NuMWNySWQ1bnM5bnA0cG9rSk9WMzJ1WXdUOWJCNHFBUDIyUmRVeGRVeWtNcFdXbzZqTFZfVQ?oc=5",
   "id": "f41"
  },
  {
@@ -422,6 +422,16 @@
   "id": "f42"
  },
  {
+  "date": "2026-12-15",
+  "tags": "Industry",
+  "kind": "Headline",
+  "headline": "At Least 3 Are Injured in Plane Collision on J.F.K. Taxiway",
+  "summary": "",
+  "source": "The New York Times",
+  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNakhTTTA1UDRTYkpGUWgwR3hLUXNEVk5OdUlhMzZjZmpqYUdSU09RXzI5cFRDcllnMGwyUWtKcFRlUzA1VW96bUtRZXlza2NuMWNySWQ1bnM5bnA0cG9rSk9WMzJ1WXdUOWJCNHFBUDIyUmRVeGRVeWtNcFdXbzZqTFZfVQ?oc=5",
+  "id": "f43"
+ },
+ {
   "date": "2026-12-14",
   "tags": "ALK",
   "kind": "Headline",
@@ -429,7 +439,7 @@
   "summary": "",
   "source": "Maui Now",
   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbGw0dk40MFZKaUlleHZYWGFoRGJRbHlPTExTOEs5RjNiTWlfcW5fd3RXYlA1anhGY3lMb2lvVXgzZnNFSVRQUGlZZkt1c1JQTmI4eHRaWGFUUGpjY1kyejBFcjFVblRzaEJvbVBhbWdXemh2aWR1U3lMb2tsVkVJbTdRenhWSm1sZEdXLVd0ckZXakl3eXBsUW1sOUVKck9BbFlVUGczWTFDbEV2dENJczV6N2xKak11VFF3SQ?oc=5",
-  "id": "f43"
+  "id": "f44"
  },
  {
   "date": "2026-12-14",
@@ -439,7 +449,7 @@
   "summary": "",
   "source": "airlive",
   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSzhfQzIxbW94MXl5TFRsbnlzVzR0TDM0M1IySWJaMHdUNEtYVElrTXpfR01NTmt2RWVnbTV0cEx1a29zemxkZVFOLXJkNWFjYTFZdDlPbkowb0NEa0ZpTkVmRmZFR2JYWlZ0bktQZkdCaGdFb3drQVBNSG1OdjZDUXRrbzY4TTR3SnFLTHZ3TEh6REhBZUwzc2xESHY5Y1doWVgzc0paelhrczhDY1p5bVR3aWdhTXRsZ0dvVzZicWhoSjB6djNGOHZnN2pXc0dHQndNNm0wT0VtZw?oc=5",
-  "id": "f44"
+  "id": "f45"
  },
  {
   "date": "2026-12-14",
@@ -449,7 +459,17 @@
   "summary": "",
   "source": "Blue Sky News",
   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVnp3NS05Wng1bG5Od2tSXzg2Umh6OEpzd2pfcy01cGdBcjdYLW5iVThBT0xJbUNIaTloZ0ptQUVIUVhQeld2TlFVZFlqYmpxNXNUU2NRMnRCQlNKR0lrUzB5TVhTMG1BT2tTQ2hwYW14dGE4ZGIyeXpKT0NRNjRQOTNKaTB4ZzU4MHBvblNYVUhOWGxnY05WdlN6cnZYZw?oc=5",
-  "id": "f45"
+  "id": "f46"
+ },
+ {
+  "date": "2026-12-14",
+  "tags": "Industry",
+  "kind": "Costs",
+  "headline": "Why are flights so expensive? Airfares +29.7% in a year (BLS, November 2026), jet fuel +45.9%",
+  "summary": "",
+  "source": "globaloilshock.com",
+  "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNX0J2TFZjX04wUlRhT3BSZDg0djFrUlIxM3hxaWlzaWtHaTV5X0lId3JmMWFTMnZaSm1VSDVIbzFLXy1uV3h3ZHZPbVFnVGhPUldGSVVhTlJqdGlQNEE5RUh6QTlfQmJCMm54VE9SS1FfcVpvT05PMFB4VU1ja1BnUHkyTk0ybzJxR05n?oc=5",
+  "id": "f47"
  },
  {
   "date": "2026-12-14",
@@ -457,9 +477,9 @@
   "kind": "Costs",
   "headline": "Gas prices are falling. Why is airfare still so expensive?",
   "summary": "",
-  "source": "Carroll County News",
-  "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMUdmTWRndER0Z2NJQTRtVTJfZnFrWTFPTFBOYlFJaUtqNU04ckJscHRfdFJ1aWw3bTlhdllQU2xCZ3VPWGN1TnR0LURXM1MwVmk2SXl1Mm1EVGVEdDJxWi1ISnRVdlhkNE9ObUc1ekF3MktCZ0F4cVNVYUtuNlhPcTlkR0FvTFp4X0lFY1paQ0FzY2lkbk9Fd1RxMVo1ZVJuaUNQWjkzTTRBNlFrV1lOM2taNi1vX3N6?oc=5",
-  "id": "f46"
+  "source": "Central Oregon Daily",
+  "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQUVlzYjAwZkRLTkM2Z0FaT3BkS2xWSkNDbGttTzBCZHFhY19Nd3pFVkZnc2dlRlNRRVEtZUpkSktaUkoyVlR0RXBDSzBvRllDRFo2M1RCbUdqYmZOMmdPX0pvajVVV2hzNGZLMTR0end5YkpxLXZvR09ERDhpeWdmdmhOZ2ctZzJ1bE80T3FZMVJ4Ql9YeUhRd0lfUExCVnRiYlF2LU5TdS1nUUNrYUZuZVlVaHROTWtIcE4yN1EtcWY1NEdfSEFZc3JyY2xnV2ZnZTJQcEtxYW5MZDd1WHFUWEN6UWxDMDZM?oc=5",
+  "id": "f48"
  },
  {
   "date": "2026-12-14",
@@ -469,26 +489,6 @@
   "summary": "",
   "source": "WSJ",
   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSFVhazJ1WnlOTXhXblZVdmFrVWJVN3NkV1Qtd3VvTEFwTFdpSE1udjBMZ1BfMjdLdTJrbDd0MTlwX19LV2YwdlZaYm1YRlBPQTR0dm5ZZWRMU2VWekJJdmxFZC0wVG9NNzBacGJTdGdMTFBHcmowdGtYVGVRUUZBWDdweEMtdEJzMU01el9mTkg2dWs0TTdMVVIxbmhBVjRKQ29ac2FqTVpvUUFmSFpod20zWQ?oc=5",
-  "id": "f47"
- },
- {
-  "date": "2026-12-14",
-  "tags": "Industry",
-  "kind": "Headline",
-  "headline": "Meta, Microsoft Suffer Outages Across Services",
-  "summary": "",
-  "source": "WSJ",
-  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVmtNd2ZLR0lIODNudnlabmZWSmo5akkxaklfa1pEbU9zaDd4TUhwUVRiN2lGZ0NMOGtrS1loeFB5b3c1azgyeE5HdW9iYXNVekU5TldPaGU3ZVRDQUVGMjgyZmczMTZkS0xaUU1fV1NmNHRFN0JQTDZqV3AyeWFfQnduaDJyNkZDM2VKV1NNa2V3b2xZejgyRThJU0s2aHBDNG05M2pVRlUzWGNO?oc=5",
-  "id": "f48"
- },
- {
-  "date": "2026-12-14",
-  "tags": "Industry",
-  "kind": "Headline",
-  "headline": "Microsoft Outage Affects Cloud Services, a Month After Major Disruption",
-  "summary": "",
-  "source": "The New York Times",
-  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ3RFVmU4MUNVQTgxaHBPb2gwajZqZldxaDRfenp1bUFsZnJ5Rjk2dnNGdzNWSFVGdDNYX0NvSnUyZkJQNHNGcEZUdHdXWm1nZ1RtTWRsNmFLRC1TTEpSLWtPY0YwOUdxY2s5ckNTWGdtV1JRZTFoTkJMOGsteDhIYktlemJLaUh4T1ZjaWw0TVFSZkEybEkwTw?oc=5",
   "id": "f49"
  },
  {
@@ -534,12 +534,22 @@
  {
   "date": "2026-12-12",
   "tags": "Industry",
+  "kind": "Labor",
+  "headline": "Seattle Flight Attendants are ready for CHAOS",
+  "summary": "",
+  "source": "Fight Back! News",
+  "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWDFQVTNfQ2Q5UnZyRGh3SGUxS2I1Tk1UNFVrS2NWSEoza0ZyZWNaRHdJQlZhdTMzYmdwWEZvN2E4cHRSNUpPM2p0ZEtZQ1pjVjM5bFMtLXlrT0oxWTZRdEhhQmFoQVJqeHJFTjEzM3hSU2JEUXpEcURMcTR2cExVaWxxcUFibGs?oc=5",
+  "id": "f54"
+ },
+ {
+  "date": "2026-12-12",
+  "tags": "Industry",
   "kind": "Earnings",
   "headline": "2 Airline Stocks Are Taking Off As Oil Keeps Falling",
   "summary": "",
   "source": "24/7 Wall St.",
   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOG9admt0U2F5dG1MTGJ1TExWN29GUjJvYUw0cVprOTh3SE50UkpKakx4SlEwRnQtazV6T1lNWEpyRUQxUmticW1KVnlrUjNmSDhrcGhTYkRjdFc2MGVDWmJqNWpjQTlWSmRMQnJ2RWNjbHlGcy03ZC16QzJxZzFDa1ZUdWxBTDdEa2k3Mk9rTlptYTh4Q0ZUbnJmekM?oc=5",
-  "id": "f54"
+  "id": "f55"
  },
  {
   "date": "2026-12-11",
@@ -549,7 +559,17 @@
   "summary": "",
   "source": "American Airlines",
   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNQk85MGsySDIxSDVoMmZUZTV4ZDBmZzRNZmY3b2RSTDd5VHd4Wl9CSUFkeXdldy1LN2x3bVdpTUYxd1pZb1dHRmpINVBqSWF5OUdyb2lWZFFCYXM2UGRiWElMX21RaWxXaGFRaTZBRlREYmpBcUsxbUVCX0ItN0dtVlY3bmhCN0tHM1RtSE1yTE5keDBaUUFFSF8wb2xiU3BXc0k4WTZPVHQwQmhCbm9Qd2pvMEx2Sk9aTGs0dlF5TFhvNEczVXMzUno2YVo0eDBaQ0twRUIxMWhQTVZUOFdEa1RMTQ?oc=5",
-  "id": "f55"
+  "id": "f56"
+ },
+ {
+  "date": "2026-12-11",
+  "tags": "AAL",
+  "kind": "Headline",
+  "headline": "American Airlines Offers One-Off $48 Perk To Sit Through Dystopian Credit Card Test",
+  "summary": "",
+  "source": "TheTravel",
+  "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLWFkRHQzWm1aWEFxaUxGQ3JyaENJaWdhRF9SZXZzRVRBSXU5a2tZYmVqN2Qza2drVVpwYnJHNkZTMTQ5UExZSUdzM0hqMWlCYkFhWF9jTVpEelJHUzZMMkhLZFZiX0p6VURVUHg3RmJGblRya3JDYWtwU2R2NG11dEFnSTNMcldkbFd0U05tZVlYYnUwMUhPUjFudVFvQV9fRzNneTFJaGg0MU5tRVE?oc=5",
+  "id": "f57"
  },
  {
   "date": "2026-12-11",
@@ -559,7 +579,7 @@
   "summary": "",
   "source": "NBC 5 Dallas-Fort Worth",
   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOejQxeVRpTld0Ni1QNHlRRzhWNEloWGRhYmNpY2xoQlJiLXBaVndSNFlUWWw4ZnVTNklyR0Zqb2lOaEFvRE1MTDhjaTlHbUgzMGlncEF4TWlaQndTQ1Nqb2NzOTFXVkRmX0hJemExVnctWXlxMmxxRGpnN3p3WU9JVGdwdm9ybjZaSnloVlAwZXpFQ1VqVVhBTTRMTFB3alBRUktWeEE1T05uNF80M1NiOWtTZnhwNFJld1d2QnVkcEFiMWNaZ3RPLVZ0dU1JVDBa0gHYAUFVX3lxTE9OUG9wOGYzdW45bFI2OE84bGV4NFM2ZUE3dFU5R2Q4WlNNOVA2RGYtNXNPVVFlbDNzWUlNYkFqQURHazljaGVhLTZFQ2l6U05uU184NnpReS1IdjRET3Ric0E5YlZMZVZvcHVIX19kcVV6VWZpa0NBVHVhb0d4b2luZGRSTUE1eDNoTUR0Z1dkNnMxeEMyUW90c0pqYWI1T204alFERUNwSE1QY0UzYXFkTmlQRy1JYmtvS3hlR202QlRTV0pwazdYWjVoR0dyeGsxTGJzS0ktRA?oc=5",
-  "id": "f56"
+  "id": "f58"
  },
  {
   "date": "2026-12-11",
@@ -569,7 +589,7 @@
   "summary": "",
   "source": "The Points Guy",
   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1tNDZsM3FOa005MDBfQkxwdE5memJTN3JaVnJEc1g1d1JlaXVzQ3Mwd3dtaFZjZmdnbnNfUVo2M2xQS211Qzg4eVBFZnNkeUFacEdFaE5fR3JkRENjWmtvMUF3bw?oc=5",
-  "id": "f57"
+  "id": "f59"
  },
  {
   "date": "2026-12-11",
@@ -579,7 +599,7 @@
   "summary": "",
   "source": "The Motley Fool",
   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVkxoYUlNUVUyY0xSN2Fsak1DX2RpbmRZYm85dDlVeVVKekpTMHg1RVpxMWdfTXlUOERLNXlGb0Z1SlktY3NVdWhJWGNNdENWTXhXby1UcXFVV3BTdWJBam5BRmNNWTFyaXUtc0cxOFNQTXRPQUdSU0dodE5sT1pudjhFakwyQ2Vl?oc=5",
-  "id": "f58"
+  "id": "f60"
  },
  {
   "date": "2026-12-11",
@@ -589,7 +609,7 @@
   "summary": "",
   "source": "Seeking Alpha",
   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNY0Ztbkl6T3ZzSUFzVEdqZ2lGRVFLVGlDRmhlMGk5SDIyaXZUbXRrSUpNWXViQ1BDTGRpN3dua0FTa1V6b216QUZhZGhHTEsyNzdVU01KRUFPeUhzWTFEN2Y1U1F1QU5FSmN3UFRhMm9VNUJXeHZCSDNBSlpURHJYLXJvc2lab0M5UEZNMWFkZFBneEVyWmI1UWsySQ?oc=5",
-  "id": "f59"
+  "id": "f61"
  },
  {
   "date": "2026-12-11",
@@ -599,7 +619,17 @@
   "summary": "",
   "source": "AlphaStreet",
   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5QUFZBaUNESUE4YzB1ekNqOUF4YmNHV0FxZElMWm5DX2VtbnFHa0dOU2QzU2otU1JNMUNPZmZwRFBDODFWbWNZMXdLMTYxbEVVdExlNnJhYkJZWTUwSUgwVmp0cXRXTmwtdUc3dENWalB3eVBUb3BFaDBB0gF6QVVfeXFMTlBQVkFpQ0RJQThjMHV6Q2o5QXhiY0dXQXFkSUxabkNfZW1ucUdrR05TZDNTai1TUk0xQ09mZnBEUEM4MVZtY1kxd0sxNjFsRVV0TGU2cmFiQllZNTBJSDBWanRxdFdObC11Rzd0Q1ZqUHd5UFRvcEVoMEE?oc=5",
-  "id": "f60"
+  "id": "f62"
+ },
+ {
+  "date": "2026-12-11",
+  "tags": "Industry",
+  "kind": "Labor",
+  "headline": "Porter pilots union head hopeful strike can be averted as holiday travel season dawns",
+  "summary": "",
+  "source": "Yahoo! Finance Canada",
+  "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbkJuQUg3dHFSY1Zvb2NfbV9yNURsUTNhWUh0NnRVOUtoazFfT1BheTZrQnUwalowdURQVUluTktoN2lBSFFsZnlCYW9yWldfVnhDdktBdVJpWlNZV2labUVhMmNhWnpnWl92Q2JEZVNmbkpzbFpGaExKbDYyMEwxSUR2a1JYYmNR?oc=5",
+  "id": "f63"
  },
  {
   "date": "2026-12-11",
@@ -609,17 +639,7 @@
   "summary": "",
   "source": "The Business Journals",
   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNd2lvOTdhakh0LWYyNHJGdTExQUhaZWRpdU5KeEpCcW1iQy1ackI5TVF1ZlI0aUdVbVRzbmJLSk9iSm1IYW9CeUw3TGZNMjcwSWsweUxQb2ZPaGJ5RXJfSXo0NTlkUkFpXzVRVTIzQ2xHaG1YaUJ1eHZfQTUxNm9HRUQyTF9jeW02b0NYVnJLNXczbXRpQzBocEJNVWYwT2hkY1BqNWYwa3ZtZw?oc=5",
-  "id": "f61"
- },
- {
-  "date": "2026-12-11",
-  "tags": "Industry",
-  "kind": "Labor",
-  "headline": "Flight attendants protest at regional carriers across US",
-  "summary": "",
-  "source": "The Militant",
-  "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNM2xjXy1iNG00c282clI4M2h1Ml9Bak5wZUpnbFdXZHJPU2I1VXBMOU12NENjZkd4WDBiMjE4anVMdmRMNlZjanI4ekd2NVpRaUhKc0ZZdVctTDM5UE9TVnNqeUFLckM2UUhQU09jUGM0ZHlya0x3a3l6YVBWWDk2MWhGMjFxcEpFOTlGdUw4aUFpNnU1RlFB?oc=5",
-  "id": "f62"
+  "id": "f64"
  },
  {
   "date": "2026-12-11",
@@ -629,17 +649,7 @@
   "summary": "",
   "source": "Yahoo Finance",
   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaWRaWVI2M1dEN0dqaFJFdXJFX1p4RDN5cFlTaUZ6bElYcFlkbmJ4LUZiMWVWcnV0UlY5Zmg4T05Kb0VHOWhPQmdsV3U0QzBRVXFuaHFTUXJuRThIcWhJdDBHM2RVWjJZN21pNzRZNHpIdlI0VHh5clEtSE8zM1Q4VDlpRnNSdUd2VllodDNNY3ZsMVRyclZCekZfbUdXTmFqWkJxWEZ2V2ZmUjVocHU1c2FaaURMSE90Qnl4N2s4ZmhjU25zR2ZlN0NWeWc?oc=5",
-  "id": "f63"
- },
- {
-  "date": "2026-12-11",
-  "tags": "Industry",
-  "kind": "Costs",
-  "headline": "November airfares were up nearly 30%",
-  "summary": "",
-  "source": "Travel Weekly",
-  "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOXy1mZi0tS1NzcURZT0NiREI5RVhhMUxLaHhXUXZPZkhhZ05LNVB3TVpiTXlDWE1hMzNTd0dFVEJHd042NlIyekFFblFtZzBZbW90b0NLSmNGU19fcmk2bkJDNk9JU0xXTzBLeGxHQThRREI4c2FGOHhGeHF1NkdnV3R0eXlXbzZzNzctdTdRTjlwbGRCZmd6Y21iWVg?oc=5",
-  "id": "f64"
+  "id": "f65"
  },
  {
   "date": "2026-12-10",
@@ -650,7 +660,7 @@
   "source": "Alaska Air Group News Hub",
   "url": "https://news.alaskaair.com/company/alaska-airlines-appoints-tenured-executives-to-senior-leadership-roles/",
   "company": true,
-  "id": "f65"
+  "id": "f66"
  },
  {
   "date": "2026-12-10",
@@ -660,7 +670,7 @@
   "summary": "",
   "source": "Simple Flying",
   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9CZmFwMTRnTVBUeGp5OVpIdU5nUGtLX3hMUF9JSjJwTEpZY0d6QURROGs4bGpnWmlHdXhBNlY4RkpMbWEySWIzc0MtY0I0djJFeFNoUktfeHBXUHlocklUT1BIQTlyOXRLS2pSOF9hdWhqZ0hvYjBWRV9ON3c?oc=5",
-  "id": "f66"
+  "id": "f67"
  },
  {
   "date": "2026-12-10",
@@ -670,7 +680,7 @@
   "summary": "",
   "source": "Cleveland.com",
   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNTVh0NlhwX2t1M0ZHLVhNSExiR3R4Ujg4STMwYzZuc19wU2JjaExBWTd4eS1XQk9oaUtDOS03d1Uyc1A0Y0hDRDFpSmw3X3Zzd29kU1lpZUJtMndLQWcweG13X2pqV2JFYktvNUFkVWpjU2ppRlhnY2xVTHJvMUMwRWtyUHBkanRocGhPVmFSR1VfTDNhMHNsQWhaVE96RkZzTzFoVlBWM2JhcmdiWVFocjh2VlVjckd5Qzc1V1dncGwySnZxZG9BN3VGUnFwOWplSEJqVtIB6AFBVV95cUxOcmVIQzFYMGtrT0NtZzBvbi1EOFI3TUVvaWJacTVHZzJ6dzlvVkhuUEVmZlNoYm5YOHpWNXJKYVlhakZzbUZ6RzRrdVZmZWZnZ2R2NTFjVS16clh0eS1iN2NHbXJ2TWNtNXVaUlR2emdrcGUzOGVWZkNSM19ndHZXUmJxbWNvLUN6bGx4MzM4aUFNbTRUblptVFMtMlowdlJ0bmg0cE1TeU5lczdtRHN0QmJYVnpVVEhyNmJfaF9iQVZMU2NsUWthTkdmX3JMOF9lWXZqUXp6VTZ4Qk1LS0gtR3RBY19uY05K?oc=5",
-  "id": "f67"
+  "id": "f68"
  },
  {
   "date": "2026-12-10",
@@ -680,7 +690,7 @@
   "summary": "",
   "source": "Live and Let's Fly",
   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9lb1RFRFVzNy1BOWQwZ2kySEpSc21qWk12RU8wYmY1aTQxaWoxWjdtSkFwbWZIQVZCb1RPSmdfdldLZ0ctUTlWQmp6bkRUcDRQa0dQLU5IWnVhWmJEamhqcjBNT0hYb3VXVF8wYm9UR3hVSVU?oc=5",
-  "id": "f68"
+  "id": "f69"
  },
  {
   "date": "2026-12-10",
@@ -690,16 +700,6 @@
   "summary": "",
   "source": "Frontier Airlines",
   "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxPY1Y3WVNDQllsSXcyaFZUTzVncEU5Z2d2U0hfUWV3am1VQUhuRE1mR0hIMXgtQkN0VGluLS01amFKbjN6bTFYdTVWZkRjQVFnajdZMFlIRDhuaWVXTkVuMFcxSUo0YXpXNkNlQWVlM2tSWW1rZld0T3pxSmZuSDYtbHVyWWhNWEo4Q3gzMUFWZ3pQaE9XdWhtb01EWFdmMGxSQnBUampSYy1Ma3ZRNzVTYXdSRzRELWZYRUlUam14T2VUS2J4N1lUMGJnWWRtOFlqV0ZvdmVKVHFPeG1SY2d5X2ZUNkFSMEhURFhFRlpOV21XVTVtcmZSSW9Jb2steWJfQWh2SWhmdEtPRW80aEdnZmdYb0RGcVNyRERsbmhESndmMVlYZXhRYXFsek5uU09LelE?oc=5",
-  "id": "f69"
- },
- {
-  "date": "2026-12-10",
-  "tags": "ULCC",
-  "kind": "Headline",
-  "headline": "Frontier Airlines Begins First-Ever South American Flights, Adding 3 Routes to Colombia",
-  "summary": "",
-  "source": "Upgraded Points",
-  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOT0R0eHJ0LXRVQUxBdFg2andLaU04TlNsSWNLOVNSc1RlanRwaEM0ZmYzY29EcEtqSHdsZGUzVDk3TmNkNXlISWx3SkF4SGdDYWl5Rkh6SzNFdzZxWm1fd1VVd0lnVWFhQ3dFV1dRTGVxYVg3ZmZldHdlQTBnSmdFdkZfVQ?oc=5",
   "id": "f70"
  },
  {
@@ -763,6 +763,16 @@
   "id": "f76"
  },
  {
+  "date": "2026-12-10",
+  "tags": "Industry",
+  "kind": "Labor",
+  "headline": "JSX in-flight crew members vote to join IAM union",
+  "summary": "",
+  "source": "Preston Hollow Advocate",
+  "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOT2lPRTRqOEl0c2prZEJscTR1QXNBaHNDRVFicUhrVFBhTDltREcxWm5QSlh6b0NpV2pycDF6TkpQbkdXbTBFb1lVeFMtVHhCNE5CMFNJeFZLaTZUeXRhSGMweFMxejVQNWZZMEgyZnRYNjJhUWY5QWR3OHktc0hoQy1qSnFrOVNoZ1JZOHVWZ2ZLNUtjYjNvYkF0b211VVI0?oc=5",
+  "id": "f77"
+ },
+ {
   "date": "2026-12-09",
   "tags": "DAL",
   "kind": "Headline",
@@ -770,7 +780,7 @@
   "summary": "",
   "source": "11Alive.com",
   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTHdHNXh1bUVqQ05NX3pTaklZd0NFZ0lnRWF1UWxfbzV0aE4tMkhxdmJndU5fQ0s4UmpjcHdQVHpPWGVMVkR1UWY2VTQ0QnNPX3NhdEdpMlZRZUVGaHRKUGxXUVdvM2VBZnNxSEw5RXlNQUxsOTV4a0pUa2RSUFJJU3ZqNy1yTmpmN2YzYmNUMGM4cGxOQ3ZuWTA5X0xTaGI2aDVTLVd5TWE3UzZtUHIxVzZtSlpkcjBpY2QzT0JKNmJ4VmNNR3c2NnhIaHM4YnFnYjFlNw?oc=5",
-  "id": "f77"
+  "id": "f78"
  },
  {
   "date": "2026-12-09",
@@ -780,7 +790,7 @@
   "summary": "",
   "source": "ABC7 New York",
   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVW9UR1BySlZNVUVka2UyODR4bEpMVkp4UzZ6X0tGLVJLdVl6VUVSQ04xQjJUUmJQVEkzODE5eS0zVmJTcV82czZqWldLSXBvcnU4elpvaDc3NGswVWlSTkJ3Y0NJVmVITkktZnpkUExfT1FuNmxzZzA3RllFV2IxSmMwR2ptTEEzeTJudl85RlMwLURzaWtBNFU5ZFExU1lPQW1MaEJxWnRsdkUzVEJSbEJ3Q1hOQQ?oc=5",
-  "id": "f78"
+  "id": "f79"
  },
  {
   "date": "2026-12-09",
@@ -790,7 +800,7 @@
   "summary": "",
   "source": "CNBC",
   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE00Y2pVeXlLbUszdkVscmdzUXMzSktGWmtQeFdQN2phZ0I3RHZBRHFaVlRDc19SY092NF9FV0RnNzVaaktKR2REUXdBajZVdG53WGtfNWlvYlRLa2E0amZLT0NqZHV5N2I3UUdCSGgxNXVrS2ZEVHRMMdIBfkFVX3lxTFAxaXd1RTI4RVlWTko4THdoNEJWNm1qZG9ZZE1qQ3lMX0M5cDdfZ1hxUmtXd05UdG96WGw0eDNWM0hrNE5SSGhzUVVOVGNlTE1LN1dubXJoM0I5N3ZNSjNMNjIxZ1YtWl9WbXlZZGR1cDJ6WnBvU3haQkdVcTR6dw?oc=5",
-  "id": "f79"
+  "id": "f80"
  },
  {
   "date": "2026-12-09",
@@ -800,7 +810,7 @@
   "summary": "",
   "source": "WSJ",
   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4wVmg0QnA3QzdubXFMa0V1enRyN00za1loWnE0WHZUMThEa3RqRWYyaVc5ckpIQnY1Tjh6UHdPUWxqZzdWLVZLTWxzdURsZUdWdUZGakpnclgtWVBjeHYtVU5YZlFiem9SSy1yanRUQlRtdHlaMUluWA?oc=5",
-  "id": "f80"
+  "id": "f81"
  },
  {
   "date": "2026-12-09",
@@ -810,7 +820,7 @@
   "summary": "",
   "source": "AviTrader Aviation News",
   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUWFINW1QblFMbXZxZTBXSVVDQTc4TEhWZ3JHWXN6MmdxeWtlTzlYdktSdGk4bUlVTk9jTzJMWWlISVZLSFB3cEQwalBNN1ktb28xMDkwWUhlaEpmQi1jMzlHbVU1aXlCVVVLZjdrN2hHNmt5TUNlRVFib0Z0TTVMNEpmMnhET1ltYlRJdkdGTGVtUQ?oc=5",
-  "id": "f81"
+  "id": "f82"
  },
  {
   "date": "2026-12-09",
@@ -820,7 +830,7 @@
   "summary": "",
   "source": "Avi-Go",
   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5yRVItZnl5Qi0tekFtc21EZ0xDWjFBSG5LdVhuejc0N2pvelF4THY0V3BlREFBX2FuSmlqM0RYRm5rQkI5eFR4WGlMb2JwdmQzX0Z6djBWM3liYWpwdDUyLXF3YmRZRzJEeFdWOVFGZFplOGs?oc=5",
-  "id": "f82"
+  "id": "f83"
  },
  {
   "date": "2026-12-08",
@@ -830,7 +840,7 @@
   "summary": "",
   "source": "Simple Flying",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMOFFGaUwyVXo5SHl2RjBFaEhSbDBGZ21jQjZ4REFPNlVwbjdYSlFKZUx4WlZtYmdyejZqYXZlMHBZWk05a1poZFMySk9jUE52Q2pWMk1XbjU5ZTRQRHRuODFjYTV1M3ZUNkFoYjNWdW5qQ1JHZUE?oc=5",
-  "id": "f83"
+  "id": "f84"
  },
  {
   "date": "2026-12-08",
@@ -840,7 +850,7 @@
   "summary": "",
   "source": "Alaska Airlines",
   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOblFuLWw1SklaWEVwWUFnQkJNMmJHN1ZBV1oyblBxOWY1NklLWHl2R1pzRmwyUE1iOHUtVTFremlfTGJBRzFDb0ZRXy1wcVFwaENNY0dKWHJGNFpBLTk1cnJya092TE9UN0VwM3FfV0dxN2ZhWVp1aHQ5N1FMYkJzT1NrcHdFNU8yd1BRRQ?oc=5",
-  "id": "f84"
+  "id": "f85"
  },
  {
   "date": "2026-12-08",
@@ -850,7 +860,7 @@
   "summary": "",
   "source": "FOX Weather",
   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWV9ENkVCVkdvazJkaTFTZlE4bTVVSDR0TEh1SEQ5ek9qN1V6MGpjenRuTXp2ODZUM2p5aGJad0VZbEhyMzZEeWZDOUtoZjJXZkl2d2h5VzE3T04xVFJhbzZsZUc4c1pNTTRjSHR6S1RIbVlialJqenNEYl9ybF92MDVkWG5NQ2hkR3hTSVpnelZZQXZMV3Q2aUlURjJKUWvSAaQBQVVfeXFMTzEwZXVSSlVxZ2JEWXhMZ3g3TVNyM1dvQV9PT1Q1VGhVQ0dPR24xMlJYNDBBdVA2Nk9CdDdjVXVPd0FTbU1ETEVJUWJDM1M4Y1daZVo2X2JWb0FIZTBUZmtXLVpEb3Y0a3pqLVgwczB0SEpHRVozRlhiendLbG5GOF9kUVBOanZnOEJ5MTRjQ29JU0xhMXZCQVk5TmhjUV9LeU16XzA?oc=5",
-  "id": "f85"
+  "id": "f86"
  },
  {
   "date": "2026-12-08",
@@ -860,7 +870,7 @@
   "summary": "",
   "source": "Simple Flying",
   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOXkyU1RhUEU0LWV6azdaWmVqTFRVV2E0alJBTENuZmNIcy1BMWpqcnBLSjdwVXdtcDRuSWtvSGNZZ0NWaXhJSG9jZmtPNk9PTTNlX2JYRkdxbFdkLTNnRnhUbnVIVFZFQU11WF95bmFac09UMWtaSm9Kd19obFIxdHVnb0dGcTJRdGtCdkZpc1hpUDVjX2I3Q0owcFRrdjA?oc=5",
-  "id": "f86"
+  "id": "f87"
  },
  {
   "date": "2026-12-08",
@@ -870,7 +880,7 @@
   "summary": "",
   "source": "AeroTime",
   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNd3dkTHFGVXRSckk1eExPVTZOSHhDU3RIRWV5RHViSWVNUUpPTlJDbkQwc0l1b2hSa05tVXZiVFJuZENnUXRhaVRZaE5za1EzRGxmckhyc1JpRElucDVBUzdWQVNHb2wtbHBlWXkwSkxWX1h5QkNYT0RuMTdTVXVhQ3FxaWRBNk4zSHVv0gGQAUFVX3lxTFBtYjVOMjg2UGU2alV0SUNwRXQ4TnR3blZXUVJQNE9iVGVUVV9TT2ZsYkd3TnFyclFucm5mVXlza1c4d1Y2c2hkNFZob2xkLW9iMW1PRGZMa3l3ZlVXZUZha3dtU0hzVWJBbWdoYkhCVzJtR2VPNjBuNzBRT3Y1TXlRM0V6VDIzOEM4Z09nWWVyUw?oc=5",
-  "id": "f87"
+  "id": "f88"
  },
  {
   "date": "2026-12-08",
@@ -880,7 +890,7 @@
   "summary": "",
   "source": "Radio Iowa",
   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZzAwLXFuV3ZtUVJUY3B1eURTeWU0YW9hdEM2aFpjbUVqd0ZZamdPMEo5Mk96Yk5ESmxiZTZ2enJRbzVDUGthZHNSclRhdEhETDNxZVRQNmRrcjJSc3hBUUtBcGpHbV9LWkc2MEk3VUgtcnFhalBYdUlaTTlhZHE4YTVWdTVBeEJZcFJubVF1dm5HZGgxRExkZno4WnNPdDhUQm1kS0lvSUE?oc=5",
-  "id": "f88"
+  "id": "f89"
  },
  {
   "date": "2026-12-08",
@@ -890,7 +900,17 @@
   "summary": "",
   "source": "Yahoo Finance",
   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUjBEanZTaVlSdFFlQWRicGhPVUMxMWg4OUhJeENucER1R2s5YnhIYjFMc18xYllYRzdfQW5uVUdYbnBLSXkybXNSOFB5c1FGQkc3ODBQTmFrMHR2YnliaHM1TVhWTm9JNFBRSzFOUlJtTkZpcERpeVdUOFV3UlFlRTFlUzJ3R0dURGljazFqeFV5U3Ra?oc=5",
-  "id": "f89"
+  "id": "f90"
+ },
+ {
+  "date": "2026-12-08",
+  "tags": "Industry",
+  "kind": "Labor",
+  "headline": "Air Canada Layoffs: Severance Pay & Employee Rights",
+  "summary": "",
+  "source": "Samfiru Tumarkin LLP",
+  "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5TZTRsbENjMDBldnFZblRKWjRKVFV0RkJXdzBsOWFneXVhRDZsT2doTlhLbHBUSW1Tb1lCNm0xdnFKWVhiZE1yYWNNLXlDUmxWdzZzc1p0N25rTFAyWlhLa09tUHoteEloVG1SYXo4OGlFeVBCeXpIcGY1WDg?oc=5",
+  "id": "f91"
  },
  {
   "date": "2026-12-08",
@@ -900,7 +920,7 @@
   "summary": "",
   "source": "IATA",
   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTXVVUFdiYlduNkI2Vnc0OVVvNnJGYkF1eFdqVUdJakx2SS1FdmUtYmo4UEpVSjdKUGMyQlUwZWY2Q0kzdEVPdHNfMkxwZXFZMmpiY1dUZURyalRCM2x2RmZIblJpWUwzUW1wbWFUaER2Q2lDbTRVUDYwZXJKQUxFQm9GWUtROGJzbGZVdUJDMWtFdFIwWVZzQ08yRQ?oc=5",
-  "id": "f90"
+  "id": "f92"
  },
  {
   "date": "2026-12-08",
@@ -910,7 +930,7 @@
   "summary": "",
   "source": "Forbes",
   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcklpTHljLVk1aUk0Tm5VUHNoQ1V4dUxVRmFFLUdHcUY5NDdCZlFMejdDVDJqM2U2S2VORHVMRm5VSDJ4emNKbzNwWnRSRlNJN194TEluRUlLQ1A0dlY1M0ZsY0ZpZDItYTRTR196TFA2TnlZMjJaWmlCc0t3QWVTZlViUXpBSUMxQ2ZhOVFoek1qWDhnbXlZTkJaWkphSUF2X2I0blY3M2s?oc=5",
-  "id": "f91"
+  "id": "f93"
  },
  {
   "date": "2026-12-07",
@@ -920,7 +940,7 @@
   "summary": "",
   "source": "Gizmodo",
   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVTVmTEtfeUx6V3F5cUxTSG56dy1uSEN3N0NjMWRQYW1rNW9wend5SE1DSzZEUFcwc2hZemEzVUtnRm5WM3cweXRULVZUMkczOWVGTGUyekdBRy13N3gwYl9ZT3lQQWpBMy14ckFNWFhKNVB6ZjFxQmd4ajdMZm13amJKTmRrbUFIVVk2enJ6b1p5dw?oc=5",
-  "id": "f92"
+  "id": "f94"
  },
  {
   "date": "2026-12-07",
@@ -930,17 +950,7 @@
   "summary": "",
   "source": "WSB-TV",
   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNenRvRnprU2ktLS1YeEVuR3NrcXNsVDFadWFwQkJFOV95amM2NV9JSXZFVy13dy10UzlxQkxZU0ZvOHlieXJEbm1POEwzM25IUWpRbjhJUmtIVUNkNjB1Yk5DeHBHREpRU0lQSjJZYU1ta1MyTGk1R055OUlCSUpGa3A0Y2R6RVpWTzJDNzAwUDB6ODNGSTQ4LWtNY1Z0WVRVX1FITUVIemtkNUVKLTQzbjBibFVHNzB3Rjh0ZnBBR3JoWk9YQ3c4TnhDa1BiWkZ6Z0ktNnpCd1Q1bGtkNU90STVkVTDSAfgBQVVfeXFMTy1ZU2xUMzk2VmpCbi1CdFRRWUYwSjZWSVZNV09JeElteXQxSkhBRmxKUm5fbDhTakFIWGx2bUQ0Nk9kdlAybnpIdWQ1djdadm53Q3Z3NmtGS2NSWmdZOFE2aC01cF9wc05zRExKNWUxWEwwcEJoX1htVU9JSk5QSHkzdDdIVHFKcjhJQnFiMmlfVFE5WER4OGJ3M3B0SXVndjJ2UEFmdktIV29lTW1VQ0Y5ZFF5cUZhaVhJRUFfTWRMWV9pTGVXbklhcnExWTROWWpxUG5XakZSUFFHeWZfWUdUOXZSV0lENGlzVHBtZEV4TXZMQW5ZemQ?oc=5",
-  "id": "f93"
- },
- {
-  "date": "2026-12-07",
-  "tags": "DAL",
-  "kind": "Headline",
-  "headline": "Delta Air Lines announces nonstop flights from Seattle to Singapore launching in 2027",
-  "summary": "",
-  "source": "FOX 13 Seattle",
-  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11OXRJTFJ4RlBITkdLYTl6OV9kU0VzQmxZWkJxYTM5cThQUVFSSF9UOE5GY1pEaXd6YUdsWjdOQkpaTWU0Y1Jubm9GbTJMN1dweVRRNkFFTTcxZUxmbWw1U21SNVdNVTJ6YWpnWlFKdEZ4SWNyLXfSAXtBVV95cUxOSDBPbkJZM090X2VVSkpHU3hBeVY2X3FzX3J6Wkl5RU5ib1ZnRzBKUzA0elpWejJYMjBVVGlvZzA5bkhBcHRIeXUwNi1EOGxIVW1hWVdTWW1xcTlQUGplMDE5eWJkeTI0ZFZRdUdFaFd6UE5pQk1rby0xSWs?oc=5",
-  "id": "f94"
+  "id": "f95"
  },
  {
   "date": "2026-12-07",
@@ -950,7 +960,7 @@
   "summary": "",
   "source": "The Points Guy",
   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE83MkYwVTg3N01RWHZTYUVuenlBTjU3YVc0WGxCVEtETTNMMHRWRW82NWdRXzdOcXlYZV9hbjFDb25RemhhMjV2ZmpBVVJHdlZYTEpCYWEySHl2QndjN3BLM3hnT0FzdlZ0dk1aNmpXY0dXaGt6M0x4ZGZn?oc=5",
-  "id": "f95"
+  "id": "f96"
  },
  {
   "date": "2026-12-07",
@@ -960,7 +970,7 @@
   "summary": "",
   "source": "KVUE",
   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNNGJ2S1h5ZmZBa3BJdWhabGotNTROaGZUcUJRdjhoR0lCOVlOWWxiMlZtbW1MaGpQYkdPd0hFSW9rX01KOTZvclRUQ01POXg1blh1TlZTN1hNTVE3ZXR0empXRkhvVWFwOThHb3RieG95Qmc1Y0ljQVE0WDB5LWMyZjhZV2tsTzc4VXFNRG9KTjgxZTNreW9XM1k5dXhiYTVMQVJIWWI3TUlGNjRpQWwtVTUweFlPNnh4dUhnQkt6YlNBZUpuUmxlOGljSDFwSmVGWTh4dWc2YVRPSjZhYjhZQXB3?oc=5",
-  "id": "f96"
+  "id": "f97"
  },
  {
   "date": "2026-12-07",
@@ -970,7 +980,7 @@
   "summary": "",
   "source": "FlightGlobal",
   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTHJVN184dF9FSXltdjFrSEc3UW5zYTY5TjVjRzVrVGlzem1nZFBIbFFjODcwSVNmUmtFU2NGbzZPTE16N282QWR0NTZmX1ZsT3IzRGFEejZ5cFRLUmNKQmNfM2VZT2RXN0E1MlV1aEI3MFlvaW9YOHFKSDh0VHoybi1NWGJQSDUtcVlia2dCOEwtVC01SzREaFlXNFJpMGM?oc=5",
-  "id": "f97"
+  "id": "f98"
  },
  {
   "date": "2026-12-07",
@@ -980,7 +990,7 @@
   "summary": "",
   "source": "Nasdaq",
   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPY3FxbFE3U3ZmdmoxYmdVVldORTh3Y3BPSUZmSWRlTHJlTWtkS2J2dzRPR2JBaUNvNnUtX2JNT2doYmI1ajRGOVl6RTR2X2RubmNTcE5ZcTkzcDFNdERpb2haZnFQbTZfZlZiRGhJYmlVMEwyNEJqVlp5T2dNSHhkQVV4eFVIemJNU1NBM3czNk5yOTVvTWJVYjNMWmUtbkdOVEVoLUM2RmVkVEtZZnVJNnhqVGRmdw?oc=5",
-  "id": "f98"
+  "id": "f99"
  },
  {
   "date": "2026-12-07",
@@ -990,17 +1000,17 @@
   "summary": "",
   "source": "ALPA",
   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOHR5RVA1NE9EMTZlNWlrajZkdWhUOEN6MEYtZFdVNE0ybU9ZNnBHNG1aVHhjUkhfSkRVU21lUU43WllwRzYtRjRKVWtVRml2eG5WLXdYRlJ4QkwxbGl2azVsTEd4RnVNZ3lWWUtjV1lDVGNIRmJTa181ajhlaDlCeG5tWDh6aXFsM1FWTlMzMU5qSGE5My1NbGl3ZDc0ZnhPdzIyZlV0N0gybEtrazgtM0xMd3dDV3FmSUE?oc=5",
-  "id": "f99"
+  "id": "f100"
  },
  {
   "date": "2026-12-07",
-  "tags": "Industry",
-  "kind": "Labor",
-  "headline": "PAL Airlines and the Air Line Pilots Association Reach Tentative Collective Agreement",
+  "tags": "AAL",
+  "kind": "Earnings",
+  "headline": "Is American Airlines Stock Cheap Enough Yet?",
   "summary": "",
-  "source": "Yahoo! Finance Canada",
-  "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSzJTYkJEMDVzTnIxQk1BSzl5SHA5M0d4RmN4Z0VrLU9wamlMWVYzYUhOeTI1dGQ1RmJoSFk1RmFXQXB4eGplbGlwS2ZDOXNuUjlJVi0wMnhqNFJVaDR2d3o3ZTk0X3RPS0xWNXZOdUJZOE5wRVJubGRSUHpqSFRwbVpaTQ?oc=5",
-  "id": "f100"
+  "source": "Trefis",
+  "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeU9SUkgtaXMzOWZHOHExOU04MmtjTmFPbkFmYnp6eFEzME94UVphbkdIZ3RPZUZQVlZhUFlYczRUdUdfcWE2YlVEeTVZY1BRWkxGRnVNbFpkSG9HNG9zWnY5d2hWTnFUUDZNa0VTNmdkenNUMXlJTjNYM1FFX2ZMODY5UFVVNWxQdHRQWUFWRWI0TU8tbUI0Q2RtcE04MFJ3SVZXWG9R?oc=5",
+  "id": "f101"
  },
  {
   "date": "2026-12-03",
@@ -1011,7 +1021,7 @@
   "source": "Delta News Hub",
   "url": "https://news.delta.com/financial-stress-financial-confidence-delta-employees-share-impact-emergency-savings-program",
   "company": true,
-  "id": "f101"
+  "id": "f102"
  },
  {
   "date": "2026-11-20",
@@ -1022,6 +1032,6 @@
   "source": "American Airlines newsroom",
   "url": "https://news.aa.com/news/news-details/2026/American-celebrates-World-Childrens-Day-with-FAs-and-UNICEF-COMM-OTH-11/default.aspx",
   "company": true,
-  "id": "f102"
+  "id": "f103"
  }
 ]
