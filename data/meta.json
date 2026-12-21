@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-21T00:18:17Z",
+  "at": "2026-12-21T19:48:39Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-21T00:21:20Z",
+ "generated": "2026-12-21T19:50:29Z",
  "news": {
-  "at": "2026-12-21T00:19:05Z",
-  "items": 103,
+  "at": "2026-12-21T19:49:26Z",
+  "items": 104,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -616,12 +616,12 @@
   "reviews_applied": "2026-12-18T18:27:33Z"
  },
  "cpi": {
-  "at": "2026-12-21T00:19:18Z",
+  "at": "2026-12-21T19:49:39Z",
   "cpiw_error": "HTTPError: HTTP Error 403: Forbidden",
   "cpiu_error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "revsplit": {
-  "at": "2026-12-21T00:18:18Z",
+  "at": "2026-12-21T19:48:40Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -658,13 +658,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-21T00:21:20Z",
+  "at": "2026-12-21T19:50:29Z",
   "checked": "2026-12-21",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-17T16:32:48Z",
@@ -678,17 +676,17 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-21T00:19:43+00:00",
+  "at": "2026-12-21T19:50:03+00:00",
   "ok": true,
-  "days": 1082,
-  "latest": "2026-12-17",
-  "read_this_run": 351,
+  "days": 1085,
+  "latest": "2026-12-20",
+  "read_this_run": 354,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-21T00:20:04+00:00",
+  "at": "2026-12-21T19:50:29+00:00",
   "ok": true,
-  "weekly_entries": 89,
+  "weekly_entries": 90,
   "determinations": 42,
   "errors": []
  }

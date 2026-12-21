@@ -1,40 +1,70 @@
 {
  "weekly": [
   {
-   "week": "2026-12-11",
+   "week": "2026-12-18",
    "section": "Election underway",
    "case": "R-7698",
-   "text": "October 8, 2026 CareFlite CWA 61- Air Transport Nurses, Air Transport Paramedics, and Air Clinical Supervisors January 5, 2027",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-7-2026-december-11-2026/",
+   "text": "October 8, 2026 CareFlite CWA 61 – Air Transport Nurses, Air Transport Paramedics, and Air Clinical Supervisors January 5, 2027",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-14-2026-december-18-2026/",
    "ticker": null,
    "carrier": null,
    "rail": false
+  },
+  {
+   "week": "2026-12-18",
+   "section": "Election underway",
+   "case": "R-7694",
+   "text": "September 22, 2026 Union Pacific Railroad ATDA 300 – Train Dispatchers January 12, 2027",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-14-2026-december-18-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-18",
+   "section": "Election underway",
+   "case": "R-7695",
+   "text": "September 29, 2026 Nashville and Eastern Railroad BLET 12 – Train and Engine Service Employees January 20, 2027",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-14-2026-december-18-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-18",
+   "section": "Ratified or closed (mediation)",
+   "case": "A-14086",
+   "text": "Paducah & Louisville Railway BRS Signal Employees Ratified B. Henderson",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-14-2026-december-18-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-18",
+   "section": "Representation application",
+   "case": "CR-7284",
+   "text": "December 17, 2026 New Jersey Transit Southern Light Rail, Inc. ATDA 9 – Train Dispatchers Gross / Shorter",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-14-2026-december-18-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
+  },
+  {
+   "week": "2026-12-18",
+   "section": "Representation case closed",
+   "case": "R-7693",
+   "text": "September 18, 2026 Twin Cities & Western Railroad SMART 22 – Train and Engine Service Employees Certification",
+   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-14-2026-december-18-2026/",
+   "ticker": null,
+   "carrier": null,
+   "rail": true
   },
   {
    "week": "2026-12-11",
    "section": "Election underway",
    "case": "R-7693",
    "text": "September 18, 2026 Twin Cities & Western Railroad SMART 22 – Train and Engine Service Employees December 17, 2026",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-7-2026-december-11-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
-  },
-  {
-   "week": "2026-12-11",
-   "section": "Election underway",
-   "case": "R-7694",
-   "text": "September 22, 2026 Union Pacific Railroad ATDA 300 – Train Dispatchers January 12, 2027",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-7-2026-december-11-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
-  },
-  {
-   "week": "2026-12-11",
-   "section": "Election underway",
-   "case": "R-7695",
-   "text": "September 29, 2026 Nashville and Eastern Railroad BLET 12- Train and Engine Service Employees January 20, 2027",
    "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-december-7-2026-december-11-2026/",
    "ticker": null,
    "carrier": null,
@@ -869,26 +899,6 @@
    "ticker": null,
    "carrier": null,
    "rail": false
-  },
-  {
-   "week": "2026-06-19",
-   "section": "Ballots mailed",
-   "case": "R-7685",
-   "text": "May 8, 2026 Temple & Central Texas Railway BLET 4 – Engine and Train Service Employees Yoder",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-june-15-2026-june-19-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
-  },
-  {
-   "week": "2026-06-19",
-   "section": "Representation case closed",
-   "case": "R-7684",
-   "text": "(CR-7272) January 26, 2026 Northern Ohio and Western Railway BLET 2 – Operating / Non-Operating Employees Certification",
-   "url": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/weekly-activity-report-june-15-2026-june-19-2026/",
-   "ticker": null,
-   "carrier": null,
-   "rail": true
   }
  ],
  "determinations": [
@@ -1439,7 +1449,7 @@
    "rail": true
   }
  ],
- "generated": "2026-12-21T00:20:04+00:00",
+ "generated": "2026-12-21T19:50:29+00:00",
  "sources": {
   "weekly": "https://nmb.gov/NMB_Application/index.php/weekly-activity-report-2/",
   "determinations": "https://nmb.gov/NMB_Application/index.php/agency-determinations/"
