@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-21T19:48:39Z",
+  "at": "2026-12-21T21:51:59Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-21T19:50:29Z",
+ "generated": "2026-12-21T21:53:04Z",
  "news": {
-  "at": "2026-12-21T19:49:26Z",
-  "items": 104,
+  "at": "2026-12-21T21:52:39Z",
+  "items": 105,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -346,13 +346,12 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-18T18:27:32Z",
+  "at": "2026-12-21T21:52:39Z",
   "latest": "2026-12-15",
   "rows": 1236,
-  "diesel_close": "2026-12-17",
-  "estimated_through": "2026-12-17",
-  "spread": -0.268,
-  "error": "HTTPError: HTTP Error 403: Forbidden"
+  "diesel_close": "2026-12-18",
+  "estimated_through": "2026-12-18",
+  "spread": -0.268
  },
  "exec_pay": {
   "at": "2026-12-19T15:29:23Z",
@@ -616,12 +615,12 @@
   "reviews_applied": "2026-12-18T18:27:33Z"
  },
  "cpi": {
-  "at": "2026-12-21T19:49:39Z",
-  "cpiw_error": "HTTPError: HTTP Error 403: Forbidden",
-  "cpiu_error": "HTTPError: HTTP Error 403: Forbidden"
+  "at": "2026-12-21T21:52:40Z",
+  "cpiw": "2026-11",
+  "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-21T19:48:40Z",
+  "at": "2026-12-21T21:52:00Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -658,7 +657,7 @@
   }
  },
  "reliability": {
-  "at": "2026-12-21T19:50:29Z",
+  "at": "2026-12-21T21:53:04Z",
   "checked": "2026-12-21",
   "first": "2023-01",
   "latest": "2026-10",
@@ -676,7 +675,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-21T19:50:03+00:00",
+  "at": "2026-12-21T21:52:41+00:00",
   "ok": true,
   "days": 1085,
   "latest": "2026-12-20",
@@ -684,7 +683,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-21T19:50:29+00:00",
+  "at": "2026-12-21T21:53:04+00:00",
   "ok": true,
   "weekly_entries": 90,
   "determinations": 42,
