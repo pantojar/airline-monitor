@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-20T15:41:25Z",
+  "at": "2026-12-21T00:18:17Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,15 +320,14 @@
    }
   }
  },
- "generated": "2026-12-20T15:44:18Z",
+ "generated": "2026-12-21T00:21:20Z",
  "news": {
-  "at": "2026-12-20T15:42:03Z",
-  "items": 104,
+  "at": "2026-12-21T00:19:05Z",
+  "items": 103,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
    "Delta investor news: unavailable",
-   "JetBlue newsroom: unavailable",
    "Frontier investor news: unavailable"
   ]
  },
@@ -617,12 +616,12 @@
   "reviews_applied": "2026-12-18T18:27:33Z"
  },
  "cpi": {
-  "at": "2026-12-20T15:42:15Z",
+  "at": "2026-12-21T00:19:18Z",
   "cpiw_error": "HTTPError: HTTP Error 403: Forbidden",
   "cpiu_error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "revsplit": {
-  "at": "2026-12-20T15:41:26Z",
+  "at": "2026-12-21T00:18:18Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -659,8 +658,8 @@
   }
  },
  "reliability": {
-  "at": "2026-12-20T15:44:18Z",
-  "checked": "2026-12-20",
+  "at": "2026-12-21T00:21:20Z",
+  "checked": "2026-12-21",
   "first": "2023-01",
   "latest": "2026-10",
   "fetched": {
@@ -679,7 +678,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-20T15:42:40+00:00",
+  "at": "2026-12-21T00:19:43+00:00",
   "ok": true,
   "days": 1082,
   "latest": "2026-12-17",
@@ -687,7 +686,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-20T15:43:00+00:00",
+  "at": "2026-12-21T00:20:04+00:00",
   "ok": true,
   "weekly_entries": 89,
   "determinations": 42,
