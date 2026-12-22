@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-22T02:36:33Z",
+  "at": "2026-12-22T17:32:55Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,14 +320,13 @@
    }
   }
  },
- "generated": "2026-12-22T02:38:59Z",
+ "generated": "2026-12-22T17:34:06Z",
  "news": {
-  "at": "2026-12-22T02:37:19Z",
+  "at": "2026-12-22T17:33:37Z",
   "items": 104,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
-   "Delta investor news: unavailable",
    "Frontier investor news: unavailable"
   ]
  },
@@ -346,11 +345,11 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-22T02:37:20Z",
+  "at": "2026-12-22T17:33:37Z",
   "latest": "2026-12-15",
   "rows": 1236,
-  "diesel_close": "2026-12-18",
-  "estimated_through": "2026-12-18",
+  "diesel_close": "2026-12-21",
+  "estimated_through": "2026-12-21",
   "spread": -0.268
  },
  "exec_pay": {
@@ -615,12 +614,12 @@
   "reviews_applied": "2026-12-18T18:27:33Z"
  },
  "cpi": {
-  "at": "2026-12-22T02:37:20Z",
+  "at": "2026-12-22T17:33:38Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-22T02:36:33Z",
+  "at": "2026-12-22T17:32:56Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -657,13 +656,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-22T02:38:59Z",
+  "at": "2026-12-22T17:34:06Z",
   "checked": "2026-12-22",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-17T16:32:48Z",
@@ -677,15 +674,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-22T02:37:21+00:00",
+  "at": "2026-12-22T17:33:38+00:00",
   "ok": true,
-  "days": 1085,
-  "latest": "2026-12-20",
-  "read_this_run": 354,
+  "days": 1086,
+  "latest": "2026-12-21",
+  "read_this_run": 355,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-22T02:37:44+00:00",
+  "at": "2026-12-22T17:34:06+00:00",
   "ok": true,
   "weekly_entries": 90,
   "determinations": 42,
