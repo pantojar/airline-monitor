@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-22T17:32:55Z",
+  "at": "2026-12-22T20:03:37Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,13 +320,32 @@
    }
   }
  },
- "generated": "2026-12-22T17:34:06Z",
+ "generated": "2026-12-22T20:14:27Z",
  "news": {
-  "at": "2026-12-22T17:33:37Z",
-  "items": 104,
+  "at": "2026-12-22T20:14:05Z",
+  "items": 5,
   "errors": [
+   "\"Delta Air Lines\": HTTPError",
+   "\"United Airlines\": HTTPError",
+   "\"American Airlines\" OR \"Envoy Air\" OR \"PSA Airlines\" OR \"Piedmont Airlines\": HTTPError",
+   "\"Southwest Airlines\": HTTPError",
+   "\"Alaska Airlines\" OR \"Hawaiian Airlines\" OR \"Horizon Air\": HTTPError",
+   "JetBlue: HTTPError",
+   "\"Frontier Airlines\": HTTPError",
+   "Allegiant OR \"Sun Country\": HTTPError",
+   "SkyWest: HTTPError",
+   "\"Republic Airways\" OR \"Mesa Airlines\": HTTPError",
+   "airline pilots union contract: HTTPError",
+   "airline flight attendants union contract: HTTPError",
+   "airline mechanics OR \"fleet service\" union contract: HTTPError",
+   "\"National Mediation Board\" airline: HTTPError",
+   "jet fuel prices airlines: HTTPError",
+   "airline earnings guidance quarter: HTTPError",
+   "(airline OR airlines) site:wsj.com: HTTPError",
+   "(airline OR airlines) site:nytimes.com: HTTPError",
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
+   "JetBlue newsroom: unavailable",
    "Frontier investor news: unavailable"
   ]
  },
@@ -345,7 +364,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-22T17:33:37Z",
+  "at": "2026-12-22T20:14:05Z",
   "latest": "2026-12-15",
   "rows": 1236,
   "diesel_close": "2026-12-21",
@@ -614,12 +633,12 @@
   "reviews_applied": "2026-12-18T18:27:33Z"
  },
  "cpi": {
-  "at": "2026-12-22T17:33:38Z",
+  "at": "2026-12-22T20:14:06Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-22T17:32:56Z",
+  "at": "2026-12-22T20:03:40Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -656,7 +675,7 @@
   }
  },
  "reliability": {
-  "at": "2026-12-22T17:34:06Z",
+  "at": "2026-12-22T20:14:27Z",
   "checked": "2026-12-22",
   "first": "2023-01",
   "latest": "2026-10",
@@ -674,7 +693,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-22T17:33:38+00:00",
+  "at": "2026-12-22T20:14:07+00:00",
   "ok": true,
   "days": 1086,
   "latest": "2026-12-21",
@@ -682,7 +701,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-22T17:34:06+00:00",
+  "at": "2026-12-22T20:14:27+00:00",
   "ok": true,
   "weekly_entries": 90,
   "determinations": 42,
