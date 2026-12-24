@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-24T01:15:51Z",
+  "at": "2026-12-24T17:15:19Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-24T01:18:13Z",
+ "generated": "2026-12-24T17:25:50Z",
  "news": {
-  "at": "2026-12-24T01:16:31Z",
-  "items": 102,
+  "at": "2026-12-24T17:16:04Z",
+  "items": 94,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -345,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-24T01:16:32Z",
+  "at": "2026-12-24T17:16:04Z",
   "latest": "2026-12-22",
   "rows": 1241,
   "diesel_close": "2026-12-22"
@@ -356,7 +356,7 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-18T16:23:56Z",
+  "at": "2026-12-24T17:25:26Z",
   "groups": 102,
   "errors": [],
   "union_sites": [
@@ -366,7 +366,7 @@
     "groups": 13,
     "method": "wp-posts,wp-media",
     "items": 209,
-    "pdfs_read": 1
+    "pdfs_read": 0
    },
    {
     "name": "IAM District 142",
@@ -382,7 +382,7 @@
     "groups": 22,
     "method": "wp-posts,wp-media",
     "items": 276,
-    "pdfs_read": 1
+    "pdfs_read": 0
    },
    {
     "name": "AFA-CWA",
@@ -450,7 +450,7 @@
     "groups": 22,
     "method": "html list",
     "items": 9,
-    "pdfs_read": 0
+    "pdfs_read": 1
    },
    {
     "name": "TWU",
@@ -491,8 +491,8 @@
     "url": "https://cwa-union.org",
     "groups": 4,
     "method": "html list",
-    "items": 20,
-    "pdfs_read": 2
+    "items": 19,
+    "pdfs_read": 1
    },
    {
     "name": "American Airlines newsroom",
@@ -541,7 +541,7 @@
     "url": "https://ir.delta.com",
     "groups": 4,
     "method": "press releases",
-    "items": 17,
+    "items": 18,
     "pdfs_read": 0
    },
    {
@@ -565,7 +565,7 @@
     "url": "https://news.alaskaair.com",
     "groups": 16,
     "method": "wp-posts",
-    "items": 184,
+    "items": 185,
     "pdfs_read": 0
    },
    {
@@ -597,7 +597,7 @@
     "url": "https://newsroom.allegiantair.com",
     "groups": 9,
     "method": "press releases",
-    "items": 46,
+    "items": 45,
     "pdfs_read": 0
    },
    {
@@ -605,19 +605,18 @@
     "url": "https://rjet.com",
     "groups": 4,
     "method": "wp-posts",
-    "items": 13,
+    "items": 12,
     "pdfs_read": 0
    }
-  ],
-  "reviews_applied": "2026-12-18T18:27:33Z"
+  ]
  },
  "cpi": {
-  "at": "2026-12-24T01:16:32Z",
+  "at": "2026-12-24T17:16:05Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-24T01:15:52Z",
+  "at": "2026-12-24T17:15:20Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -654,16 +653,14 @@
   }
  },
  "reliability": {
-  "at": "2026-12-24T01:18:13Z",
+  "at": "2026-12-24T17:25:50Z",
   "checked": "2026-12-24",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
-  "checked": "2026-12-17T16:32:48Z",
+  "checked": "2026-12-24T17:16:06Z",
   "url": "https://files.epi.org/uploads/fbc_data_2026.xlsx",
   "found_by": "guess",
   "bytes": 7969195,
@@ -674,15 +671,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-24T01:16:33+00:00",
+  "at": "2026-12-24T17:25:26+00:00",
   "ok": true,
-  "days": 1087,
-  "latest": "2026-12-22",
-  "read_this_run": 356,
+  "days": 1088,
+  "latest": "2026-12-23",
+  "read_this_run": 357,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-24T01:16:57+00:00",
+  "at": "2026-12-24T17:25:50+00:00",
   "ok": true,
   "weekly_entries": 90,
   "determinations": 42,
