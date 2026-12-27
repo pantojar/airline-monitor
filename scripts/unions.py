@@ -151,22 +151,28 @@ def _err(e):
 
 
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
-DATE_RE = re.compile(r"\b(?:(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)"
-                     r"|(\d{1,2})/(\d{1,2})/(20\d\d)|(20\d\d)-(\d\d)-(\d\d)|(20\d\d)\.(\d\d)\.(\d\d))\b", re.I)
+DATE_RE = re.compile(r"\b(?:(?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (?P<md>\d{1,2}),? (?P<my>20\d\d)"
+                     r"|(?P<dd>\d{1,2}) (?P<dmon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,? (?P<dy>20\d\d)"  # 09 Dec, 2026 (AFA MEC sites)
+                     r"|(?P<sm>\d{1,2})/(?P<sd>\d{1,2})/(?P<sy>20\d\d|\d\d(?!\d))"  # 12/5/2026 or 12/5/26
+                     r"|(?P<iy>20\d\d)-(?P<im>\d\d)-(?P<id>\d\d)|(?P<py>20\d\d)\.(?P<pm>\d\d)\.(?P<pd>\d\d))\b", re.I)
 
 
 def find_date(s):
     m = DATE_RE.search(s or "")
     if not m:
         return None
+    g = m.groupdict()
     try:
-        if m.group(1):
-            return dt.date(int(m.group(3)), MONTHS[m.group(1)[:3].lower()], int(m.group(2))).isoformat()
-        if m.group(4):
-            return dt.date(int(m.group(6)), int(m.group(4)), int(m.group(5))).isoformat()
-        if m.group(7):
-            return dt.date(int(m.group(7)), int(m.group(8)), int(m.group(9))).isoformat()
-        return dt.date(int(m.group(10)), int(m.group(11)), int(m.group(12))).isoformat()  # 2026.11.06 (Teamsters)
+        if g["mon"]:
+            return dt.date(int(g["my"]), MONTHS[g["mon"][:3].lower()], int(g["md"])).isoformat()
+        if g["dmon"]:
+            return dt.date(int(g["dy"]), MONTHS[g["dmon"][:3].lower()], int(g["dd"])).isoformat()
+        if g["sm"]:
+            y = int(g["sy"])
+            return dt.date(y + 2000 if y < 100 else y, int(g["sm"]), int(g["sd"])).isoformat()
+        if g["iy"]:
+            return dt.date(int(g["iy"]), int(g["im"]), int(g["id"])).isoformat()
+        return dt.date(int(g["py"]), int(g["pm"]), int(g["pd"])).isoformat()  # 2026.11.06 (Teamsters)
     except ValueError:
         return None
 
