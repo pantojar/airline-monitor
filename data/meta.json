@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-27T00:28:44Z",
+  "at": "2026-12-27T16:57:40Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,32 +320,13 @@
    }
   }
  },
- "generated": "2026-12-27T00:41:09Z",
+ "generated": "2026-12-27T16:58:41Z",
  "news": {
-  "at": "2026-12-27T00:39:31Z",
-  "items": 5,
+  "at": "2026-12-27T16:58:17Z",
+  "items": 94,
   "errors": [
-   "\"Delta Air Lines\": HTTPError",
-   "\"United Airlines\": HTTPError",
-   "\"American Airlines\" OR \"Envoy Air\" OR \"PSA Airlines\" OR \"Piedmont Airlines\": HTTPError",
-   "\"Southwest Airlines\": HTTPError",
-   "\"Alaska Airlines\" OR \"Hawaiian Airlines\" OR \"Horizon Air\": HTTPError",
-   "JetBlue: HTTPError",
-   "\"Frontier Airlines\": HTTPError",
-   "Allegiant OR \"Sun Country\": HTTPError",
-   "SkyWest: HTTPError",
-   "\"Republic Airways\" OR \"Mesa Airlines\": HTTPError",
-   "airline pilots union contract: HTTPError",
-   "airline flight attendants union contract: HTTPError",
-   "airline mechanics OR \"fleet service\" union contract: HTTPError",
-   "\"National Mediation Board\" airline: HTTPError",
-   "jet fuel prices airlines: HTTPError",
-   "airline earnings guidance quarter: HTTPError",
-   "(airline OR airlines) site:wsj.com: HTTPError",
-   "(airline OR airlines) site:nytimes.com: HTTPError",
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
-   "JetBlue newsroom: unavailable",
    "Frontier investor news: unavailable"
   ]
  },
@@ -364,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-27T00:39:31Z",
+  "at": "2026-12-27T16:58:17Z",
   "latest": "2026-12-22",
   "rows": 1241,
   "diesel_close": "2026-12-22"
@@ -631,12 +612,12 @@
   "reviews_applied": "2026-12-24T19:42:38Z"
  },
  "cpi": {
-  "at": "2026-12-27T00:39:32Z",
+  "at": "2026-12-27T16:58:17Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-27T00:28:45Z",
+  "at": "2026-12-27T16:57:40Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -673,13 +654,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-27T00:41:09Z",
+  "at": "2026-12-27T16:58:41Z",
   "checked": "2026-12-27",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-24T17:16:06Z",
@@ -693,15 +672,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-27T00:39:33+00:00",
+  "at": "2026-12-27T16:58:18+00:00",
   "ok": true,
-  "days": 1090,
-  "latest": "2026-12-25",
-  "read_this_run": 359,
+  "days": 1091,
+  "latest": "2026-12-26",
+  "read_this_run": 360,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-27T00:39:53+00:00",
+  "at": "2026-12-27T16:58:41+00:00",
   "ok": true,
   "weekly_entries": 90,
   "determinations": 42,
