@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-28T20:48:41Z",
+  "at": "2026-12-28T23:32:43Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,9 +320,9 @@
    }
   }
  },
- "generated": "2026-12-28T20:49:49Z",
+ "generated": "2026-12-28T23:33:43Z",
  "news": {
-  "at": "2026-12-28T20:49:26Z",
+  "at": "2026-12-28T23:33:22Z",
   "items": 97,
   "errors": [
    "Envoy Air news: unavailable",
@@ -345,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-28T20:49:27Z",
+  "at": "2026-12-28T23:33:22Z",
   "latest": "2026-12-22",
   "rows": 1241,
   "estimate_error": "EIA daily prices page: diesel price not found"
@@ -612,12 +612,12 @@
   "reviews_applied": "2026-12-24T19:42:38Z"
  },
  "cpi": {
-  "at": "2026-12-28T20:49:27Z",
+  "at": "2026-12-28T23:33:23Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-28T20:48:43Z",
+  "at": "2026-12-28T23:32:45Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -654,7 +654,7 @@
   }
  },
  "reliability": {
-  "at": "2026-12-28T20:49:49Z",
+  "at": "2026-12-28T23:33:43Z",
   "checked": "2026-12-28",
   "first": "2023-01",
   "latest": "2026-10",
@@ -672,7 +672,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-28T20:49:28+00:00",
+  "at": "2026-12-28T23:33:24+00:00",
   "ok": true,
   "days": 1092,
   "latest": "2026-12-27",
@@ -680,7 +680,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-28T20:49:49+00:00",
+  "at": "2026-12-28T23:33:43+00:00",
   "ok": true,
   "weekly_entries": 88,
   "determinations": 42,
