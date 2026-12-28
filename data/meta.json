@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-28T00:49:09Z",
+  "at": "2026-12-28T20:48:41Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-28T00:51:34Z",
+ "generated": "2026-12-28T20:49:49Z",
  "news": {
-  "at": "2026-12-28T00:49:54Z",
-  "items": 93,
+  "at": "2026-12-28T20:49:26Z",
+  "items": 97,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -345,10 +345,10 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-28T00:49:55Z",
+  "at": "2026-12-28T20:49:27Z",
   "latest": "2026-12-22",
   "rows": 1241,
-  "diesel_close": "2026-12-22"
+  "estimate_error": "EIA daily prices page: diesel price not found"
  },
  "exec_pay": {
   "at": "2026-12-25T17:14:21Z",
@@ -612,12 +612,12 @@
   "reviews_applied": "2026-12-24T19:42:38Z"
  },
  "cpi": {
-  "at": "2026-12-28T00:49:55Z",
+  "at": "2026-12-28T20:49:27Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-28T00:49:10Z",
+  "at": "2026-12-28T20:48:43Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -654,13 +654,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-28T00:51:34Z",
+  "at": "2026-12-28T20:49:49Z",
   "checked": "2026-12-28",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-24T17:16:06Z",
@@ -674,17 +672,17 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-28T00:49:55+00:00",
+  "at": "2026-12-28T20:49:28+00:00",
   "ok": true,
-  "days": 1091,
-  "latest": "2026-12-26",
-  "read_this_run": 360,
+  "days": 1092,
+  "latest": "2026-12-27",
+  "read_this_run": 361,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-28T00:50:20+00:00",
+  "at": "2026-12-28T20:49:49+00:00",
   "ok": true,
-  "weekly_entries": 90,
+  "weekly_entries": 88,
   "determinations": 42,
   "errors": []
  }
