@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-29T03:32:41Z",
+  "at": "2026-12-29T17:58:19Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-29T03:35:23Z",
+ "generated": "2026-12-29T18:00:34Z",
  "news": {
-  "at": "2026-12-29T03:33:21Z",
-  "items": 97,
+  "at": "2026-12-29T17:58:58Z",
+  "items": 99,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -331,7 +331,7 @@
   ]
  },
  "dot": {
-  "at": "2026-12-23T17:17:47Z",
+  "at": "2026-12-29T18:00:34Z",
   "ok": true,
   "failed": [],
   "latest": {
@@ -345,10 +345,12 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-29T03:33:21Z",
+  "at": "2026-12-29T17:58:58Z",
   "latest": "2026-12-22",
   "rows": 1241,
-  "estimate_error": "EIA daily prices page: diesel price not found"
+  "diesel_close": "2026-12-28",
+  "estimated_through": "2026-12-28",
+  "spread": -0.285
  },
  "exec_pay": {
   "at": "2026-12-25T17:14:21Z",
@@ -612,12 +614,12 @@
   "reviews_applied": "2026-12-24T19:42:38Z"
  },
  "cpi": {
-  "at": "2026-12-29T03:33:21Z",
+  "at": "2026-12-29T17:58:58Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-29T03:32:41Z",
+  "at": "2026-12-29T17:58:20Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -654,13 +656,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-29T03:35:23Z",
+  "at": "2026-12-29T18:00:34Z",
   "checked": "2026-12-29",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-24T17:16:06Z",
@@ -674,15 +674,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-29T03:33:22+00:00",
+  "at": "2026-12-29T17:58:59+00:00",
   "ok": true,
-  "days": 1092,
-  "latest": "2026-12-27",
-  "read_this_run": 361,
+  "days": 1093,
+  "latest": "2026-12-28",
+  "read_this_run": 362,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-29T03:33:45+00:00",
+  "at": "2026-12-29T17:59:17+00:00",
   "ok": true,
   "weekly_entries": 88,
   "determinations": 42,
