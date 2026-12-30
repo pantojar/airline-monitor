@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-30T01:48:40Z",
+  "at": "2026-12-30T21:21:28Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,9 +320,9 @@
    }
   }
  },
- "generated": "2026-12-30T01:50:59Z",
+ "generated": "2026-12-30T21:31:56Z",
  "news": {
-  "at": "2026-12-30T01:49:23Z",
+  "at": "2026-12-30T21:22:15Z",
   "items": 101,
   "errors": [
    "Envoy Air news: unavailable",
@@ -345,12 +345,10 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-30T01:49:23Z",
-  "latest": "2026-12-22",
-  "rows": 1241,
-  "diesel_close": "2026-12-28",
-  "estimated_through": "2026-12-28",
-  "spread": -0.285
+  "at": "2026-12-30T21:22:16Z",
+  "latest": "2026-12-29",
+  "rows": 1245,
+  "diesel_close": "2026-12-29"
  },
  "exec_pay": {
   "at": "2026-12-25T17:14:21Z",
@@ -358,7 +356,7 @@
   "errors": []
  },
  "labor": {
-  "at": "2026-12-24T17:25:26Z",
+  "at": "2026-12-30T21:31:34Z",
   "groups": 102,
   "errors": [],
   "union_sites": [
@@ -367,7 +365,7 @@
     "url": "https://iam141.org",
     "groups": 13,
     "method": "wp-posts,wp-media",
-    "items": 209,
+    "items": 194,
     "pdfs_read": 0
    },
    {
@@ -376,7 +374,7 @@
     "groups": 14,
     "method": "wp-posts,wp-media",
     "items": 599,
-    "pdfs_read": 1
+    "pdfs_read": 0
    },
    {
     "name": "IAM (international)",
@@ -451,15 +449,15 @@
     "url": "https://teamster.org/division-news/airline-division/",
     "groups": 22,
     "method": "html list",
-    "items": 9,
-    "pdfs_read": 1
+    "items": 8,
+    "pdfs_read": 0
    },
    {
     "name": "TWU",
     "url": "https://www.twu.org",
     "groups": 30,
     "method": "wp-posts,wp-media",
-    "items": 100,
+    "items": 97,
     "pdfs_read": 0
    },
    {
@@ -494,7 +492,7 @@
     "groups": 4,
     "method": "html list",
     "items": 19,
-    "pdfs_read": 1
+    "pdfs_read": 0
    },
    {
     "name": "American Airlines newsroom",
@@ -518,7 +516,7 @@
     "url": "https://www.piedmont-airlines.com",
     "groups": 6,
     "method": "wp-posts",
-    "items": 26,
+    "items": 27,
     "pdfs_read": 0
    },
    {
@@ -567,7 +565,7 @@
     "url": "https://news.alaskaair.com",
     "groups": 16,
     "method": "wp-posts",
-    "items": 185,
+    "items": 186,
     "pdfs_read": 0
    },
    {
@@ -575,7 +573,7 @@
     "url": "https://news.jetblue.com",
     "groups": 4,
     "method": "press releases",
-    "items": 76,
+    "items": 74,
     "pdfs_read": 0
    },
    {
@@ -610,16 +608,15 @@
     "items": 12,
     "pdfs_read": 0
    }
-  ],
-  "reviews_applied": "2026-12-24T19:42:38Z"
+  ]
  },
  "cpi": {
-  "at": "2026-12-30T01:49:24Z",
+  "at": "2026-12-30T21:22:16Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-30T01:48:41Z",
+  "at": "2026-12-30T21:21:30Z",
   "carriers": {
    "DAL": {
     "quarters": 19,
@@ -656,13 +653,11 @@
   }
  },
  "reliability": {
-  "at": "2026-12-30T01:50:59Z",
+  "at": "2026-12-30T21:31:56Z",
   "checked": "2026-12-30",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {
-   "2026-11": "failed: ValueError: TranStats did not return a zip file"
-  }
+  "fetched": {}
  },
  "fbc": {
   "checked": "2026-12-24T17:16:06Z",
@@ -676,15 +671,15 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-30T01:49:24+00:00",
+  "at": "2026-12-30T21:31:35+00:00",
   "ok": true,
-  "days": 1093,
-  "latest": "2026-12-28",
-  "read_this_run": 362,
+  "days": 1094,
+  "latest": "2026-12-29",
+  "read_this_run": 363,
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-30T01:49:42+00:00",
+  "at": "2026-12-30T21:31:56+00:00",
   "ok": true,
   "weekly_entries": 88,
   "determinations": 42,
