@@ -1,6 +1,6 @@
 {
  "sec": {
-  "at": "2026-12-31T20:42:50Z",
+  "at": "2027-01-01T01:49:52Z",
   "contact_set": true,
   "carriers": {
    "DAL": {
@@ -320,10 +320,10 @@
    }
   }
  },
- "generated": "2026-12-31T20:43:51Z",
+ "generated": "2027-01-01T01:52:21Z",
  "news": {
-  "at": "2026-12-31T20:43:30Z",
-  "items": 104,
+  "at": "2027-01-01T01:50:38Z",
+  "items": 102,
   "errors": [
    "Envoy Air news: unavailable",
    "PSA Airlines news: unavailable",
@@ -345,7 +345,7 @@
   "rows": 453
  },
  "fuel_spot": {
-  "at": "2026-12-31T20:43:30Z",
+  "at": "2027-01-01T01:50:38Z",
   "latest": "2026-12-29",
   "rows": 1245,
   "diesel_close": "2026-12-30",
@@ -614,53 +614,55 @@
   "reviews_applied": "2026-12-30T21:33:04Z"
  },
  "cpi": {
-  "at": "2026-12-31T20:43:31Z",
+  "at": "2027-01-01T01:50:39Z",
   "cpiw": "2026-11",
   "cpiu": "2026-11"
  },
  "revsplit": {
-  "at": "2026-12-31T20:42:52Z",
+  "at": "2027-01-01T01:49:52Z",
   "carriers": {
    "DAL": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "UAL": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "AAL": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "LUV": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "ALK": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "JBLU": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "ULCC": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    },
    "ALGT": {
-    "quarters": 19,
+    "quarters": 15,
     "new_filings": 0
    }
   }
  },
  "reliability": {
-  "at": "2026-12-31T20:43:51Z",
-  "checked": "2026-12-31",
+  "at": "2027-01-01T01:52:21Z",
+  "checked": "2027-01-01",
   "first": "2023-01",
   "latest": "2026-10",
-  "fetched": {}
+  "fetched": {
+   "2026-11": "failed: ValueError: TranStats did not return a zip file"
+  }
  },
  "fbc": {
   "checked": "2026-12-31T17:53:47Z",
@@ -674,7 +676,7 @@
   "bases_missing": []
  },
  "tsa": {
-  "at": "2026-12-31T20:43:32+00:00",
+  "at": "2027-01-01T01:50:40+00:00",
   "ok": true,
   "days": 1095,
   "latest": "2026-12-30",
@@ -682,7 +684,7 @@
   "errors": []
  },
  "nmb": {
-  "at": "2026-12-31T20:43:51+00:00",
+  "at": "2027-01-01T01:51:07+00:00",
   "ok": true,
   "weekly_entries": 88,
   "determinations": 42,
